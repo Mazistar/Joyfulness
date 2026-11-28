@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "את יודעת מה כולם צריכים. אבל מה נעים לך? — Joyfulness",
+  title: "את יודעת מה כולם צריכים. אבל מה נעים לך? — מזל טוב סולומון",
   description: "״עשי מה שנעים לך.״ נשמע פשוט. רק שבאותו רגע גיליתי שאני מחפשת את התשובה בראש.",
 };
 
@@ -99,13 +99,13 @@ export default function PleasureArticlePage() {
   return (
     <>
       <header className="inner-header article-header">
-        <a className="article-brand" href="/" aria-label="Joyfulness — לדף הבית">
-          <Image className="brand-logo" src="/images/joyfulness-logo.png" alt="Joyfulness" width={2172} height={724} priority />
+        <a className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
+          <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
         </a>
         <nav aria-label="ניווט ראשי">
-          <a href="/articles">כל המאמרים</a>
-          <a href="/#questionnaire">השאלון</a>
-          <a href="/#book">משוגעת</a>
+          <a href="/articles">הבלוג</a>
+          <a href="/#questionnaire">המכתב שלך</a>
+          <a href="/book">משוגעת</a>
         </nav>
       </header>
 
@@ -161,7 +161,7 @@ export default function PleasureArticlePage() {
           </div>
 
           <footer className="article-author">
-            <div className="author-mark" aria-hidden="true">מ</div>
+            <img className="author-photo" src="/images/mazi-author.webp" alt="מזל טוב סולומון" />
             <div>
               <span>כתבה</span>
               <h2>מזל טוב סולומון</h2>
@@ -172,16 +172,16 @@ export default function PleasureArticlePage() {
           <section className="article-cta">
             <p className="kicker">אם משהו כאן נגע בך</p>
             <h2>אולי הגיע הזמן לבדוק<br />איזה ״כן״ שייך לך.</h2>
-            <p>עשר שאלות קצרות. בסוף יחכה לך דוח אישי שיחבר בעדינות בין התשובות שלך.</p>
+            <p>תשע שאלות קצרות. בסוף יחכה לך דוח אישי שיחבר בעדינות בין התשובות שלך.</p>
             <a className="button button-light" href="/#questionnaire">למסע הקצר אל ה״כן״ וה״לא״ שלי</a>
           </section>
         </article>
       </main>
 
       <footer>
-        <span>© Joyfulness</span>
+        <span>© מזל טוב סולומון</span>
         <span>מרחב אנושי · עדין · לא שיפוטי</span>
-        <a href="/articles">לכל המאמרים</a>
+        <a href="/articles">חזרה לבלוג</a>
       </footer>
     </>
   );

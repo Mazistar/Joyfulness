@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "המיתוס של להיות נורמלית — Joyfulness",
+  title: "המיתוס של להיות נורמלית — מזל טוב סולומון",
   description: "עשיתי כאילו לא מזיז לי. הגוף, מסתבר, לא קנה את הסיפור.",
 };
 
@@ -10,13 +10,13 @@ export default function NormalArticlePage() {
   return (
     <>
       <header className="inner-header article-header">
-        <a className="article-brand" href="/" aria-label="Joyfulness — לדף הבית">
-          <Image className="brand-logo" src="/images/joyfulness-logo.png" alt="Joyfulness" width={2172} height={724} priority />
+        <a className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
+          <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
         </a>
         <nav aria-label="ניווט ראשי">
-          <a href="/articles">כל המאמרים</a>
-          <a href="/#questionnaire">השאלון</a>
-          <a href="/#book">משוגעת</a>
+          <a href="/articles">הבלוג</a>
+          <a href="/#questionnaire">המכתב שלך</a>
+          <a href="/book">משוגעת</a>
         </nav>
       </header>
 
@@ -143,7 +143,7 @@ export default function NormalArticlePage() {
           </div>
 
           <footer className="article-author">
-            <div className="author-mark" aria-hidden="true">מ</div>
+            <img className="author-photo" src="/images/mazi-author.webp" alt="מזל טוב סולומון" />
             <div>
               <span>כתבה</span>
               <h2>מזל טוב סולומון</h2>
@@ -154,16 +154,16 @@ export default function NormalArticlePage() {
           <section className="article-cta">
             <p className="kicker">אם משהו כאן הרגיש מוכר</p>
             <h2>לא צריך לחכות<br />שהגוף יסגור את העסק.</h2>
-            <p>אפשר להתחיל בעשר שאלות קצרות ולראות איפה ה״כן״ שלך יוצא מהר מדי — ומה מבקש עכשיו קצת יותר מקום.</p>
+            <p>אפשר להתחיל בתשע שאלות קצרות ולראות איפה ה״כן״ שלך יוצא מהר מדי — ומה מבקש עכשיו קצת יותר מקום.</p>
             <a className="button button-light" href="/#questionnaire">למסע הקצר אל ה״כן״ וה״לא״ שלי</a>
           </section>
         </article>
       </main>
 
       <footer>
-        <span>© Joyfulness</span>
+        <span>© מזל טוב סולומון</span>
         <span>מרחב אנושי · עדין · לא שיפוטי</span>
-        <a href="/articles">לכל המאמרים</a>
+        <a href="/articles">חזרה לבלוג</a>
       </footer>
     </>
   );

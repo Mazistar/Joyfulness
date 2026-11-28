@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Joyfulness — פחות להחזיק. יותר להרגיש.",
-  description: "מגזין אישי וחושי על גוף, רצון, גבולות, עונג והדרך לחזור אלייך.",
+  title: "מזל טוב סולומון — החיים, בגוף ראשון",
+  description: "מזל טוב סולומון, מחברת ״משוגעת״. כתיבה, מפגשים אישיים ומכתב אישי לנשים שמחזיקות הכול.",
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon-512.png", type: "image/png", sizes: "512x512" }],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

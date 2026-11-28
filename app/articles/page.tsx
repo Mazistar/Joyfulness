@@ -2,42 +2,94 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "מאמרים — Joyfulness",
-  description: "מחשבות על גוף, רצון, גבולות ועונג. מילים שאפשר להרגיש בגוף.",
+  title: "הבלוג · בגוף ראשון — מזל טוב סולומון",
+  description: "סיפורים, שיחות ומחשבות על גוף, רצון ועונג. מילים שאפשר להרגיש בגוף.",
 };
 
 export default function ArticlesPage() {
   return (
     <>
       <header className="inner-header">
-        <a className="article-brand" href="/" aria-label="Joyfulness — לדף הבית">
-          <Image className="brand-logo" src="/images/joyfulness-logo.png" alt="Joyfulness" width={2172} height={724} priority />
+        <a className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
+          <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
         </a>
         <nav aria-label="ניווט ראשי">
           <a href="/">דף הבית</a>
-          <a href="/#questionnaire">השאלון</a>
-          <a href="/#book">משוגעת</a>
+          <a href="/#questionnaire">המכתב שלך</a>
+          <a href="/book">משוגעת</a>
         </nav>
       </header>
 
       <main className="articles-page">
         <section className="articles-masthead">
-          <p className="kicker dark">המאמרים של Joyfulness</p>
+          <p className="kicker dark">הבלוג · בגוף ראשון</p>
           <h1>מילים שאפשר<br /><em>להרגיש בגוף.</em></h1>
           <p>אני כותבת כדי להבין מה לעזאזל קורה לי. בדרך הגוף נכנס לשיחה, אומר לא, מבקש עוד ומדי פעם פשוט סוגר את העסק.</p>
         </section>
 
-        <section className="articles-list" aria-label="רשימת מאמרים">
+        <section className="articles-list" aria-label="רשימות">
+          <a className="article-card" href="/articles/paam-hayiti-nechmada">
+            <div className="article-card-art" aria-hidden="true">
+              <span>עוגה שלמה.<br />בשבילי.</span>
+              <i />
+            </div>
+            <div className="article-card-copy">
+              <p className="article-meta">חדש · רצון ועונג · 3 דקות קריאה</p>
+              <h2>פעם הייתי הרבה יותר נחמדה</h2>
+              <p>אם היו מוכרים אותי באיקאה, הייתי מגיעה באריזה שטוחה. על ״כן״ חשוד, עוגת שוקולד שלמה, והקשר בין להגיד לא לבין להרגיש עונג.</p>
+              <span className="article-read">לקריאה <b aria-hidden="true">←</b></span>
+            </div>
+          </a>
+
+          <a className="article-card" href="/articles/ani-ohevet-oto-lo-ba-li">
+            <div className="article-card-art rose" aria-hidden="true">
+              <span>אישה קפואה<br />לא אוכלת ככה מנגו</span>
+              <i />
+            </div>
+            <div className="article-card-copy">
+              <p className="article-meta">זוגיות · 4 דקות קריאה</p>
+              <h2>אני אוהבת אותו. לא בא לי.</h2>
+              <p>היד שלו חמה, ואצלי בפנים הטמפרטורה צונחת מתחת לאפס. על אהבה, ריחוק, ומה שמתעורר דווקא בצלחת מנגו.</p>
+              <span className="article-read">לקריאה <b aria-hidden="true">←</b></span>
+            </div>
+          </a>
+
+          <a className="article-card" href="/articles/eich-livchor-et-hagever-halo-nachon">
+            <div className="article-card-art" aria-hidden="true">
+              <span>תברחי.<br />רק בדקתי ערנות.</span>
+              <i />
+            </div>
+            <div className="article-card-copy">
+              <p className="article-meta">פרק ב׳ · 5 דקות קריאה</p>
+              <h2>איך לבחור את הגבר הלא נכון</h2>
+              <p>התגרשת. מזל טוב. עכשיו נשאר רק למצוא גבר שיגרום לך להתגעגע לגרוש. מדריך מעשי, בשבע־עשרה עצות.</p>
+              <span className="article-read">לקריאה <b aria-hidden="true">←</b></span>
+            </div>
+          </a>
+
+          <a className="article-card" href="/articles/gam-sinderela-btinder">
+            <div className="article-card-art rose" aria-hidden="true">
+              <span>פרק ב׳<br />מתחיל עכשיו</span>
+              <i />
+            </div>
+            <div className="article-card-copy">
+              <p className="article-meta">חדש · סאטירה · 7 דקות קריאה</p>
+              <h2>גם סינדרלה בטינדר</h2>
+              <p>הילדים אצל הנסיך, הכרכרה בחניה, וסינדרלה כבר מחליקה ימינה. מה באמת קרה אחרי ה״באושר ובעושר״?</p>
+              <span className="article-read">לקריאה <b aria-hidden="true">←</b></span>
+            </div>
+          </a>
+
           <a className="article-card" href="/articles/hamitos-shel-lihyot-normalit">
             <div className="article-card-art rose" aria-hidden="true">
               <span>אני מעדיפה<br />להיות חיה</span>
               <i />
             </div>
             <div className="article-card-copy">
-              <p className="article-meta">חדש · גוף, קול ועונג · 7 דקות קריאה</p>
+              <p className="article-meta">גוף, קול ועונג · 7 דקות קריאה</p>
               <h2>המיתוס של להיות נורמלית</h2>
               <p>נורמלי הוא לא בהכרח בריא. לפעמים הגוף עוצר אותנו, לא מפני שבגד בנו — אלא מפני שהוא כבר לא מוכן שניעלם.</p>
-              <span className="article-read">לקריאת המאמר <b aria-hidden="true">←</b></span>
+              <span className="article-read">לקריאה <b aria-hidden="true">←</b></span>
             </div>
           </a>
 
@@ -50,19 +102,19 @@ export default function ArticlesPage() {
               <p className="article-meta">תודעת עונג · 6 דקות קריאה</p>
               <h2>את יודעת מה כולם צריכים. אבל מה נעים לך?</h2>
               <p>יכול להיות שאת יודעת מה כולם צריכים — ורק מול השאלה מה נעים לך פתאום נהיה שקט.</p>
-              <span className="article-read">לקריאת המאמר <b aria-hidden="true">←</b></span>
+              <span className="article-read">לקריאה <b aria-hidden="true">←</b></span>
             </div>
           </a>
         </section>
 
         <section className="articles-coming">
           <span>עוד בדרך</span>
-          <p>זה הבית החדש של המאמרים שלי. בקרוב יצטרפו לכאן עוד מילים על גבולות, רצון, גוף, יחסים והחיים עצמם.</p>
+          <p>זה הבית של הכתיבה שלי. בקרוב יצטרפו לכאן עוד סיפורים על גבולות, רצון, גוף, יחסים והחיים עצמם.</p>
         </section>
       </main>
 
       <footer>
-        <span>© Joyfulness</span>
+        <span>© מזל טוב סולומון</span>
         <span>מרחב אנושי · עדין · לא שיפוטי</span>
         <a href="/">חזרה לדף הבית</a>
       </footer>
