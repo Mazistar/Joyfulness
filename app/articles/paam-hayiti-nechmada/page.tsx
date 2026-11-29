@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Fragment } from "react";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "פעם הייתי הרבה יותר נחמדה — מזל טוב סולומון",
@@ -493,12 +494,12 @@ export default function NicePage() {
   return (
     <>
       <header className="inner-header article-header">
-        <a className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
+        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
           <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </a>
+        </Link>
         <nav aria-label="ניווט ראשי">
-          <a href="/articles">הבלוג</a>
-          <a href="/#questionnaire">המכתב שלך</a>
+          <Link href="/articles">הבלוג</Link>
+          <Link href="/#questionnaire">המכתב שלך</Link>
           <a href="/book">משוגעת</a>
         </nav>
       </header>
@@ -541,7 +542,7 @@ export default function NicePage() {
             <p className="kicker">ואם גם הכן שלך קצת חשוד</p>
             <h2>אולי הגיע הזמן לבדוק<br />איזה ״כן״ שייך לך.</h2>
             <p>תשע שאלות קצרות על הרגע שבין מה שאת רוצה לבין מה שיוצא לך מהפה. בסוף מחכה לך דוח אישי.</p>
-            <a className="button button-light" href="/#questionnaire">מכתב ממני אלייך ←</a>
+            <Link className="button button-light" href="/#questionnaire">מכתב ממני אלייך ←</Link>
           </section>
         </article>
       </main>
@@ -549,7 +550,7 @@ export default function NicePage() {
       <footer>
         <span>© מזל טוב סולומון</span>
         <span>מרחב אנושי · עדין · לא שיפוטי</span>
-        <a href="/articles">חזרה לבלוג</a>
+        <Link href="/articles">חזרה לבלוג</Link>
       </footer>
     </>
   );

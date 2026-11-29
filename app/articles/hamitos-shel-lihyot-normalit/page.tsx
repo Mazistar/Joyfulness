@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "המיתוס של להיות נורמלית — מזל טוב סולומון",
+  title: "חזקה עאלק. — מזל טוב סולומון",
   description: "עשיתי כאילו לא מזיז לי. הגוף, מסתבר, לא קנה את הסיפור.",
 };
 
@@ -10,12 +11,12 @@ export default function NormalArticlePage() {
   return (
     <>
       <header className="inner-header article-header">
-        <a className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
+        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
           <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </a>
+        </Link>
         <nav aria-label="ניווט ראשי">
-          <a href="/articles">הבלוג</a>
-          <a href="/#questionnaire">המכתב שלך</a>
+          <Link href="/articles">הבלוג</Link>
+          <Link href="/#questionnaire">המכתב שלך</Link>
           <a href="/book">משוגעת</a>
         </nav>
       </header>
@@ -23,7 +24,7 @@ export default function NormalArticlePage() {
       <main className="article-page">
         <article>
           <header className="article-hero normal-hero">
-            <p className="article-meta">המיתוס של להיות נורמלית · 7 דקות קריאה</p>
+            <p className="article-meta">7 דקות קריאה</p>
             <h1><em>חזקה עאלק.</em></h1>
             <p className="article-deck">עשיתי כאילו לא מזיז לי. הגוף, מסתבר, לא קנה את הסיפור.</p>
             <div className="article-hero-mark" aria-hidden="true"><span>חיה</span></div>
@@ -155,7 +156,7 @@ export default function NormalArticlePage() {
             <p className="kicker">אם משהו כאן הרגיש מוכר</p>
             <h2>לא צריך לחכות<br />שהגוף יסגור את העסק.</h2>
             <p>אפשר להתחיל בתשע שאלות קצרות ולראות איפה ה״כן״ שלך יוצא מהר מדי — ומה מבקש עכשיו קצת יותר מקום.</p>
-            <a className="button button-light" href="/#questionnaire">למסע הקצר אל ה״כן״ וה״לא״ שלי</a>
+            <Link className="button button-light" href="/#questionnaire">למסע הקצר אל ה״כן״ וה״לא״ שלי</Link>
           </section>
         </article>
       </main>
@@ -163,7 +164,7 @@ export default function NormalArticlePage() {
       <footer>
         <span>© מזל טוב סולומון</span>
         <span>מרחב אנושי · עדין · לא שיפוטי</span>
-        <a href="/articles">חזרה לבלוג</a>
+        <Link href="/articles">חזרה לבלוג</Link>
       </footer>
     </>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "משוגעת — ספר מאת מזל טוב סולומון",
@@ -25,13 +26,13 @@ export default function BookPage() {
   return (
     <>
       <header className="inner-header article-header">
-        <a className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
+        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
           <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </a>
+        </Link>
         <nav aria-label="ניווט ראשי">
-          <a href="/articles">הבלוג</a>
-          <a href="/#questionnaire">המכתב שלך</a>
-          <a href="/#meet">מפגש אישי</a>
+          <Link href="/articles">הבלוג</Link>
+          <Link href="/#questionnaire">המכתב שלך</Link>
+          <Link href="/#meet">מפגש אישי</Link>
           <a href="/about">מי אני</a>
         </nav>
       </header>
@@ -122,7 +123,7 @@ export default function BookPage() {
       <footer>
         <span>© מזל טוב סולומון</span>
         <span>החיים, בגוף ראשון</span>
-        <a href="/">חזרה לדף הבית</a>
+        <Link href="/">חזרה לדף הבית</Link>
       </footer>
     </>
   );

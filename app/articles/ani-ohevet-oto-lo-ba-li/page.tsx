@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "אני אוהבת אותו. לא בא לי. — מזל טוב סולומון",
@@ -291,12 +292,12 @@ export default function LoveNoDesirePage() {
   return (
     <>
       <header className="inner-header article-header">
-        <a className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
+        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
           <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </a>
+        </Link>
         <nav aria-label="ניווט ראשי">
-          <a href="/articles">הבלוג</a>
-          <a href="/#questionnaire">המכתב שלך</a>
+          <Link href="/articles">הבלוג</Link>
+          <Link href="/#questionnaire">המכתב שלך</Link>
           <a href="/book">משוגעת</a>
         </nav>
       </header>
@@ -334,7 +335,7 @@ export default function LoveNoDesirePage() {
             <p className="kicker">אם זיהית את עצמך בחושך הזה</p>
             <h2>לפעמים זה מתחיל<br />בעוד מנגו.</h2>
             <p>מפגש אישי של שעה וחצי, רק את ואני. בלי לתקן אותך, בלי להחליט בשבילך. רק לגלות מה בא לך.</p>
-            <a className="button button-light" href="/#meet">בא לי להכיר אותך</a>
+            <Link className="button button-light" href="/#meet">בא לי להכיר אותך</Link>
           </section>
         </article>
       </main>
@@ -342,7 +343,7 @@ export default function LoveNoDesirePage() {
       <footer>
         <span>© מזל טוב סולומון</span>
         <span>מרחב אנושי · עדין · לא שיפוטי</span>
-        <a href="/articles">חזרה לבלוג</a>
+        <Link href="/articles">חזרה לבלוג</Link>
       </footer>
     </>
   );

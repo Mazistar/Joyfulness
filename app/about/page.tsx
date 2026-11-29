@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "מי אני? — מזל טוב סולומון",
@@ -10,14 +11,14 @@ export default function AboutPage() {
   return (
     <>
       <header className="inner-header article-header">
-        <a className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
+        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
           <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </a>
+        </Link>
         <nav aria-label="ניווט ראשי">
-          <a href="/articles">הבלוג</a>
-          <a href="/#questionnaire">המכתב שלך</a>
+          <Link href="/articles">הבלוג</Link>
+          <Link href="/#questionnaire">המכתב שלך</Link>
           <a href="/book">משוגעת</a>
-          <a href="/#meet">מפגש אישי</a>
+          <Link href="/#meet">מפגש אישי</Link>
         </nav>
       </header>
 
@@ -89,7 +90,7 @@ export default function AboutPage() {
         <section className="about-choose" aria-labelledby="choose-title">
           <h2 id="choose-title">אז, מה <strong>בא לך?</strong></h2>
           <div className="about-choose-grid">
-            <a href="/#questionnaire">לגלות משהו על עצמי <span>←</span></a>
+            <Link href="/#questionnaire">לגלות משהו על עצמי <span>←</span></Link>
             <a href="/book">לקרוא קצת ממני <span>←</span></a>
             <a href="https://wa.me/972548197733?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%96%D7%9C%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%A2%D7%9C%D7%99%D7%99%D7%9A%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%9B%D7%99%D7%A8" target="_blank" rel="noreferrer">לפגוש אותך <span>←</span></a>
           </div>
@@ -100,7 +101,7 @@ export default function AboutPage() {
       <footer>
         <span>© מזל טוב סולומון</span>
         <span>פחות להחזיק. יותר להרגיש.</span>
-        <a href="/">חזרה לדף הבית</a>
+        <Link href="/">חזרה לדף הבית</Link>
       </footer>
     </>
   );

@@ -3,6 +3,7 @@ import JourneyExperience from "./journey-experience";
 import PeonyBloom from "./peony-bloom";
 import BookStory from "./book-story";
 import SubscribeForm, { FORMS } from "./subscribe-form";
+import Link from "next/link";
 
 const Logo = ({ light = false }: { light?: boolean }) => (
   <span className={light ? "name-logo name-logo-light" : "name-logo"}>
@@ -114,27 +115,27 @@ export default function Home() {
               <h2 id="articles-title">בגוף ראשון</h2>
               <p className="home-articles-sub">טורים וסיפורים מהחיים שלי. על גוף, רצון, זוגיות ועונג, ועל מה שקורה אחרי שהאגדה נגמרת.</p>
             </div>
-            <a className="home-articles-all" href="/articles">לכל הבלוג <span aria-hidden="true">←</span></a>
+            <Link className="home-articles-all" href="/articles">לכל הבלוג <span aria-hidden="true">←</span></Link>
           </div>
           <div className="home-articles-grid">
-            <a className="home-article" href="/articles/paam-hayiti-nechmada">
+            <Link className="home-article" href="/articles/paam-hayiti-nechmada">
               <span className="home-article-meta">חדש · רצון ועונג · 3 דקות קריאה</span>
               <h3>פעם הייתי הרבה יותר נחמדה</h3>
               <p>מבחינה רוחנית, הייתי קרובה להתעלות מעל האגו. מבחינה מעשית, הייתי אישה בלי העדפה לגבי פיצה.</p>
               <b>לקריאה ←</b>
-            </a>
-            <a className="home-article" href="/articles/ani-ohevet-oto-lo-ba-li">
+            </Link>
+            <Link className="home-article" href="/articles/ani-ohevet-oto-lo-ba-li">
               <span className="home-article-meta">זוגיות · 4 דקות קריאה</span>
               <h3>אני אוהבת אותו. לא בא לי.</h3>
               <p>היד שלו חמה, ואצלי בפנים הטמפרטורה צונחת מתחת לאפס.</p>
               <b>לקריאה ←</b>
-            </a>
-            <a className="home-article" href="/articles/gam-sinderela-btinder">
+            </Link>
+            <Link className="home-article" href="/articles/gam-sinderela-btinder">
               <span className="home-article-meta">חדש · סאטירה · 7 דקות קריאה</span>
               <h3>גם סינדרלה בטינדר</h3>
               <p>הילדים אצל הנסיך, הכרכרה בחניה, וסינדרלה כבר מחליקה ימינה.</p>
               <b>לקריאה ←</b>
-            </a>
+            </Link>
             <article className="home-article-quote archive-velvet">
               <span>רגע לשמור</span>
               <blockquote>הגוף לא עושה דרמה.<br />הוא שולח חשבונית.</blockquote>
@@ -186,7 +187,7 @@ export default function Home() {
       <footer className="magazine-footer">
         <a className="footer-logo" href="#top" aria-label="מזל טוב סולומון — חזרה לראש העמוד"><Logo light /></a>
         <p>פחות להחזיק. יותר להרגיש.</p>
-        <nav aria-label="ניווט תחתון"><a href="/articles">הבלוג</a><a href="/about">מי אני</a><a href="#questionnaire">המכתב שלך</a><a href="/book">משוגעת</a></nav>
+        <nav aria-label="ניווט תחתון"><Link href="/articles">הבלוג</Link><a href="/about">מי אני</a><a href="#questionnaire">המכתב שלך</a><a href="/book">משוגעת</a></nav>
         <small>© מזל טוב סולומון · התשובות שלך לא נשמרות באתר</small>
       </footer>
     </div>
