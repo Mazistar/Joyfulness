@@ -293,7 +293,7 @@ export default function WrongManPage() {
           <section className="article-cta">
             <p className="kicker">ואם הבטן כבר צורחת לתוך הכרית</p>
             <h2>אולי הגיע הזמן לבדוק<br />איזה ״כן״ שייך לך.</h2>
-            <p>תשע שאלות קצרות על הרגע שבין מה שאת רוצה לבין מה שיוצא לך מהפה. בסוף מחכה לך דוח אישי.</p>
+            <p>12 שאלות קטנות על מה שבא לך, על מה שלא, ועל מה שקורה לזה בדרך החוצה. בסוף מחכה לך מכתב ממני.</p>
             <Link className="button button-light" href="/#questionnaire">מכתב ממני אלייך ←</Link>
           </section>
         </article>

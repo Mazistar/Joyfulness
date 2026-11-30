@@ -173,7 +173,7 @@ export default function PleasureArticlePage() {
           <section className="article-cta">
             <p className="kicker">אם משהו כאן נגע בך</p>
             <h2>אולי הגיע הזמן לבדוק<br />איזה ״כן״ שייך לך.</h2>
-            <p>תשע שאלות קצרות. בסוף יחכה לך דוח אישי שיחבר בעדינות בין התשובות שלך.</p>
+            <p>12 שאלות קטנות. בסוף מחכה לך מכתב ממני.</p>
             <Link className="button button-light" href="/#questionnaire">למסע הקצר אל ה״כן״ וה״לא״ שלי</Link>
           </section>
         </article>

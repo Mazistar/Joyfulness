@@ -50,6 +50,19 @@ export default async function ArticlesPage() {
         </section>
 
         <section className="articles-list" aria-label="רשימות">
+          <Link className="article-card" href="/articles/ba-li">
+            <div className="article-card-art rose" aria-hidden="true">
+              <span>כן. לא.<br />עוד.</span>
+              <i />
+            </div>
+            <div className="article-card-copy">
+              <p className="article-meta">חדש · רצון ועונג · 4 דקות קריאה</p>
+              <h2>בא לי.</h2>
+              <p>״או שאני אסכים. או שאני ארצה. מה אתה מעדיף?״ על ההבדל בין להסכים לבין לרצות, ועל המילה שאני הכי אוהבת: עוד.</p>
+              <span className="article-read">לקריאה <b aria-hidden="true">←</b></span>
+            </div>
+          </Link>
+
           <Link className="article-card" href="/articles/paam-hayiti-nechmada">
             <div className="article-card-art" aria-hidden="true">
               <span>עוגה שלמה.<br />בשבילי.</span>
@@ -104,13 +117,13 @@ export default async function ArticlesPage() {
 
           <Link className="article-card" href="/articles/hamitos-shel-lihyot-normalit">
             <div className="article-card-art rose" aria-hidden="true">
-              <span>אני מעדיפה<br />להיות חיה</span>
+              <span>לא בא לי.<br />ממש לא.</span>
               <i />
             </div>
             <div className="article-card-copy">
-              <p className="article-meta">גוף, קול ועונג · 7 דקות קריאה</p>
+              <p className="article-meta">גוף, קול ועונג · 4 דקות קריאה</p>
               <h2>חזקה עאלק.</h2>
-              <p>נורמלי הוא לא בהכרח בריא. לפעמים הגוף עוצר אותנו, לא מפני שבגד בנו — אלא מפני שהוא כבר לא מוכן שניעלם.</p>
+              <p>עשיתי כאילו לא מזיז לי. הגוף, מסתבר, לא קנה את הסיפור. על ילדה טובה, על נורמליות שעלתה לי ביוקר, ועל מנגו.</p>
               <span className="article-read">לקריאה <b aria-hidden="true">←</b></span>
             </div>
           </Link>

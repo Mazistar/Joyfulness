@@ -56,7 +56,7 @@ export default function BookPage() {
           </figure>
         </section>
 
-        <section className="bookp-voices">
+        <section className="bookp-voices" id="fairy">
           <h2>שתי נשים חיות בתוכה</h2>
           <div>
             <article><span>הפיה</span><p>גורמת לגוף שלה לומר כן, רגע לפני שהפחד מספיק לדבר.</p></article>
@@ -103,6 +103,10 @@ export default function BookPage() {
                 <figcaption>{photo.place || "\u00a0"}</figcaption>
               </figure>
             ))}
+          </div>
+          <div className="bookp-group">
+            <p className="bookp-group-title">ואם את עוד לא בטוחה:</p>
+            <p><a className="bookp-group-link" href="/mivchan">האם גם את משוגעת? · מבחן של שתי דקות ←</a></p>
           </div>
           <div className="bookp-group">
             <p className="bookp-group-title">יש גם קבוצה.</p>

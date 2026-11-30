@@ -23,6 +23,7 @@ export default function Home() {
           <a href="#articles">הבלוג</a>
           <a href="#questionnaire">המכתב שלך</a>
           <a href="/book">משוגעת</a>
+          <a href="/mivchan">גם את משוגעת?</a>
           <a href="#meet">מפגש אישי</a>
           <a href="/about">מי אני</a>
         </nav>
@@ -39,7 +40,7 @@ export default function Home() {
               היום.
             </h1>
             <p className="hero-subcopy">כולם מקבלים ממני ״כן״.<br />מתי אני אגיד כן לעצמי?</p>
-            <a className="hero-cta" href="#questionnaire">מכתב ממני אלייך · 3 דקות ←</a>
+            <a className="hero-cta" href="#questionnaire">מכתב ממני אלייך · 4 דקות ←</a>
             <p className="hero-offer">ליווי אישי לנשים שרוצות יותר מקום לעצמן, לרצון שלהן ולעונג.</p>
             <a className="hero-meet-link" href="#meet">או שנכיר ←</a>
           </div>
@@ -86,13 +87,20 @@ export default function Home() {
             <h2 id="questionnaire-title">יום חמישי, שמונה בערב.<br />סוף סוף התיישבת.<br /><strong>הטלפון מצלצל.</strong></h2>
             <p>כמה רגעים קטנים מהחיים שלך, ובסוף מחכה לך מכתב ממני.</p>
             <div className="questionnaire-meta" aria-label="פרטים">
-              <span>3 דקות</span><i>·</i><span>מכתב אישי</span><i>·</i><span>בלי ציונים</span>
+              <span>4 דקות</span><i>·</i><span>מכתב אישי</span><i>·</i><span>בלי ציונים</span>
             </div>
             <a className="cream-button" href="#questions">מה את עושה? ←</a>
           </div>
           <div className="questionnaire-app" id="questions">
             <JourneyExperience />
           </div>
+        </section>
+
+        <section className="mq-teaser" aria-labelledby="mq-teaser-title">
+          <p className="chapter-kicker">מבחן בלתי מדעי בעליל</p>
+          <h2 id="mq-teaser-title">האם גם את משוגעת?</h2>
+          <p>12 שאלות. שתי דקות. ותעודה רשמית שאף מוסד לא הסכים לאשר.</p>
+          <a className="chapter-buy" href="/mivchan">יאללה, תבדקו אותי ←</a>
         </section>
 
         <section className="meet-section" id="meet" aria-labelledby="meet-title">
@@ -187,7 +195,7 @@ export default function Home() {
       <footer className="magazine-footer">
         <a className="footer-logo" href="#top" aria-label="מזל טוב סולומון — חזרה לראש העמוד"><Logo light /></a>
         <p>פחות להחזיק. יותר להרגיש.</p>
-        <nav aria-label="ניווט תחתון"><Link href="/articles">הבלוג</Link><a href="/about">מי אני</a><a href="#questionnaire">המכתב שלך</a><a href="/book">משוגעת</a></nav>
+        <nav aria-label="ניווט תחתון"><Link href="/articles">הבלוג</Link><a href="/about">מי אני</a><a href="#questionnaire">המכתב שלך</a><a href="/book">משוגעת</a><a href="/mivchan">גם את משוגעת?</a></nav>
         <small>© מזל טוב סולומון · התשובות שלך לא נשמרות באתר</small>
       </footer>
     </div>

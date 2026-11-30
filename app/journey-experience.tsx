@@ -3,37 +3,17 @@
 import { useMemo, useState } from "react";
 import SubscribeForm, { FORMS } from "./subscribe-form";
 import {
+  chooseResult,
   interludes,
+  letterOpening,
   personalTouches,
   questions,
+  quietNear,
+  reliefNote,
   resultLetters,
   sofaTopics,
   type ResultKey,
 } from "./questionnaire-content";
-
-function chooseResult(answers: Record<string, string>): ResultKey {
-  const scores: Record<ResultKey, number> = {
-    fast_yes: 0,
-    relationship_boundary: 0,
-    chosen_yes: 0,
-  };
-
-  for (const question of questions) {
-    const selected = question.options.find((option) => option.value === answers[question.id]);
-    if (selected?.result) scores[selected.result] += 1;
-  }
-
-  const highest = Math.max(...Object.values(scores));
-  const tied = (Object.keys(scores) as ResultKey[]).filter((key) => scores[key] === highest);
-  if (tied.length === 1) return tied[0];
-
-  for (const question of questions) {
-    const selected = question.options.find((option) => option.value === answers[question.id]);
-    if (selected?.result && tied.includes(selected.result)) return selected.result;
-  }
-
-  return "chosen_yes";
-}
 
 export default function JourneyExperience() {
   const [step, setStep] = useState(0);
@@ -43,6 +23,34 @@ export default function JourneyExperience() {
   const [loading, setLoading] = useState(false);
   const [stopped, setStopped] = useState(false);
   const [error, setError] = useState("");
+  const [savingPdf, setSavingPdf] = useState(false);
+
+  // Saves only the letter as an A4 PDF (printing the page would print the whole site).
+  async function savePdf() {
+    const letter = document.querySelector<HTMLElement>(".simple-result");
+    if (!letter) return;
+    setSavingPdf(true);
+    try {
+      const html2pdf = (await import("html2pdf.js")).default;
+      await html2pdf()
+        .set({
+          margin: [12, 12, 14, 12],
+          filename: "michtav-mimazal.pdf",
+          image: { type: "jpeg", quality: 0.95 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            onclone: (doc: Document) => doc.body.classList.add("pdf-export-mode"),
+          },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+          pagebreak: { mode: ["css", "avoid-all"] },
+        })
+        .from(letter)
+        .save();
+    } finally {
+      setSavingPdf(false);
+    }
+  }
 
   const question = questions[step];
   const selected = answers[question?.id] ?? "";
@@ -50,30 +58,29 @@ export default function JourneyExperience() {
   const result = resultKey ? resultLetters[resultKey] : null;
   const personalTouch = useMemo(() => personalTouches[answers.free_hour] ?? personalTouches.unsure, [answers.free_hour]);
 
+  // One choice per question, so choosing moves on by itself (a short pause lets her see what she picked).
   function select(value: string) {
     setError("");
-    setAnswers((current) => ({ ...current, [question.id]: value }));
+    const id = question.id;
+    const atStep = step;
+    const nextAnswers = { ...answers, [id]: value };
+    setAnswers(nextAnswers);
+    window.setTimeout(() => {
+      if (interludes[id]) {
+        setInterlude(id);
+        return;
+      }
+      if (atStep === questions.length - 1) finish(nextAnswers);
+      else setStep(atStep + 1);
+    }, 280);
   }
 
-  function finish() {
+  function finish(finalAnswers: Record<string, string> = answers) {
     setLoading(true);
     window.setTimeout(() => {
-      setResultKey(chooseResult(answers));
+      setResultKey(chooseResult(finalAnswers));
       setLoading(false);
     }, 650);
-  }
-
-  function next() {
-    if (!selected) {
-      setError("בחרי את התשובה שהכי קרובה אלייך עכשיו. היא לא חייבת להיות מושלמת.");
-      return;
-    }
-    if (interludes[question.id]) {
-      setInterlude(question.id);
-      return;
-    }
-    if (step === questions.length - 1) finish();
-    else setStep((value) => value + 1);
   }
 
   function continueAfterInterlude() {
@@ -94,19 +101,30 @@ export default function JourneyExperience() {
     return (
       <div className="journey-app simple-report-app" aria-live="polite">
         <div className="simple-report-toolbar controls">
-          <button className="primary-action" type="button" onClick={() => window.print()}>לשמור או להדפיס</button>
+          <button className="primary-action" type="button" onClick={savePdf} disabled={savingPdf}>{savingPdf ? "מכינה קובץ…" : "לשמור את המכתב כ־PDF"}</button>
           <button className="secondary-action" type="button" onClick={reset}>למלא שוב</button>
         </div>
 
         <article className="simple-result" tabIndex={-1}>
           <header className="simple-result-head">
-            <p className="report-kicker">{result.eyebrow}</p>
+            <p className="report-kicker">המכתב שלך</p>
             <h2>{result.title}</h2>
             <p>זו לא הגדרה שלך. זה רק צילום קטן של המקום שבו ה״כן״ וה״לא״ שלך נמצאים עכשיו.</p>
           </header>
 
           <div className="simple-result-copy">
-            {result.opening.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <section className="letter-worldview">
+              {letterOpening.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </section>
+
+            {result.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+
+            {(quietNear[answers.quiet_near] || answers.free_evening === "relief") && (
+              <section className="letter-near">
+                {quietNear[answers.quiet_near] && <p>{quietNear[answers.quiet_near]}</p>}
+                {answers.free_evening === "relief" && <p>{reliefNote}</p>}
+              </section>
+            )}
 
             <section>
               <h3>{result.sectionTitle}</h3>
@@ -132,30 +150,37 @@ export default function JourneyExperience() {
 
             <aside className="fairy-whisper simple-fairy">
               <span>לחישה מהפיה</span>
+              <small>בספר ״משוגעת״, הפיה היא הקול שיודע לפניי. לפעמים היא לוחשת גם כאן.</small>
               <p>{result.fairyWhisper}</p>
+              <a href="/book#fairy">מי זאת הפיה? ←</a>
             </aside>
           </div>
 
           {(() => {
-            const topic = sofaTopics[answers.sofa] ?? sofaTopics.unsure;
+            const topic = sofaTopics[answers.sofa] ?? sofaTopics.want_more;
             const text = `היי מזל, קיבלתי את המכתב באתר. בא לי לדבר ${topic.message}.`;
             return (
               <section className="result-meet">
-                <span>מפגש אישי · רק את ואני</span>
-                <h3>{topic.opener}</h3>
-                <p>מתחילות בשיחת היכרות קצרה, בלי התחייבות. ואם זה מתאים לשתינו, נקבע שעה וחצי בקליניקה ברחובות.</p>
-                <a className="meet-button" href={`https://wa.me/972548197733?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">בא לי לדבר על זה ←</a>
+                <p className="result-invite">{topic.invite}</p>
+                {topic.note && <p className="result-care">{topic.note}</p>}
+                <p>ואם משהו במכתב הזה פגש אותך, ובא לך להכיר אותי קצת יותר, יש אצלי מקום על הספה. אפשר להתחיל משיחה.</p>
+                <p className="letter-signature">מזל טוב ♡</p>
+                <a className="meet-button" href={`https://wa.me/972548197733?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">בא לי לדבר איתך ←</a>
+                <p className="result-hint">נפתח וואטסאפ, ונוכל להכיר קצת.</p>
               </section>
             );
           })()}
 
+          <p className="letter-pdf-footer">מזל טוב סולומון · החיים, בגוף ראשון</p>
+
           <footer className="simple-result-footer">
-            <p>המכתב נבחר מתוך שלושה טקסטים שנכתבו מראש. שום דבר כאן לא הומצא עלייך ולא נועד לאבחן אותך.</p>
+            <p className="result-keep">המכתב הזה שלך. אולי תרצי לחזור אליו בעוד כמה ימים.</p>
+            <button className="secondary-action" type="button" onClick={savePdf} disabled={savingPdf}>{savingPdf ? "מכינה קובץ…" : "לשמור כ־PDF"}</button>
             <SubscribeForm
               className="stop-form result-subscribe"
               formId={FORMS.letters}
               inputId="result-email"
-              label="אם תרצי לקבל ממני מכתב כשעולה משהו חדש"
+              label="ואם בא לך, מדי פעם אני שולחת מכתב קטן במייל."
               thanks="קיבלתי. המכתב הבא יגיע אלייך."
             />
           </footer>
@@ -233,7 +258,6 @@ export default function JourneyExperience() {
           </div>
         </div>
         <div className="controls">
-          <button className="primary-action" type="button" onClick={next}>{step === questions.length - 1 ? "לקבל את המכתב שלי ←" : "להמשיך ←"}</button>
           {step > 0 && <button className="quiet-action" type="button" onClick={() => { setError(""); setStep((value) => value - 1); }}>→ לחזור</button>}
         </div>
         <p className="error" role="status">{error}</p>
