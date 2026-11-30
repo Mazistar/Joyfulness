@@ -4,7 +4,7 @@ import { getDb } from "@/db";
 import { articles } from "@/db/schema";
 import { requireArticleAdmin } from "@/lib/article-admin";
 import ArticleEditor from "./article-editor";
-import Link from "next/link";
+import Link from "@/components/plain-link";
 
 export const dynamic = "force-dynamic";
 

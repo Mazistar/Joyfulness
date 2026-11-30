@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/plain-link";
 import SubscribeForm, { FORMS } from "../subscribe-form";
 import { STAMPS, WORLDS, type Question } from "./questions";
 

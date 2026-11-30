@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/plain-link";
 
 export const metadata: Metadata = {
   title: "מי אני? — מזל טוב סולומון",

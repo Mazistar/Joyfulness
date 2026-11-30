@@ -7,7 +7,7 @@ import { articles } from "@/db/schema";
 import { getChatGPTUser } from "@/app/chatgpt-auth";
 import { isArticleAdmin } from "@/lib/article-admin";
 import { ArticleContent } from "@/lib/article-content";
-import Link from "next/link";
+import Link from "@/components/plain-link";
 
 export const dynamic = "force-dynamic";
 

@@ -3,7 +3,7 @@ import JourneyExperience from "./journey-experience";
 import PeonyBloom from "./peony-bloom";
 import BookStory from "./book-story";
 import SubscribeForm, { FORMS } from "./subscribe-form";
-import Link from "next/link";
+import Link from "@/components/plain-link";
 
 const Logo = ({ light = false }: { light?: boolean }) => (
   <span className={light ? "name-logo name-logo-light" : "name-logo"}>

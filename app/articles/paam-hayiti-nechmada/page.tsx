@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Fragment } from "react";
-import Link from "next/link";
+import Link from "@/components/plain-link";
 
 export const metadata: Metadata = {
   title: "פעם הייתי הרבה יותר נחמדה — מזל טוב סולומון",

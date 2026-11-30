@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/plain-link";
 import Quiz from "./quiz";
 
 export const metadata: Metadata = {

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { desc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { articles } from "@/db/schema";
-import Link from "next/link";
+import Link from "@/components/plain-link";
 
 export const metadata: Metadata = {
   title: "הבלוג · בגוף ראשון — מזל טוב סולומון",
