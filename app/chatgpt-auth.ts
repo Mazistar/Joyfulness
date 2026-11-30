@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { isCloudflareDeploy, verifiedAccessEmail } from "@/lib/cloudflare-access";
 
 export type ChatGPTUser = {
   userId: string;
@@ -20,6 +21,11 @@ const CALLBACK_PATH = "/callback";
 
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
   const requestHeaders = await headers();
+  if (isCloudflareDeploy()) {
+    const email = await verifiedAccessEmail(requestHeaders.get("cf-access-jwt-assertion"));
+    if (!email) return null;
+    return { userId: `cf-access:${email}`, displayName: email, email, fullName: null };
+  }
   const userId = requestHeaders.get(USER_ID_HEADER);
   const email = requestHeaders.get(USER_EMAIL_HEADER);
   if (!userId || !email) return null;
