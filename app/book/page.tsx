@@ -5,6 +5,7 @@ import Link from "@/components/plain-link";
 export const metadata: Metadata = {
   title: "משוגעת — ספר מאת מזל טוב סולומון",
   description: "היומן שהפך לרומן. נורמלית מדי בשביל המחלקה הסגורה. משוגעת מדי בשביל העולם בחוץ. ספר על אישה שמחזירה לעצמה את הגוף שלה.",
+  openGraph: { images: ["/images/meshugaat-cover.webp"], siteName: "מזל טוב סולומון", locale: "he_IL" },
 };
 
 const PAYBOX = "https://links.payboxapp.com/BofSynHdH3b";

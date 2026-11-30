@@ -4,6 +4,12 @@ import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    // One address for search engines: www.meshugaat.com -> meshugaat.com
+    const url = new URL(request.url);
+    if (url.hostname === "www.meshugaat.com") {
+      url.hostname = "meshugaat.com";
+      return Response.redirect(url.toString(), 301);
+    }
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and
     // the auxiliary service binding are absent from production builds.

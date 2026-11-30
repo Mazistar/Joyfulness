@@ -1,0 +1,7 @@
+# meshugaat.com — search engines and AI assistants are welcome.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://meshugaat.com/sitemap.xml
