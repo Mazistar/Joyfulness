@@ -32,7 +32,6 @@ export default function BookPage() {
       <main className="book-page">
         <section className="bookp-hero">
           <div className="bookp-hero-copy">
-            <p className="chapter-kicker">מזל טוב סולומון</p>
             <h1>משוגעת</h1>
             <p className="bookp-sub">היומן שהפך לרומן</p>
             <p className="bookp-tagline">נורמלית מדי בשביל המחלקה הסגורה.<br /><strong>משוגעת מדי בשביל העולם בחוץ.</strong></p>
