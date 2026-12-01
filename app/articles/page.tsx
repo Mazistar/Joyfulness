@@ -95,7 +95,7 @@ export default async function ArticlesPage() {
           </Link>
 
           <Link className="article-card" href="/articles/gam-sinderela-btinder">
-            <div className="article-card-art rose" aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/cinderella-bar-shoe.webp)" }} aria-hidden="true">
               <span>פרק ב׳<br />מתחיל עכשיו</span>
               <i />
             </div>
@@ -121,7 +121,7 @@ export default async function ArticlesPage() {
           </Link>
 
           <Link className="article-card" href="/articles/kama-makom-la-naim">
-            <div className="article-card-art" aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/velvet-burgundy.webp)" }} aria-hidden="true">
               <span>מה נעים<br />לך עכשיו?</span>
               <i />
             </div>
