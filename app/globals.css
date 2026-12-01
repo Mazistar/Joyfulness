@@ -1202,3 +1202,4 @@ h3 { font-weight:600; letter-spacing:0; }
 .article-photo img { display:block; width:100%; height:auto; border-radius:2px; filter:contrast(1.04); }
 @media (max-width:760px) { .article-photo { margin:30px 0; } }
 .article-body .article-single-word { margin:40px 0; color:var(--burgundy); text-align:center; font:300 clamp(58px,8vw,90px)/1 var(--display); }
+.article-card-art span.art-long { font-size:clamp(30px,3.6vw,44px); }
