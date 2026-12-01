@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
@@ -9,6 +8,7 @@ import { isArticleAdmin } from "@/lib/article-admin";
 import { ArticleContent } from "@/lib/article-content";
 import Link from "next/link";
 
+import SiteHeader from "@/app/site-header";
 export const dynamic = "force-dynamic";
 
 // If D1 is unavailable, treat the article as missing (404) instead of a server error.
@@ -42,10 +42,7 @@ export default async function ManagedArticlePage({ params, searchParams }: { par
 
   return (
     <>
-      <header className="inner-header article-header">
-        <Link className="article-brand" href="/" aria-label="Joyfulness — לדף הבית"><Image className="brand-logo" src="/images/joyfulness-logo.png" alt="Joyfulness" width={2172} height={724} priority /></Link>
-        <nav aria-label="ניווט ראשי"><Link href="/articles">כל המאמרים</Link><Link href="/#questionnaire">השאלון</Link><Link href="/#book">משוגעת</Link></nav>
-      </header>
+      <SiteHeader className="inner-header article-header" />
       <main className="article-page">
         <article>
           {article.status === "draft" && <div className="article-draft-banner">תצוגה מקדימה של טיוטה</div>}

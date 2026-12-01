@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "את יודעת מה כולם צריכים. אבל מה נעים לך? — מזל טוב סולומון",
   description: "״עשי מה שנעים לך.״ נשמע פשוט. רק שבאותו רגע גיליתי שאני מחפשת את התשובה בראש.",
@@ -99,16 +100,7 @@ const sections = [
 export default function PleasureArticlePage() {
   return (
     <>
-      <header className="inner-header article-header">
-        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
-          <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </Link>
-        <nav aria-label="ניווט ראשי">
-          <Link href="/articles">הבלוג</Link>
-          <Link href="/#questionnaire">המכתב שלך</Link>
-          <a href="/book">משוגעת</a>
-        </nav>
-      </header>
+      <SiteHeader className="inner-header article-header" />
 
       <main className="article-page">
         <article>
@@ -173,7 +165,7 @@ export default function PleasureArticlePage() {
           <section className="article-cta">
             <p className="kicker">אם משהו כאן נגע בך</p>
             <h2>אולי הגיע הזמן לבדוק<br />איזה ״כן״ שייך לך.</h2>
-            <p>תשע שאלות קצרות. בסוף יחכה לך דוח אישי שיחבר בעדינות בין התשובות שלך.</p>
+            <p>12 שאלות קטנות. בסוף מחכה לך מכתב ממני.</p>
             <Link className="button button-light" href="/#questionnaire">למסע הקצר אל ה״כן״ וה״לא״ שלי</Link>
           </section>
         </article>

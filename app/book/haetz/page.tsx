@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "העץ · פרק מתוך ״משוגעת״ — מזל טוב סולומון",
   description: "״אני אחבק אותך כשאני ארצה, לא בגלל שביקשת.״ פרק מתוך ״משוגעת״ מאת מזל טוב סולומון.",
@@ -11,17 +12,7 @@ const PAYBOX = "https://links.payboxapp.com/BofSynHdH3b";
 export default function TreeChapterPage() {
   return (
     <>
-      <header className="inner-header article-header">
-        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
-          <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </Link>
-        <nav aria-label="ניווט ראשי">
-          <a href="/book">משוגעת</a>
-          <Link href="/articles">הבלוג</Link>
-          <Link href="/#questionnaire">המכתב שלך</Link>
-          <Link href="/#meet">מפגש אישי</Link>
-        </nav>
-      </header>
+      <SiteHeader className="inner-header article-header" />
 
       <main className="chapter-page">
         <header className="chapter-hero">

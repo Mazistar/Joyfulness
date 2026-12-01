@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "משוגעת — ספר מאת מזל טוב סולומון",
   description: "היומן שהפך לרומן. נורמלית מדי בשביל המחלקה הסגורה. משוגעת מדי בשביל העולם בחוץ. ספר על אישה שמחזירה לעצמה את הגוף שלה.",
@@ -25,17 +26,7 @@ const readerPhotos = [
 export default function BookPage() {
   return (
     <>
-      <header className="inner-header article-header">
-        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
-          <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </Link>
-        <nav aria-label="ניווט ראשי">
-          <Link href="/articles">הבלוג</Link>
-          <Link href="/#questionnaire">המכתב שלך</Link>
-          <Link href="/#meet">מפגש אישי</Link>
-          <a href="/about">מי אני</a>
-        </nav>
-      </header>
+      <SiteHeader className="inner-header article-header" />
 
       <main className="book-page">
         <section className="bookp-hero">
@@ -56,7 +47,7 @@ export default function BookPage() {
           </figure>
         </section>
 
-        <section className="bookp-voices">
+        <section className="bookp-voices" id="fairy">
           <h2>שתי נשים חיות בתוכה</h2>
           <div>
             <article><span>הפיה</span><p>גורמת לגוף שלה לומר כן, רגע לפני שהפחד מספיק לדבר.</p></article>
@@ -103,6 +94,10 @@ export default function BookPage() {
                 <figcaption>{photo.place || "\u00a0"}</figcaption>
               </figure>
             ))}
+          </div>
+          <div className="bookp-group">
+            <p className="bookp-group-title">ואם את עוד לא בטוחה:</p>
+            <p><a className="bookp-group-link" href="/mivchan">האם גם את משוגעת? · מבחן של שתי דקות ←</a></p>
           </div>
           <div className="bookp-group">
             <p className="bookp-group-title">יש גם קבוצה.</p>

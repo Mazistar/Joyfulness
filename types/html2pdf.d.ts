@@ -3,6 +3,7 @@ declare module "html2pdf.js" {
     set(options: Record<string, unknown>): Html2PdfWorker;
     from(element: HTMLElement): Html2PdfWorker;
     toPdf(): Html2PdfWorker;
+    save(filename?: string): Promise<void>;
     get(key: string): Promise<{ output(type: "blob"): Blob }>;
   };
 
