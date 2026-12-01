@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/plain-link";
 
+import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "מי אני? — מזל טוב סולומון",
   description: "הסיפור האישי של מזל טוב סולומון — על הילדה הטובה, על הרגע שהגוף עצר, ועל עונג כדרך להכיר את עצמי.",
@@ -10,17 +11,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <header className="inner-header article-header">
-        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
-          <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </Link>
-        <nav aria-label="ניווט ראשי">
-          <Link href="/articles">הבלוג</Link>
-          <Link href="/#questionnaire">המכתב שלך</Link>
-          <a href="/book">משוגעת</a>
-          <Link href="/#meet">מפגש אישי</Link>
-        </nav>
-      </header>
+      <SiteHeader className="inner-header article-header" />
 
       <main className="about-page">
         <section className="about-hero" aria-labelledby="about-title">

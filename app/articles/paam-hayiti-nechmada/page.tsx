@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Fragment } from "react";
 import Link from "@/components/plain-link";
 
+import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "פעם הייתי הרבה יותר נחמדה — מזל טוב סולומון",
   description: "אם היו מוכרים אותי באיקאה, הייתי מגיעה באריזה שטוחה. על ״כן״ חשוד, עוגת שוקולד שלמה, והקשר בין להגיד לא לבין להרגיש עונג.",
@@ -493,16 +494,7 @@ const lines = (l: string[]) => l.map((line, i) => (
 export default function NicePage() {
   return (
     <>
-      <header className="inner-header article-header">
-        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
-          <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </Link>
-        <nav aria-label="ניווט ראשי">
-          <Link href="/articles">הבלוג</Link>
-          <Link href="/#questionnaire">המכתב שלך</Link>
-          <a href="/book">משוגעת</a>
-        </nav>
-      </header>
+      <SiteHeader className="inner-header article-header" />
 
       <main className="article-page">
         <article>

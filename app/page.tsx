@@ -5,6 +5,7 @@ import BookStory from "./book-story";
 import SubscribeForm, { FORMS } from "./subscribe-form";
 import Link from "@/components/plain-link";
 
+import SiteHeader from "@/app/site-header";
 const Logo = ({ light = false }: { light?: boolean }) => (
   <span className={light ? "name-logo name-logo-light" : "name-logo"}>
     <img src="/images/mark-woman.png" alt="" aria-hidden="true" />
@@ -15,20 +16,7 @@ const Logo = ({ light = false }: { light?: boolean }) => (
 export default function Home() {
   return (
     <div className="home-page">
-      <header className="magazine-header">
-        <a className="logo-link" href="#top" aria-label="מזל טוב סולומון — דף הבית">
-          <Logo />
-        </a>
-        <nav aria-label="ניווט ראשי">
-          <a href="#articles">הבלוג</a>
-          <a href="#questionnaire">המכתב שלך</a>
-          <a href="/book">משוגעת</a>
-          <a href="/mivchan">גם את משוגעת?</a>
-          <a href="#meet">מפגש אישי</a>
-          <a href="/about">מי אני</a>
-        </nav>
-        <a className="header-question" href="#meet">מפגש אישי</a>
-      </header>
+      <SiteHeader className="magazine-header" />
 
       <main id="top">
         <section className="editorial-hero" aria-labelledby="home-title">

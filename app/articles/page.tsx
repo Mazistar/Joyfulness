@@ -5,6 +5,7 @@ import { getDb } from "@/db";
 import { articles } from "@/db/schema";
 import Link from "@/components/plain-link";
 
+import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "הבלוג · בגוף ראשון — מזל טוב סולומון",
   description: "סיפורים, שיחות ומחשבות על גוף, רצון ועונג. מילים שאפשר להרגיש בגוף.",
@@ -31,16 +32,7 @@ export default async function ArticlesPage() {
   const managedArticles = await loadPublishedArticles();
   return (
     <>
-      <header className="inner-header">
-        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
-          <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </Link>
-        <nav aria-label="ניווט ראשי">
-          <Link href="/">דף הבית</Link>
-          <Link href="/#questionnaire">המכתב שלך</Link>
-          <a href="/book">משוגעת</a>
-        </nav>
-      </header>
+      <SiteHeader className="inner-header" />
 
       <main className="articles-page">
         <section className="articles-masthead">

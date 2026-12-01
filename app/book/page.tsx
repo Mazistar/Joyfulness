@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/plain-link";
 
+import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "משוגעת — ספר מאת מזל טוב סולומון",
   description: "היומן שהפך לרומן. נורמלית מדי בשביל המחלקה הסגורה. משוגעת מדי בשביל העולם בחוץ. ספר על אישה שמחזירה לעצמה את הגוף שלה.",
@@ -26,17 +27,7 @@ const readerPhotos = [
 export default function BookPage() {
   return (
     <>
-      <header className="inner-header article-header">
-        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
-          <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </Link>
-        <nav aria-label="ניווט ראשי">
-          <Link href="/articles">הבלוג</Link>
-          <Link href="/#questionnaire">המכתב שלך</Link>
-          <Link href="/#meet">מפגש אישי</Link>
-          <a href="/about">מי אני</a>
-        </nav>
-      </header>
+      <SiteHeader className="inner-header article-header" />
 
       <main className="book-page">
         <section className="bookp-hero">

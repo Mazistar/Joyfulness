@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/plain-link";
 
+import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "גם סינדרלה בטינדר — מזל טוב סולומון",
   description: "ערב אחד בבר תל אביבי עם סינדרלה, היפהפייה הנרדמת, בת הים הקטנה, כיפה אדומה ואליס. מה באמת קרה אחרי שהאגדה נגמרה.",
@@ -440,16 +441,7 @@ const renderLine = (line: Line, index: number) =>
 export default function CinderellaPage() {
   return (
     <>
-      <header className="inner-header article-header">
-        <Link className="article-brand" href="/" aria-label="מזל טוב סולומון — לדף הבית">
-          <span className="name-logo"><img src="/images/mark-woman.png" alt="" aria-hidden="true" /><span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span></span>
-        </Link>
-        <nav aria-label="ניווט ראשי">
-          <Link href="/articles">הבלוג</Link>
-          <Link href="/#questionnaire">המכתב שלך</Link>
-          <a href="/book">משוגעת</a>
-        </nav>
-      </header>
+      <SiteHeader className="inner-header article-header" />
 
       <main className="article-page">
         <article>
