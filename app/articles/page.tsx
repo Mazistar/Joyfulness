@@ -43,7 +43,7 @@ export default async function ArticlesPage() {
 
         <section className="articles-list" aria-label="רשימות">
           <Link className="article-card" href="/articles/ba-li">
-            <div className="article-card-art rose" aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/blog/ba-li.webp)" }} aria-hidden="true">
               <span>כן. לא.<br />עוד.</span>
               <i />
             </div>
@@ -56,7 +56,7 @@ export default async function ArticlesPage() {
           </Link>
 
           <Link className="article-card" href="/articles/paam-hayiti-nechmada">
-            <div className="article-card-art" aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/blog/nechmada.webp)" }} aria-hidden="true">
               <span>עוגה שלמה.<br />בשבילי.</span>
               <i />
             </div>
@@ -69,7 +69,7 @@ export default async function ArticlesPage() {
           </Link>
 
           <Link className="article-card" href="/articles/ani-ohevet-oto-lo-ba-li">
-            <div className="article-card-art rose" aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/blog/lo-ba-li.webp)" }} aria-hidden="true">
               <span>אישה קפואה<br />לא אוכלת ככה מנגו</span>
               <i />
             </div>
@@ -82,7 +82,7 @@ export default async function ArticlesPage() {
           </Link>
 
           <Link className="article-card" href="/articles/eich-livchor-et-hagever-halo-nachon">
-            <div className="article-card-art" aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/blog/gever.webp)" }} aria-hidden="true">
               <span>תברחי.<br />רק בדקתי ערנות.</span>
               <i />
             </div>
@@ -108,7 +108,7 @@ export default async function ArticlesPage() {
           </Link>
 
           <Link className="article-card" href="/articles/hamitos-shel-lihyot-normalit">
-            <div className="article-card-art rose" aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/blog/hazaka.webp)" }} aria-hidden="true">
               <span>לא בא לי.<br />ממש לא.</span>
               <i />
             </div>

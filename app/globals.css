@@ -1192,7 +1192,7 @@ h3 { font-weight:600; letter-spacing:0; }
 
 /* ===== Blog cards with sensory photos (brand book: image = the feeling under the words) ===== */
 .article-card-art.has-photo { background-color:#2b1f1c; background-size:cover; background-position:center; color:var(--paper); }
-.article-card-art.has-photo::before { width:auto; height:auto; inset:0; top:0; right:0; border:0; border-radius:0; background:linear-gradient(180deg,rgba(36,31,29,.05) 30%,rgba(36,31,29,.55)); }
+.article-card-art.has-photo::before { width:auto; height:auto; inset:0; top:0; right:0; border:0; border-radius:0; background:linear-gradient(180deg,rgba(36,31,29,.24),rgba(36,31,29,.56)); }
 .article-card-art.has-photo::after { display:none; }
 .article-card-art.has-photo span { text-shadow:0 2px 18px rgba(0,0,0,.35); }
 .article-card-art.has-photo i { background:var(--paper); opacity:.8; }
