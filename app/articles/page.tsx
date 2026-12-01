@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { desc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
@@ -43,7 +44,7 @@ export default async function ArticlesPage() {
 
         <section className="articles-list" aria-label="רשימות">
           <Link className="article-card" href="/articles/ba-li">
-            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/blog/ba-li.webp)" }} aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ "--img": "url(/images/blog/ba-li.webp)" } as CSSProperties} aria-hidden="true">
               <span>כן. לא.<br />עוד.</span>
               <i />
             </div>
@@ -56,7 +57,7 @@ export default async function ArticlesPage() {
           </Link>
 
           <Link className="article-card" href="/articles/paam-hayiti-nechmada">
-            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/blog/nechmada.webp)" }} aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ "--img": "url(/images/blog/nechmada.webp)" } as CSSProperties} aria-hidden="true">
               <span>עוגה שלמה.<br />בשבילי.</span>
               <i />
             </div>
@@ -69,7 +70,7 @@ export default async function ArticlesPage() {
           </Link>
 
           <Link className="article-card" href="/articles/ani-ohevet-oto-lo-ba-li">
-            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/blog/lo-ba-li.webp)" }} aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ "--img": "url(/images/blog/lo-ba-li.webp)" } as CSSProperties} aria-hidden="true">
               <span className="art-long">ביסים קטנים, גיברת.<br />לאן את ממהרת?</span>
               <i />
             </div>
@@ -82,7 +83,7 @@ export default async function ArticlesPage() {
           </Link>
 
           <Link className="article-card" href="/articles/eich-livchor-et-hagever-halo-nachon">
-            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/blog/gever.webp)" }} aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ "--img": "url(/images/blog/gever.webp)" } as CSSProperties} aria-hidden="true">
               <span>תברחי.<br />רק בדקתי ערנות.</span>
               <i />
             </div>
@@ -95,7 +96,7 @@ export default async function ArticlesPage() {
           </Link>
 
           <Link className="article-card" href="/articles/gam-sinderela-btinder">
-            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/blog/sinderela.webp)" }} aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ "--img": "url(/images/blog/sinderela.webp)" } as CSSProperties} aria-hidden="true">
               <span>פרק ב׳<br />מתחיל עכשיו</span>
               <i />
             </div>
@@ -108,7 +109,7 @@ export default async function ArticlesPage() {
           </Link>
 
           <Link className="article-card" href="/articles/hamitos-shel-lihyot-normalit">
-            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/blog/hazaka.webp)" }} aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ "--img": "url(/images/blog/hazaka.webp)" } as CSSProperties} aria-hidden="true">
               <span>לא בא לי.<br />ממש לא.</span>
               <i />
             </div>
@@ -121,7 +122,7 @@ export default async function ArticlesPage() {
           </Link>
 
           <Link className="article-card" href="/articles/kama-makom-la-naim">
-            <div className="article-card-art has-photo" style={{ backgroundImage: "url(/images/blog/naim.webp)" }} aria-hidden="true">
+            <div className="article-card-art has-photo" style={{ "--img": "url(/images/blog/naim.webp)" } as CSSProperties} aria-hidden="true">
               <span>מה נעים<br />לך עכשיו?</span>
               <i />
             </div>

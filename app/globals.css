@@ -1203,3 +1203,13 @@ h3 { font-weight:600; letter-spacing:0; }
 @media (max-width:760px) { .article-photo { margin:30px 0; } }
 .article-body .article-single-word { margin:40px 0; color:var(--burgundy); text-align:center; font:300 clamp(58px,8vw,90px)/1 var(--display); }
 .article-card-art span.art-long { font-size:clamp(30px,3.6vw,44px); }
+
+/* ===== Blog photo cards: hover = the photo breathes in, the words warm up ===== */
+.article-card-art.has-photo { background:#2b1f1c; isolation:isolate; }
+.article-card-art.has-photo::after { display:block; content:""; position:absolute; inset:0; z-index:-1; border:0; border-radius:0; width:auto; height:auto; left:0; bottom:0; background:var(--img) center/cover no-repeat; transform:scale(1.001); transition:transform 1.6s cubic-bezier(.2,.7,.2,1), filter 1.2s ease; }
+.article-card-art.has-photo::before { z-index:0; transition:opacity .9s ease; }
+.article-card-art.has-photo span { z-index:2; transition:font-weight .7s ease, letter-spacing .7s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.article-card:hover .article-card-art.has-photo::after, .article-card:focus-visible .article-card-art.has-photo::after { transform:scale(1.07); filter:saturate(1.12); }
+.article-card:hover .article-card-art.has-photo::before, .article-card:focus-visible .article-card-art.has-photo::before { opacity:.72; }
+.article-card:hover .article-card-art.has-photo span, .article-card:focus-visible .article-card-art.has-photo span { font-weight:450; letter-spacing:.01em; transform:translateY(-4px); }
+@media (prefers-reduced-motion:reduce) { .article-card-art.has-photo::after, .article-card-art.has-photo span { transition:none; } .article-card:hover .article-card-art.has-photo::after { transform:none; } }
