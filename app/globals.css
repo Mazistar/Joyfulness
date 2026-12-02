@@ -1213,3 +1213,10 @@ h3 { font-weight:600; letter-spacing:0; }
 .article-card:hover .article-card-art.has-photo::before, .article-card:focus-visible .article-card-art.has-photo::before { opacity:.72; }
 .article-card:hover .article-card-art.has-photo span, .article-card:focus-visible .article-card-art.has-photo span { font-weight:450; letter-spacing:.01em; transform:translateY(-4px); }
 @media (prefers-reduced-motion:reduce) { .article-card-art.has-photo::after, .article-card-art.has-photo span { transition:none; } .article-card:hover .article-card-art.has-photo::after { transform:none; } }
+
+
+/* Hero: "איזה מזל שבאת" + big self-explaining button (2.12.2026) */
+.hero-lucky { margin:-10px 0 22px; color:var(--muted); font-family:var(--sans); font-size:clamp(17px,1.4vw,20px); font-weight:300; letter-spacing:.01em; }
+.hero-cta.hero-cta-big { flex-direction:column; align-items:flex-start; gap:4px; padding:18px 34px 17px; min-height:64px; font-size:clamp(19px,1.6vw,22px); line-height:1.25; }
+.hero-cta.hero-cta-big small { font-size:14px; font-weight:300; line-height:1.4; opacity:.88; max-width:34ch; }
+@media (max-width:760px) { .hero-cta.hero-cta-big { width:100%; padding:18px 24px; } }

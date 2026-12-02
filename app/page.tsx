@@ -27,8 +27,12 @@ export default function Home() {
               <strong>חזקה</strong>
               היום.
             </h1>
+            <p className="hero-lucky">איזה מזל שבאת.</p>
             <p className="hero-subcopy">כולם מקבלים ממני ״כן״.<br />מתי אני אגיד כן לעצמי?</p>
-            <a className="hero-cta" href="#questionnaire">מכתב ממני אלייך · 4 דקות ←</a>
+            <a className="hero-cta hero-cta-big" href="#questionnaire">
+              <span>מכתב ממני אלייך ←</span>
+              <small>כמה רגעים קטנים מהחיים שלך, ובסוף מחכה לך מכתב ממני · 4 דקות</small>
+            </a>
             <p className="hero-offer">ליווי אישי לנשים שרוצות יותר מקום לעצמן, לרצון שלהן ולעונג.</p>
             <a className="hero-meet-link" href="#meet">או שנכיר ←</a>
           </div>
