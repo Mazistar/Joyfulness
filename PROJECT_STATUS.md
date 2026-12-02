@@ -106,3 +106,10 @@
 
 **2.12.2026 · Claude**
 Meshugaat Studio נוצרה ב-`~/Projects/Meshugaat Studio`: 8 תיקיות, תתי-תיקיות ב-02 ו-03, `SOURCES.csv` ריק (כותרות בלבד) ב-02/03/08, וקובץ `קרא אותי.md`. שני הסרטונים הסופיים **הועתקו** (לא הועברו) ל-06 בשם `2026-12_instagram_כמה-נשים-היית(-2).mp4`; המקורים נשארו ב-Downloads. שום דבר לא נמחק.
+
+**2.12.2026 · Claude — בדיקת ייצוב**
+- AGENTS.md, BRAND_BOOK.md, CLAUDE.md, PROJECT_STATUS.md נמצאים ב-`site` מאז `ab4cb60` (מזל אישרה בלילה). ה-Mac עוד לא משך אותם — לכן הם לא נראו בתיקייה.
+- נוספה ל-AGENTS.md טבלת נתיבים מדויקים (תמונות, וידאו, מוזיקה, הקלטות, תוצרים) + רשימת "לא נכנס ל-GitHub".
+- `.gitignore` מורחב: וידאו, אודיו, `.whisper`, `.psd`, `.zip`, `.docx`, `.pdf`.
+- נבדק: אין במאגר `.env`, מפתחות, וידאו או אודיו. 5 תמונות ב-`public/` שוקלות 1.8–3MB (`meshugaat-editorial-final.jpg`, `meshugaat-editorial-v2.png`, `report-mazi.png`, `hero-warm-v2.png`, `report-thread.png`) — לבדוק אם בשימוש ולהקטין ל-webp. פתוח.
+- ענף ברירת המחדל ב-GitHub עדיין `main` → מזל משנה ל-`site` (Settings → Branches). פתוח.

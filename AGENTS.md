@@ -76,6 +76,25 @@ Meshugaat Studio/
 - לאתר נכנס רק עותק מוקטן (webp ≤1400px) ל-`public/images/` במאגר. המקור נשאר ב-Studio.
 - לא מוחקים ולא מעבירים קבצים בלי אישור מזל.
 
+**נתיבים מדויקים — איפה מחפשים ואיפה שומרים** (`S` = `/Users/mazisolomon/Projects/Meshugaat Studio`):
+
+| מה | איפה לחפש | איפה לשמור תוצר |
+| --- | --- | --- |
+| תמונות של מזל | `S/01 Personal Archive/Images` | — |
+| סרטונים של מזל (גלם) | `S/01 Personal Archive/Videos` | — |
+| תמונות/וידאו חושיים (רקעים) | `S/02 Sensory Library/<Softness…Human>` + `SOURCES.csv` | — |
+| מוזיקה | `S/03 Sound Library/Music` + `SOURCES.csv` | — |
+| הקלטות קול של מזל | `S/03 Sound Library/Voice` | גרסה נקייה ליד המקור, סיומת `_clean` |
+| לוגו, פונטים, כריכה, תבניות | `S/04 Brand Assets/...` | — |
+| רילס/קרוסלות/מאמרים בעבודה | `S/05 Content Studio/<Reels|Carousels|Articles|Scripts>/<YYYY-MM נושא>/` | אותה תיקייה |
+| מאושר לפרסום | — | `S/06 Ready to Publish/<Instagram|Website|WhatsApp|Newsletter>` |
+| פורסם | — | `S/07 Published` (`YYYY-MM-DD_פלטפורמה_שם`) |
+| תמונה לאתר | מקור מ-`S` | `public/images/` במאגר (webp ≤1400px) |
+
+**מקומות ישנים — עד שהמעבר יושלם** (רק לקריאה, לא לשמור בהם תוצרים חדשים): `~/Downloads` (Pexels, מוזיקה מ-Mixkit, ייצואי קנבה), `~/Documents/Claude/Projects/משוגעת/סרטונים לאינסטה` ו-`ספריית סאונד`, הקלטות QuickTime ב-`~/Library/Mobile Documents/com~apple~QuickTimePlayerX/Documents`. המיפוי המלא: PROJECT_STATUS.md.
+
+**מה לא נכנס ל-GitHub לעולם:** כתב היד "משוגעת", קבצי `.env*`/מפתחות, וידאו/אודיו (`.mp4 .mov .wav .m4a .mp3 .aif`), קבצי מקור כבדים (`.psd .zip`, תמונות מקור). `.gitignore` חוסם את רובם; לפני commit לבדוק `git status`.
+
 ## כללים
 
 - לא לשנות טקסטים או עיצוב בלי אישור של מזל. עריכה וליטוש — לא המצאה מחדש.
