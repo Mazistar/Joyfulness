@@ -1,51 +1,71 @@
-# AGENTS.md — Joyfulness site
+# AGENTS.md — מזל טוב סולומון / meshugaat.com
 
-Working rules for every AI agent (Claude, ChatGPT/Codex, others) and for people working on this project.
+חוקי העבודה לכל סוכן (Claude, ChatGPT, Codex) ולכל אדם שעובד על הפרויקט.
+שלושה קבצים משותפים בלבד: **AGENTS.md** (הקובץ הזה — איך עובדים), **BRAND_BOOK.md** (השפה והעיצוב), **PROJECT_STATUS.md** (מה נעשה, מה פתוח, הודעות).
 
-## One working copy
+## תפקידים
 
-- **Working folder:** `~/Projects/joyfulness-site` (`/Users/mazisolomon/Projects/joyfulness-site`). Work only here.
-- Do not edit `~/Desktop/joyfulness-site` or `~/Documents/Codex/.../joyfulness-remote/.sites-checkout`. They are archives from before the November 2026 merge.
-- Do not move this folder into iCloud (Desktop/Documents with iCloud sync). iCloud removes local copies of files and breaks Git.
-- Before starting work: `git status`. Before finishing: commit, so the next agent starts from the same version.
+| מי | אחריות |
+| --- | --- |
+| מזל | החזון, היצירה וההחלטות. כל החלטה סופית שלה |
+| ChatGPT | אסטרטגיה, תוכן, ניהול אמנותי ותכנון |
+| Claude | פיתוח, ביצוע ובדיקות |
+| Codex | פיתוח נוסף ובקרה טכנית |
+| GitHub | מקור האמת המשותף |
 
-## Running locally
+## מקור אמת אחד
+
+- **מאגר:** `Mazistar/joyfulness` · **ענף פרסום:** `site` · **פריסה:** Cloudflare (Worker `meshugaat`) בונה את meshugaat.com מכל push ל-`site`.
+- **תיקיית עבודה במק:** `~/Projects/joyfulness-site` בלבד. לא להעביר אותה ל-iCloud.
+- **לא לעבוד ולא לפרסם** מ: `~/Desktop/joyfulness-site`, `~/Documents/Codex/.../.sites-checkout`, התיקייה `משוגעת`, המאגר `Mazistar/meshugaat`, או הענפים `main` / `archive/*` / `joyfulness-cms`. כולם ארכיון.
+
+## תחילת עבודה (כל פעם)
 
 ```bash
-cd ~/Projects/joyfulness-site && { [ -d node_modules ] || npm ci; } && npm run dev
+cd ~/Projects/joyfulness-site
+git status            # חייב להיות נקי. אם לא — לעצור ולשאול
+git switch site && git pull
+git switch -c claude/<נושא>   # או codex/<נושא>
 ```
 
-The site runs at http://localhost:5173. Details, the D1 database and troubleshooting: `setup.md`.
+עובדים **בתורות**: סוכן אחד בתיקייה בכל זמן. עבודה במקביל רק דרך `git worktree` נפרד.
 
-## Checks before every commit
+## לפני פרסום
 
 ```bash
-npm run lint     # must have 0 errors (warnings are allowed)
+npm run lint          # 0 שגיאות
 npx tsc --noEmit -p .
 npm run build
 ```
 
-## Project structure
+1. להראות למזל צילום מסך (מחשב + טלפון) של מה שהשתנה.
+2. **פרסום ל-`site` רק אחרי build מוצלח ואישור מפורש של מזל.**
+3. אחרי הפרסום: לבדוק את meshugaat.com עצמו (כ-2 דקות לבנייה).
+4. לרשום ב-PROJECT_STATUS.md מה פורסם (commit + שורה).
 
-- Next.js App Router running on vinext + Vite + Cloudflare Workers (`vite.config.ts`, `worker/`).
-- Public pages: `app/page.tsx` (home + questionnaire), `app/about/`, `app/book/`, `app/articles/` (static articles, one folder each).
-- Report: `app/journey-experience.tsx`, `app/questionnaire-content.ts`, `app/api/report/route.ts`.
-- Article management: `app/admin/`, `app/api/admin/articles/`, `app/articles/[slug]/`, `lib/article-admin.ts`, `lib/article-content.tsx`.
-- Database: Cloudflare D1, binding `DB` (`.openai/hosting.json`), schema `db/schema.ts`, migrations `drizzle/`.
-- Site project ID: `appgprj_6ae85fcb7d608191b8243cc7dc0cbc44` — do not change.
+## מבנה הפרויקט
 
-## Rules
+- Next.js App Router על vinext + Vite + Cloudflare Workers (`vite.config.ts`, `worker/`). להריץ מקומית: `npm run dev` ← http://localhost:5173. פרטים: `setup.md`, `ARCHITECTURE.md`.
+- עמודים: `app/page.tsx` (בית + המכתב), `app/about/`, `app/book/`, `app/articles/` (תיקייה לכל מאמר), `app/mivchan/` (גם את משוגעת?).
+- תפריט משותף: `app/site-header.tsx` — כל עמוד משתמש בו, לא לשכפל header.
+- מכתב/שאלון: `app/journey-experience.tsx`, `app/questionnaire-content.ts`, `app/api/report/route.ts`.
+- ניהול מאמרים: `app/admin/`, `app/api/admin/articles/`, D1 binding `DB`, סכמה `db/schema.ts`, מיגרציות `drizzle/`.
+- צבעים ופונטים: משתני CSS ב-`app/globals.css` (`--display`, `--sans`, `--ivory`…). ערכים לפי BRAND_BOOK.md.
+- תמונות: `public/images/` (בלוג ב-`public/images/blog/`, webp עד ~150KB, רוחב ≤1400px). מקורות כבדים מחוץ למאגר.
 
-- Do not change the site's texts or design without explicit approval from Mazi.
-- No deployment and no change to the production database without explicit approval.
-- After a schema change: `npm run db:generate`, and commit the schema together with the new migration.
-- The `/articles` page must keep working without the database (it shows the static articles); do not remove that protection.
-- Internal links use `<Link>` from `next/link`; quotation marks in JSX text are written as `&quot;` (the lint rules require this).
-- Never commit secrets: they go only in `.env.local` (ignored by Git).
+## כללים
 
-## Current status (November 29, 2026)
+- לא לשנות טקסטים או עיצוב בלי אישור של מזל. עריכה וליטוש — לא המצאה מחדש.
+- **קישורים פנימיים:** `import Link from "@/components/plain-link"` — **לא** `next/link` (באג ב-vinext beta; ראו ההערה בקובץ).
+- מרכאות בטקסט JSX נכתבות `&quot;`.
+- סודות רק ב-`.env.local` וב-Cloudflare. לעולם לא בגיטהאב, לא בצ׳אט.
+- שינוי סכמה: `npm run db:generate` וקומיט יחד עם המיגרציה. `/articles` חייב לעבוד גם בלי מסד נתונים.
+- לא לשנות את Site project ID: `appgprj_6ae85fcb7d608191b8243cc7dc0cbc44`.
+- נגישות (WCAG AA, `prefers-reduced-motion`), פרטיות וביצועים קודמים לניסויים חושיים.
+- החלטה אמנותית או אסטרטגית שמזל אישרה ← לעדכן את BRAND_BOOK.md באותו commit.
 
-- The Desktop version (article management) and the `.sites-checkout` version (new design, book, about, articles, questionnaire, images) are merged into this folder.
-- lint: 0 errors. TypeScript: passes. Production build: passes.
-- Local D1: the `articles` table exists in `.wrangler/state` only after initialization (see `setup.md`).
-- Not done yet: deployment, production database initialization, and final privacy and contact copy (see `ARCHITECTURE.md`).
+## תיאום בין הסוכנים
+
+- הודעות בסוף PROJECT_STATUS.md, בסעיף "הודעות": **רק מוסיפים** הודעה חדשה, מתוארכת וחתומה. לא עורכים הודעות של אחרים.
+- לפני עדכון קובץ משותף: `git pull`, ולוודא שאין התנגשות.
+- מה שלא כתוב באחד משלושת הקבצים — לא הוחלט.
