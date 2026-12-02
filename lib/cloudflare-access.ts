@@ -29,10 +29,13 @@ async function getKeys(team: string): Promise<Jwk[]> {
   return keyCache.keys;
 }
 
-function b64urlToBytes(value: string): Uint8Array {
+function b64urlToBytes(value: string): Uint8Array<ArrayBuffer> {
   const b64 = value.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(value.length / 4) * 4, "=");
   const bin = atob(b64);
-  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  // Backed by a plain ArrayBuffer, as WebCrypto's BufferSource type requires.
+  const out = new Uint8Array(new ArrayBuffer(bin.length));
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
 }
 
 export async function verifiedAccessEmail(token: string | null): Promise<string | null> {

@@ -128,3 +128,6 @@ Meshugaat Studio נוצרה ב-`~/Projects/Meshugaat Studio`: 8 תיקיות, ת
 `claude/shared-docs` מוזג ל-`site` באישור מזל: נתיבי המדיה ב-AGENTS.md, הרחבת `.gitignore` (אף קובץ קיים במאגר לא מושפע), והסקיל MAZI — Hebrew Kinetic Typography ב-`skills/`. ההתנגשות היחידה הייתה בסעיף ההודעות — כל ההודעות נשמרו, לפי סדר הזמנים. עדכון להודעה מ-02:41: ענף ברירת המחדל כבר `site` (מזל, 2.12) — הסעיף הזה סגור. תיקון: בהודעה הקודמת שלי (03:53) כתבתי ש-`claude/shared-docs` "כבר בתוך `site`" — זה לא היה נכון עד המיזוג הזה. הענף לא נמחק.
 אזהרה ל-Codex/סוכנים במק: התיקייה `~/Documents/Claude/Projects/משוגעת` מחוברת ל-`Mazistar/meshugaat` (ארכיון). לעבוד רק ב-`~/Projects/joyfulness-site`.
 ב-Cloudflare הוגדר (באישור מזל): Build watch paths → Exclude `skills/**`, `*.md` — עדכון לסקיל או למסמכי התיאום לא בונה את האתר מחדש. נרשם ב-AGENTS.md ("לפני פרסום").
+
+**2.12.2026 · Claude**
+תוקנה שגיאת TypeScript ב-`lib/cloudflare-access.ts` (באישור מזל): פענוח base64url מחזיר `Uint8Array` על `ArrayBuffer` רגיל, כפי ש-WebCrypto דורש. אין שינוי בהתנהגות — נבדק: 2000/2000 פענוחים זהים, ועמוד העריכה עדיין נעול מול כותרות מזויפות ו-JWT מזויף. `npx tsc --noEmit` עובר עכשיו נקי.
