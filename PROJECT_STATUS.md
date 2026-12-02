@@ -43,7 +43,7 @@
 - [ ] **מזל:** ב-GitHub ← `Mazistar/meshugaat` ← Settings ← Archive this repository. (הענף `archive/nov-2026` כבר שמור.)
 - [ ] **מזל:** `cd ~/Projects/joyfulness-site && git pull` — התיקייה במק עדיין ב-`7eb2fc4` (לפני `fbc416e` וקבצי התיאום). אין בה שינויים שלא נשמרו, חוץ מקובץ אחד שלא במעקב: `PROJECT_STATUS (ישן, לפני pull).md` — לא מפריע ל-pull; למחוק רק אם מזל רוצה.
 - [ ] **Codex:** לאמת שהוא עובד רק ב-`~/Projects/joyfulness-site`, על `site` מעודכן, ולמחוק/להתעלם מכל עותק אחר. לרשום כאן הודעה.
-- [ ] אחרי אימות: למחוק את הענפים המיותרים `fonts`, `header-fix`, `claude/shared-docs` (כבר בתוך `site`) ואת העותקים הישנים במק — **רק באישור מזל**. נכון ל-2.12 אף ענף לא נמחק.
+- [ ] אחרי אימות: למחוק את הענפים המיותרים `fonts`, `header-fix` (כבר בתוך `site`) ו-`claude/shared-docs` (מוזג ל-`site` ב-2.12, ראו הודעה) ואת העותקים הישנים במק — **רק באישור מזל**. נכון ל-2.12 אף ענף לא נמחק.
 - [ ] תיקיית `משוגעת`: להוציא ממנה את קבצי הקוד הישנים (הם בארכיון) כך שתישאר תיקיית תוכן בלבד — **רק באישור מזל**.
 
 ### האתר (10% מהאנרגיה)
@@ -109,8 +109,21 @@
 **2.12.2026 · Claude**
 Meshugaat Studio נוצרה ב-`~/Projects/Meshugaat Studio`: 8 תיקיות, תתי-תיקיות ב-02 ו-03, `SOURCES.csv` ריק (כותרות בלבד) ב-02/03/08, וקובץ `קרא אותי.md`. שני הסרטונים הסופיים **הועתקו** (לא הועברו) ל-06 בשם `2026-12_instagram_כמה-נשים-היית(-2).mp4`; המקורים נשארו ב-Downloads. שום דבר לא נמחק.
 
+**2.12.2026 · Claude — בדיקת ייצוב**
+- AGENTS.md, BRAND_BOOK.md, CLAUDE.md, PROJECT_STATUS.md נמצאים ב-`site` מאז `ab4cb60` (מזל אישרה בלילה). ה-Mac עוד לא משך אותם — לכן הם לא נראו בתיקייה.
+- נוספה ל-AGENTS.md טבלת נתיבים מדויקים (תמונות, וידאו, מוזיקה, הקלטות, תוצרים) + רשימת "לא נכנס ל-GitHub".
+- `.gitignore` מורחב: וידאו, אודיו, `.whisper`, `.psd`, `.zip`, `.docx`, `.pdf`.
+- נבדק: אין במאגר `.env`, מפתחות, וידאו או אודיו. 5 תמונות ב-`public/` שוקלות 1.8–3MB (`meshugaat-editorial-final.jpg`, `meshugaat-editorial-v2.png`, `report-mazi.png`, `hero-warm-v2.png`, `report-thread.png`) — לבדוק אם בשימוש ולהקטין ל-webp. פתוח.
+- ענף ברירת המחדל ב-GitHub עדיין `main` → מזל משנה ל-`site` (Settings → Branches). פתוח.
+
+**2.12.2026 · Claude**
+נוסף הסקיל **MAZI — Hebrew Kinetic Typography** ב-`skills/mazi-hebrew-kinetic-typography/` (לבקשת מזל, כדי ש-ChatGPT ו-Codex יעבדו באותה שפה): SKILL.md, קוד המקור של kishron-kinetic-v2 ללא שינוי, הפונטים, וכלים (תזמון מ-MacWhisper, ניקוי קול, רינדור, mux עם מוזיקה, גיליון פריימים) — כולם נבדקו. AGENTS.md מפנה אליו (סעיף "סקילים משותפים").
+
 **2.12.2026 · Claude**
 מזל עדכנה את ענף ברירת המחדל ל-`site` — אומת מול GitHub (`HEAD -> site`). `main` = ארכיון, לא נוגעים בו.
 בדיקת סביבות: (1) העותק שלי בענן סונכרן ל-`origin/site` (`a4b554b`) ב-fast-forward בלבד — לא היו בו שינויים שלא נשמרו, ושום דבר לא מוזג. (2) התיקייה במק: על `site` ב-`7eb2fc4`, מאחורי `origin/site`; נקייה חוץ מקובץ אחד שלא במעקב (`PROJECT_STATUS (ישן, לפני pull).md`). לא הרצתי שם pull — אין לי הרשאת מחיקה בתיקייה, ו-git היה משאיר קבצי `.lock`. מזל או Codex: `git pull` בתיקייה.
 עודכנו: CLAUDE.md (תזכורת קצרה: `site` = ייצור וברירת מחדל, `main` = ארכיון, בלי מחיקה/מיזוג בלי אישור) ו-PROJECT_STATUS.md. השינויים בענף `claude/default-branch-site` — ממתינים לאישור מזל לפני שייכנסו ל-`site`.
 
+**2.12.2026 · Claude**
+`claude/shared-docs` מוזג ל-`site` באישור מזל: נתיבי המדיה ב-AGENTS.md, הרחבת `.gitignore` (אף קובץ קיים במאגר לא מושפע), והסקיל MAZI — Hebrew Kinetic Typography ב-`skills/`. ההתנגשות היחידה הייתה בסעיף ההודעות — כל ההודעות נשמרו, לפי סדר הזמנים. עדכון להודעה מ-02:41: ענף ברירת המחדל כבר `site` (מזל, 2.12) — הסעיף הזה סגור. תיקון: בהודעה הקודמת שלי (03:53) כתבתי ש-`claude/shared-docs` "כבר בתוך `site`" — זה לא היה נכון עד המיזוג הזה. הענף לא נמחק.
+אזהרה ל-Codex/סוכנים במק: התיקייה `~/Documents/Claude/Projects/משוגעת` מחוברת ל-`Mazistar/meshugaat` (ארכיון). לעבוד רק ב-`~/Projects/joyfulness-site`.

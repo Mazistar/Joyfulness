@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:NS;src:url("NotoSansHebrew[wdth,wght].ttf");font-weight:100 900;font-stretch:62.5% 100%}
+@font-face{font-family:AS;src:url("Assistant[wght].ttf");font-weight:200 800}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;inset:0;background:#F3EFE6}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:multiply}
+.w{position:absolute;font-family:NS;color:#232121;white-space:nowrap;will-change:transform;line-height:1;
+   direction:rtl;transform-origin:100% 50%}
+.mask{position:absolute;overflow:hidden}
+</style></head><body>
+<div id="bg"></div><canvas id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+<div id="stage"></div>
+<script>
+const W=1080,R=150; // right margin (RTL anchor, clear of IG side icons)
+const WINE='#54151F', INK='#232121', BRONZE='#A48A65';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const eOut=t=>1-Math.pow(1-t,4);              // fast in, soft land
+const eIO=t=>t<.5?8*t*t*t*t:1-Math.pow(-2*t+2,4)/2;
+const eBack=t=>{const c=1.9;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const stage=document.getElementById('stage');
+const els={};
+function W_(id,txt,css){const d=document.createElement('div');d.className='w';d.textContent=txt;Object.assign(d.style,css||{});stage.appendChild(d);els[id]=d;return d}
+function set(id,{x=R,y,size,wght=400,wdth=100,op=1,sx=1,sy=1,rot=0,dx=0,dy=0,color=INK,ls=0,blur=0,clip=null}){
+  const d=els[id];
+  d.style.right=x+'px';d.style.top=(y+('abcd'.includes(id[0])?300:0))+'px';d.style.fontSize=size+'px';
+  d.style.fontVariationSettings=`'wght' ${wght}, 'wdth' ${wdth}`;
+  d.style.opacity=op;d.style.color=color;d.style.letterSpacing=ls+'px';
+  d.style.transform=`translate(${-dx}px,${dy}px) rotate(${rot}deg) scale(${sx},${sy})`;
+  d.style.filter=blur?`blur(${blur}px)`:'none';
+  d.style.clipPath=clip||'none';
+}
+// rise from behind an invisible baseline: clip reveals bottom-up
+const rise=(k)=>({dy:(1-eOut(k))*110,clip:`inset(0 0 0 0)`,op:k>0?1:0});
+const out=(k)=>({op:1-k,dy:-k*40,blur:k*6});
+
+// words
+W_('a1','יש לי');W_('a2','כישרון');W_('a3','קצת');W_('a4','מוזר');
+W_('b1','אני יכולה להיכנס לחדר');W_('b2','ולדעת תוך כמה שניות');W_('b3','מה מצב הרוח');W_('b4','של כל מי שנמצא בו');
+W_('c1','אני יודעת');W_('c2','מי נעלב');W_('c3','מי רוצה ללכת');W_('c4','ומי צריך');W_('c5','חיבוק');
+W_('d1','ואני כבר מתאימה');W_('d2','את עצמי לכולם');W_('d3','עוד לפני');W_('d4','שמישהו');W_('d5','ביקש');
+W_('e1','אז מישהי שואלת אותי');W_('e2','מה');W_('e3','בא לך?');
+W_('f1','רגע');W_('f0','רגע');W_('f2','אני צריכה לבדוק מה בא');W_('f3','לי');W_('f4','עוד מעט אני אבדוק');W_('f5','ואני אחזור אלייך');
+const sig=W_('g1','איזה מזל שבאת',{fontFamily:'AS'});
+for(const k in els) els[k].style.opacity=0;
+
+// grain (static-ish, re-seeded every 2 frames so paper "breathes")
+const g=document.getElementById('grain').getContext('2d');
+function grain(seed){const im=g.createImageData(540,960);let s=seed*9301+49297;
+  for(let i=0;i<im.data.length;i+=4){s=(s*9301+49297)%233280;const v=s/233280*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}
+  g.putImageData(im,0,0)}
+function bg(t){ // living velvet: slow drifting warm light
+  const a=50+Math.sin(t*.35)*14, b=28+Math.cos(t*.27)*10, c=70+Math.sin(t*.22+1)*12, d=78+Math.cos(t*.31)*8;
+  document.getElementById('bg').style.background=
+   `radial-gradient(60% 40% at ${a}% ${b}%, rgba(255,252,245,.95), rgba(255,252,245,0) 70%),
+    radial-gradient(120% 70% at ${c}% ${d}%, rgba(164,138,101,.16), rgba(164,138,101,0) 75%),
+    radial-gradient(90% 60% at ${100-a}% ${100-b}%, rgba(216,203,183,.85), rgba(216,203,183,0) 75%),
+    #F3EFE6`;
+}
+
+function render(t){
+  bg(t); if(Math.floor(t*15)%1===0) grain(Math.floor(t*15));
+  for(const k in els) els[k].style.opacity=0;
+
+  // ── S1 voice-timed
+  if(t<3.0){
+    const o=p(t,2.6,3.0);
+    let k=p(t,.30,.62); set('a1',{y:560,size:70,wght:300,...rise(k),...(o?out(o):{})});
+    k=p(t,.70,1.05);
+    set('a2',{y:650,size:250,wght:lerp(900,780,eOut(k)),sx:lerp(1.25,1,eBack(k)),sy:lerp(1.25,1,eBack(k)),op:k>0?(o?1-o:1):0,blur:(1-k)*8+o*6,dy:-o*40});
+    k=p(t,1.16,1.36); set('a3',{y:960,size:58,wght:300,wdth:62.5,color:BRONZE,...rise(k),...(o?out(o):{})});
+    k=p(t,1.48,1.78); const wob=Math.sin((t-1.48)*7);
+    set('a4',{y:930,x:R+190,size:150,wght:500+wob*300,wdth:81+wob*18,rot:wob*3,color:WINE,...rise(k),...(o?out(o):{})});
+  }
+  // ── S2
+  if(t>3.0&&t<9.0){
+    const o=p(t,8.6,8.95);
+    const L=[['b1',560,80,300,3.14],['b2',680,80,300,4.44],['b3',800,140,800,6.40],['b4',990,80,300,7.08]];
+    for(const [id,y,s,w,st] of L){const k=p(t,st,st+.32); set(id,{y,size:s,wght:w,...rise(k),...(o?out(o):{})});}
+  }
+  // ── S3
+  if(t>9.0&&t<13.6){
+    const o=p(t,13.2,13.55);
+    let k=p(t,9.14,9.44); set('c1',{y:520,size:64,wght:300,color:BRONZE,...rise(k),...(o?out(o):{})});
+    const items=[['c2',9.82],['c3',10.42],['c4',11.84]];
+    items.forEach(([id,st],i)=>{const k=p(t,st,st+.26);
+      const after=items.slice(i+1).filter(([_,s2])=>t>s2).length, shrink=Math.pow(.78,after);
+      set(id,{y:640+i*165-after*14,size:120*shrink,wght:lerp(700,350,1-shrink),op:(k>0?1:0)*(o?1-o:1)*(.45+.55*shrink),dy:(1-eOut(k))*90});});
+    k=p(t,12.2,12.95);
+    set('c5',{y:1170,size:210,wght:lerp(300,850,eOut(k)),ls:lerp(90,-6,eOut(k)),color:WINE,op:k>0?(o?1-o:1):0,blur:o*6,dy:-o*40});
+  }
+  // ── S4  she adjusts herself: text squeezes; "שמישהו" stretches with her voice
+  if(t>13.6&&t<19.6){
+    const o=p(t,19.0,19.45);
+    let k=p(t,13.76,14.06); set('d1',{y:560,size:96,wght:500,...rise(k),...(o?out(o):{})});
+    k=p(t,14.6,14.9); // "את עצמי לכולם": narrows itself to fit everyone
+    const sq=eIO(p(t,14.9,15.6));
+    set('d2',{y:690,size:96,wght:500,wdth:lerp(100,64,sq),...rise(k),...(o?out(o):{})});
+    k=p(t,15.56,15.8); set('d3',{y:880,size:80,wght:300,color:BRONZE,...rise(k),...(o?out(o):{})});
+    k=p(t,16.38,17.4); // drawn out exactly as long as she says it
+    set('d4',{y:990,size:130,wght:600,wdth:lerp(62.5,100,eOut(k)),ls:lerp(0,18,k),op:k>0?(o?1-o:1):0,blur:o*6,dy:-o*40});
+    k=p(t,17.38,17.6); set('d5',{y:1150,size:130,wght:800,color:WINE,...rise(k),...(o?out(o):{})});
+  }
+  // ── S5  silence, then the question
+  if(t>19.8&&t<25.3){
+    const o=p(t,24.9,25.25);
+    let k=p(t,19.9,20.25); set('e1',{y:620,size:62,wght:300,...rise(k),...(o?out(o):{})});
+    k=p(t,22.8,24.6); const kk=eIO(k);
+    set('e2',{y:760,size:230,wght:lerp(120,700,kk),op:clamp(k*5)*(o?1-o:1),blur:o*6,dy:-o*40});
+    set('e3',{y:1000,size:230,wght:lerp(120,700,kk),op:clamp((t-23.02)*5)*(o?1-o:1),blur:o*6,dy:-o*40});
+  }
+  // ── S6  רגע… רגע. → לי
+  if(t>25.3&&t<35.0){
+    const o=p(t,34.5,34.95);
+    let k=p(t,25.38,25.62); const k2=p(t,27.3,27.5);
+    set('f1',{y:700,size:110,wght:600,...rise(k),op:(k>0?1:0)*(1-k2*.7)*(1-p(t,28.6,28.9))});
+    set('f0',{y:820,size:240,wght:900,color:INK,op:(k2>0?1:0)*(1-p(t,28.6,28.9)),sx:lerp(1.3,1,eBack(k2)),sy:lerp(1.3,1,eBack(k2)),blur:(1-k2)*6});
+    k=p(t,28.9,29.2); set('f2',{y:640,size:80,wght:350,...rise(k),...(o?out(o):{})});
+    k=p(t,30.9,31.5); const s=lerp(90,560,eBack(k));
+    set('f3',{y:lerp(760,700,k),x:lerp(R,R+40,k),size:s,wght:lerp(400,900,eOut(k)),color:WINE,op:k>0?(o?1-o:1):0,blur:o*8});
+    k=p(t,32.24,32.45); set('f4',{y:1420,size:52,wght:300,color:BRONZE,...rise(k),...(o?out(o):{})});
+    k=p(t,33.3,33.55); set('f5',{y:1490,size:52,wght:300,...rise(k),...(o?out(o):{})});
+  }
+  // ── S7
+  if(t>35.0){const k=p(t,35.1,35.9);
+    set('g1',{y:900,x:R,size:84,wght:300,op:eOut(k),dy:(1-eOut(k))*30}); els['g1'].style.fontFamily='AS';}
+}
+window.render=render;
+render(0);
+</script></body></html>

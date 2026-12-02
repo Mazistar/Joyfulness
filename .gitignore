@@ -46,3 +46,18 @@ yarn-error.log*
 
 # Backups created during the Nov 2026 merge
 _merge-backups-*/
+
+# Heavy media and manuscripts live in Meshugaat Studio, never in git
+*.mp4
+*.mov
+*.m4v
+*.wav
+*.m4a
+*.mp3
+*.aif
+*.aiff
+*.whisper
+*.psd
+*.zip
+*.docx
+*.pdf
