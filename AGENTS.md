@@ -53,6 +53,29 @@ npm run build
 - צבעים ופונטים: משתני CSS ב-`app/globals.css` (`--display`, `--sans`, `--ivory`…). ערכים לפי BRAND_BOOK.md.
 - תמונות: `public/images/` (בלוג ב-`public/images/blog/`, webp עד ~150KB, רוחב ≤1400px). מקורות כבדים מחוץ למאגר.
 
+## ספריית מדיה — Meshugaat Studio (מוצע, ממתין לאישור מזל)
+
+**מיקום מוצע:** `~/Projects/Meshugaat Studio/` (`/Users/mazisolomon/Projects/Meshugaat Studio/`) — ליד תיקיית האתר, **מחוץ ל-iCloud ומחוץ ל-GitHub**.
+
+```
+Meshugaat Studio/
+├── 01 Personal Archive/      תמונות וסרטונים של מזל (מקורות)
+├── 02 Sensory Library/       Softness · Touch · Flow · Taste · Light · Materials · Human
+├── 03 Sound Library/         Music · Ambient · Sound Effects · Voice
+├── 04 Brand Assets/          לוגו, פונטים, ערכת מותג, כריכה
+├── 05 Content Studio/        תוכן בתהליך (פרויקט = תיקייה, למשל "2026-12 כישרון")
+├── 06 Ready to Publish/      תוצרים מאושרים שעוד לא פורסמו
+├── 07 Published/             מה שפורסם (שם קובץ: תאריך_פלטפורמה_שם)
+└── 08 Inspiration/           השראה בלבד — אסור לפרסם בלי בירור זכויות
+```
+
+**כללים:**
+- בכל ספרייה עם חומר חיצוני (02, 03, 08) יש `SOURCES.csv`: `file,source_url,creator,license,date_added,allowed_for_publishing`.
+- 08 Inspiration = לא מורשה לפרסום כברירת מחדל.
+- 05 → 06 רק באישור מזל. 06 → 07 אחרי פרסום.
+- לאתר נכנס רק עותק מוקטן (webp ≤1400px) ל-`public/images/` במאגר. המקור נשאר ב-Studio.
+- לא מוחקים ולא מעבירים קבצים בלי אישור מזל.
+
 ## כללים
 
 - לא לשנות טקסטים או עיצוב בלי אישור של מזל. עריכה וליטוש — לא המצאה מחדש.
