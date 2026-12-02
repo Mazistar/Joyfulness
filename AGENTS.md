@@ -53,9 +53,9 @@ npm run build
 - צבעים ופונטים: משתני CSS ב-`app/globals.css` (`--display`, `--sans`, `--ivory`…). ערכים לפי BRAND_BOOK.md.
 - תמונות: `public/images/` (בלוג ב-`public/images/blog/`, webp עד ~150KB, רוחב ≤1400px). מקורות כבדים מחוץ למאגר.
 
-## ספריית מדיה — Meshugaat Studio (מוצע, ממתין לאישור מזל)
+## ספריית מדיה — Meshugaat Studio (אושר ע״י מזל, 2.12.2026)
 
-**מיקום מוצע:** `~/Projects/Meshugaat Studio/` (`/Users/mazisolomon/Projects/Meshugaat Studio/`) — ליד תיקיית האתר, **מחוץ ל-iCloud ומחוץ ל-GitHub**.
+**מיקום:** `~/Projects/Meshugaat Studio/` (`/Users/mazisolomon/Projects/Meshugaat Studio/`) — ליד תיקיית האתר, **מחוץ ל-iCloud ומחוץ ל-GitHub**.
 
 ```
 Meshugaat Studio/
