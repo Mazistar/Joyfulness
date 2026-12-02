@@ -113,3 +113,6 @@ Meshugaat Studio נוצרה ב-`~/Projects/Meshugaat Studio`: 8 תיקיות, ת
 - `.gitignore` מורחב: וידאו, אודיו, `.whisper`, `.psd`, `.zip`, `.docx`, `.pdf`.
 - נבדק: אין במאגר `.env`, מפתחות, וידאו או אודיו. 5 תמונות ב-`public/` שוקלות 1.8–3MB (`meshugaat-editorial-final.jpg`, `meshugaat-editorial-v2.png`, `report-mazi.png`, `hero-warm-v2.png`, `report-thread.png`) — לבדוק אם בשימוש ולהקטין ל-webp. פתוח.
 - ענף ברירת המחדל ב-GitHub עדיין `main` → מזל משנה ל-`site` (Settings → Branches). פתוח.
+
+**2.12.2026 · Claude**
+נוסף הסקיל **MAZI — Hebrew Kinetic Typography** ב-`skills/mazi-hebrew-kinetic-typography/` (לבקשת מזל, כדי ש-ChatGPT ו-Codex יעבדו באותה שפה): SKILL.md, קוד המקור של kishron-kinetic-v2 ללא שינוי, הפונטים, וכלים (תזמון מ-MacWhisper, ניקוי קול, רינדור, mux עם מוזיקה, גיליון פריימים) — כולם נבדקו. AGENTS.md מפנה אליו (סעיף "סקילים משותפים").
