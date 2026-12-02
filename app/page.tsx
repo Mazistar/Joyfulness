@@ -29,10 +29,12 @@ export default function Home() {
             </h1>
             <p className="hero-lucky">איזה מזל שבאת.</p>
             <p className="hero-subcopy">כולם מקבלים ממני ״כן״.<br />מתי אני אגיד כן לעצמי?</p>
-            <a className="hero-cta hero-cta-big" href="#questionnaire">
-              <span>מכתב ממני אלייך ←</span>
-              <small>כמה רגעים קטנים מהחיים שלך, ובסוף מחכה לך מכתב ממני · 4 דקות</small>
-            </a>
+            <div className="hero-card">
+              <p className="hero-card-title">לגלות מה בא לך באמת</p>
+              <p className="hero-card-text">ספרי לי קצת עלייך. אכתוב לך בחזרה.</p>
+              <a className="hero-cta hero-cta-big" href="#questionnaire">בואי נגלה ←</a>
+              <p className="hero-card-time">4 דקות, רק בשבילך</p>
+            </div>
             <p className="hero-offer">ליווי אישי לנשים שרוצות יותר מקום לעצמן, לרצון שלהן ולעונג.</p>
             <a className="hero-meet-link" href="#meet">או שנכיר ←</a>
           </div>
