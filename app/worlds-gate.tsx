@@ -32,6 +32,7 @@ export default function WorldsGate() {
   const vis = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
+  const swipe = useRef(0);
   const st = useRef({
     imgs: [] as HTMLImageElement[], covers: [] as (HTMLCanvasElement | null)[], CW: 0, CH: 0,
     field: null as Float32Array | null, LH: 150, cur: 0, anim: 0, animTo: -1,
@@ -161,6 +162,11 @@ export default function WorldsGate() {
         <h2 id="gate-title">כמה נשים יש בך?</h2>
         <p>זאת שיודעת. זאת שמתלבטת. זאת שרוצה.<br />וזאת שכבר שנים מחכה שתשאלי אותה.<b>עם מי מהן נתחיל?</b></p>
       </div>
+      <div className="o-tabs" role="group" aria-label="ארבעת העולמות">
+        {WORLDS.map((x, i) => (
+          <button key={x.slug} type="button" aria-pressed={cur === i} style={{ "--c": x.color } as React.CSSProperties} onClick={() => { st.current.touched = true; go(i); }}>{x.title}</button>
+        ))}
+      </div>
       <div className="o-stage">
         <ol className="o-index" aria-label="ארבעת העולמות">
           {WORLDS.map((x, i) => (
@@ -180,24 +186,33 @@ export default function WorldsGate() {
                 <span className="n">0{i + 1}</span>
                 <span className="t">{x.title}</span>
                 <span className="ar" aria-hidden="true">←</span>
-                <span className="q">״{x.quote}״</span>
-                <span className="lab">{x.sub}</span>
+                <span className="q">{x.quote}</span>
               </button>
             </li>
           ))}
         </ol>
-        <div className="o-visual" ref={vis} style={{ "--c": w.color } as React.CSSProperties}>
+        <div
+          className="o-visual" ref={vis} style={{ "--c": w.color } as React.CSSProperties}
+          onTouchStart={(e) => { swipe.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            const dx = e.changedTouches[0].clientX - swipe.current;
+            if (Math.abs(dx) < 45) return;
+            st.current.touched = true;
+            // RTL: a swipe to the left moves on to the next world
+            go((st.current.cur + (dx < 0 ? 1 : -1) + WORLDS.length) % WORLDS.length);
+          }}
+        >
           <canvas ref={cv} aria-hidden="true" />
           <div className="o-scrim" />
           <div className="o-ov" aria-live="polite" key={shown}>
             <div className="meta"><span>0{shown + 1} / 04</span><span>· {w.sub}</span></div>
             <h3>{words.map((x, k) => <Fragment key={k}>{k > 0 ? " " : null}<span style={{ animationDelay: `${k * 90}ms` }}>{x}</span></Fragment>)}</h3>
             <p className="line">{w.line}</p>
-            <Link className="go" href={worldHref(w)}>להיכנס לעולם <i aria-hidden="true">←</i></Link>
+            <Link className="go" href={worldHref(w)}>{w.cta} <i aria-hidden="true">←</i></Link>
           </div>
         </div>
       </div>
-      <p className="o-hint">נגיעה בכותרת מחליפה עולם. הכפתור על התמונה מכניס פנימה.</p>
+      <p className="o-hint">אפשר להחליק בין העולמות</p>
     </section>
   );
 }

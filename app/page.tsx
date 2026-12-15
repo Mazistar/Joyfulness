@@ -25,7 +25,8 @@ export default function Home() {
             <span className="b"><W d={0.35}>להיות</W> <W d={0.43}>חזקה</W>{" "}<br /><em><W d={0.6}>היום.</W></em></span>
             <small className="o-lucky">איזה מזל שבאת.</small>
           </h1>
-          <a className="o-slot" href="#meet"><span>מפגש אישי · רחובות</span><strong>שיחת היכרות קצרה</strong><i aria-hidden="true">←</i></a>
+          <p className="o-about">על רצון, עונג, אהבה ואינטואיציה. בגוף ראשון.</p>
+          <a className="o-slot" href="#meet"><span>מפגש אישי · רחובות</span><strong>בואי נכיר</strong><i aria-hidden="true">←</i></a>
         </section>
 
         <WorldsGate />

@@ -7,6 +7,7 @@ export type Item = {
   href: string;
   img: string;
   kind: string; // label on the card
+  type?: "play" | "book"; // read is the default
   minutes?: string;
   fromBook?: boolean;
 };
@@ -15,13 +16,13 @@ export const ITEMS: Record<string, Item> = {
   bali: { title: "בא לי.", line: "״או שאני אסכים. או שאני ארצה. מה אתה מעדיף?״ על ההבדל בין להסכים לבין לרצות.", href: "/articles/ba-li", img: "/images/blog/ba-li.webp", kind: "לקרוא", minutes: "4 דקות" },
   nech: { title: "פעם הייתי הרבה יותר נחמדה", line: "אם היו מוכרים אותי באיקאה, הייתי מגיעה באריזה שטוחה.", href: "/articles/paam-hayiti-nechmada", img: "/images/blog/nechmada.webp", kind: "לקרוא", minutes: "3 דקות" },
   haz: { title: "חזקה עאלק.", line: "עשיתי כאילו לא מזיז לי. הגוף, מסתבר, לא קנה את הסיפור.", href: "/articles/hamitos-shel-lihyot-normalit", img: "/images/blog/hazaka.webp", kind: "הנשים שהייתי", minutes: "4 דקות" },
-  lobali: { title: "אני אוהבת אותו. לא בא לי.", line: "היד שלו חמה, ואצלי בפנים הטמפרטורה צונחת מתחת לאפס.", href: "/articles/ani-ohevet-oto-lo-ba-li", img: "/images/blog/lo-ba-li.webp", kind: "מתוך משוגעת", minutes: "4 דקות", fromBook: true },
+  lobali: { title: "אני אוהבת אותו. לא בא לי.", line: "היד שלו חמה, ואצלי בפנים הטמפרטורה צונחת מתחת לאפס.", href: "/articles/ani-ohevet-oto-lo-ba-li", img: "/images/blog/lo-ba-li.webp", kind: "מתוך משוגעת", minutes: "4 דקות", fromBook: true, type: "book" },
   gever: { title: "איך לבחור את הגבר הלא נכון", line: "התגרשת. מזל טוב. עכשיו נשאר רק למצוא גבר שיגרום לך להתגעגע לגרוש.", href: "/articles/eich-livchor-et-hagever-halo-nachon", img: "/images/blog/gever.webp", kind: "סאטירה", minutes: "5 דקות" },
   sind: { title: "גם סינדרלה בטינדר", line: "הילדים אצל הנסיך, הכרכרה בחניה, וסינדרלה כבר מחליקה ימינה.", href: "/articles/gam-sinderela-btinder", img: "/images/blog/sinderela.webp", kind: "סאטירה", minutes: "7 דקות" },
   naim: { title: "את יודעת מה כולם צריכים. אבל מה נעים לך?", line: "יכול להיות שאת יודעת מה כולם צריכים, ורק מול השאלה מה נעים לך נהיה שקט.", href: "/articles/kama-makom-la-naim", img: "/images/blog/naim.webp", kind: "לקרוא", minutes: "6 דקות" },
   ten: { title: "10% יותר עונג", line: "לא חיים חדשים. רק קצת יותר נעים בתוך החיים שכבר יש לך.", href: "/articles/10-achuz-yoter-oneg", img: "/images/velvet-burgundy.webp", kind: "Joyfulness", minutes: "3 דקות" },
-  letter: { title: "לגלות מה בא לך באמת", line: "ספרי לי קצת עלייך. אכתוב לך בחזרה.", href: "/#questionnaire", img: "/images/mazi-desert-laugh.webp", kind: "לגלות", minutes: "4 דקות" },
-  mq: { title: "האם גם את משוגעת?", line: "12 שאלות. שתי דקות. ותעודה רשמית שאף מוסד לא הסכים לאשר.", href: "/mivchan", img: "/images/meshugaat-cover.webp", kind: "לשחק", minutes: "2 דקות" },
+  letter: { title: "לגלות מה בא לך באמת", line: "ספרי לי קצת עלייך. אכתוב לך בחזרה.", href: "/#questionnaire", img: "/images/mazi-desert-laugh.webp", kind: "לגלות", minutes: "4 דקות", type: "play" },
+  mq: { title: "האם גם את משוגעת?", line: "12 שאלות. שתי דקות. ותעודה רשמית שאף מוסד לא הסכים לאשר.", href: "/mivchan", img: "/images/meshugaat-cover.webp", kind: "לשחק", minutes: "2 דקות", type: "play" },
 };
 
 export type World = {
@@ -31,6 +32,9 @@ export type World = {
   sub: string;
   line: string;
   color: string;
+  bg: string; // hero color under the texture (calmer than the accent)
+  cta: string; // button on the gate
+  heading: string; // replaces "בעולם הזה" — draft for Mazi
   stain: string;
   img: string;
   fx: number;
@@ -47,7 +51,7 @@ export type World = {
 
 export const WORLDS: World[] = [
   {
-    slug: "ba-li", title: "בא לי.", quote: "אני אומרת כן ומתכוונת לא.", sub: "רצון, גבולות וחופש",
+    slug: "ba-li", bg: "#E76B36", cta: "מה בא לי באמת?", heading: "דברים שמותר לרצות.", title: "בא לי.", quote: "אני אומרת כן ומתכוונת לא.", sub: "רצון, גבולות וחופש",
     line: "ריצוי, הילדה הטובה, הרשות לרצות, והרשות להגיד לא.",
     color: "#E76B36", stain: "#E76B36", img: "/images/worlds/w1.webp", fx: 0.62, fy: 0.4, texture: "/images/worlds/tx1.webp",
     items: ["bali", "nech", "haz", "letter", "lobali"], shared: ["lobali"],
@@ -56,7 +60,7 @@ export const WORLDS: World[] = [
     ask: 4,
   },
   {
-    slug: "haguf-yodea", title: "הגוף יודע.", quote: "מזמן לא היה לי באמת נעים.", sub: "עונג, גוף וחיות · Joyfulness",
+    slug: "haguf-yodea", bg: "#53151E", cta: "בא לי להרגיש", heading: "דברים שכדאי להרגיש.", title: "הגוף יודע.", quote: "מזמן לא היה לי באמת נעים.", sub: "עונג, גוף וחיות · Joyfulness",
     line: "חושניות, תשוקה, משחק, חמשת החושים, וגישת Joyfulness.",
     color: "#C51E32", stain: "#C51E32", img: "/images/worlds/w2.webp", fx: 0.5, fy: 0.3, texture: "/images/worlds/tx2.webp",
     items: ["ten", "naim", "haz"], shared: ["haz"],
@@ -65,7 +69,7 @@ export const WORLDS: World[] = [
     ask: 2, soon: "מפת העונג",
   },
   {
-    slug: "ze-mesubach", title: "זה מסובך.", quote: "אני רוצה זוגיות. וגם ממש טוב לי שאף אחד לא מסתובב לי בבית.", sub: "אהבה, דייטים ואינטימיות",
+    slug: "ze-mesubach", bg: "#22393D", cta: "בואי נסתבך", heading: "בואי נדבר על ההוא.", title: "זה מסובך.", quote: "אני רוצה זוגיות. וגם ממש טוב לי שאף אחד לא מסתובב לי בבית.", sub: "אהבה, דייטים ואינטימיות",
     line: "אהבה, דייטים, אינטימיות, מיניות, וכל מה שקורה לי כשמישהו אחר נכנס לתמונה.",
     color: "#22393D", stain: "#22393D", img: "/images/worlds/w3.webp", fx: 0.62, fy: 0.45, texture: "/images/worlds/tx3.webp",
     items: ["lobali", "gever", "sind"], shared: [],
@@ -74,7 +78,7 @@ export const WORLDS: World[] = [
     ask: 1,
   },
   {
-    slug: "at-yodaat", title: "את יודעת.", quote: "משהו בפנים אמר לי. ולא הקשבתי.", sub: "חיבור לאינטואיציה",
+    slug: "at-yodaat", bg: "#53151E", cta: "רגע, אני מקשיבה", heading: "מה שידעת מההתחלה.", title: "את יודעת.", quote: "משהו בפנים אמר לי. ולא הקשבתי.", sub: "חיבור לאינטואיציה",
     line: "הקשבה פנימית, אמונות, דפוסים, והיכולת לראות את אותו דבר אחרת.",
     color: "#53151E", stain: "#D5C5B1", img: "/images/worlds/w4.webp", fx: 0.45, fy: 0.45, texture: "/images/worlds/tx4.webp", light: true,
     items: ["mq", "naim"], shared: ["naim"],

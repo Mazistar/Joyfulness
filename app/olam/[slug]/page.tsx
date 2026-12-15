@@ -28,12 +28,12 @@ export default async function WorldPage({ params }: Props) {
   if (i < 0) notFound();
   const w = WORLDS[i];
   const q = WHY[w.ask];
-  const vars = { "--c": w.color, "--tx": `url(${w.texture})` } as React.CSSProperties;
+  const vars = { "--c": w.color, "--bg": w.bg, "--tx": `url(${w.texture})` } as React.CSSProperties;
 
   const cards = w.items.map((k, j) => {
     const a = ITEMS[k];
     return (
-      <Link key={k} className={j === 0 ? "o-card lead" : "o-card"} href={a.href}>
+      <Link key={k} className={`o-card${j === 0 ? " lead" : ""}${a.type ? " is-" + a.type : ""}`} href={a.href}>
         <img src={a.img} alt="" loading={j === 0 ? "eager" : "lazy"} />
         <div className="in">
           <span className="t">{a.kind}&rlm; <em>· {a.minutes}{w.shared.includes(k) ? " · גם בעולם אחר" : ""}</em></span>
@@ -50,7 +50,7 @@ export default async function WorldPage({ params }: Props) {
     </Link>
   ));
   cards.push((
-    <Link key="chapter" className="o-card o-chapter" href={w.chapter.href}>
+    <Link key="chapter" className="o-card o-chapter is-book" href={w.chapter.href}>
       <div className="in">
         <span className="t">מתוך משוגעת <em>· {w.chapter.online ? "פרק לקריאה באתר" : "קטע מהפרק"}{w.chapter.pepper ? " · 🌶" : ""}</em></span>
         <h3>{w.chapter.name}</h3>
@@ -77,7 +77,7 @@ export default async function WorldPage({ params }: Props) {
         </header>
 
         <div className="o-wb">
-          <h2>בעולם הזה</h2>
+          <h2>{w.heading}</h2>
           <p className="sub">מאמרים, משחקים וקטעים מהספר</p>
           <div className="o-grid">{cards}</div>
 
@@ -85,7 +85,7 @@ export default async function WorldPage({ params }: Props) {
             <b>״{q.said}</b>
             <small>{q.twist}״</small>
             <p>{q.question}</p>
-            <a className="o-slot" href={MEET_HREF} target="_blank" rel="noreferrer"><span>לדבר על זה</span><strong>שיחת היכרות קצרה</strong><i aria-hidden="true">←</i></a>
+            <a className="o-slot" href={MEET_HREF} target="_blank" rel="noreferrer"><span>לדבר על זה</span><strong>בואי נכיר</strong><i aria-hidden="true">←</i></a>
           </aside>
 
           <nav className="o-others" aria-label="עולמות נוספים">
