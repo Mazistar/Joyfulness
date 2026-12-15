@@ -151,6 +151,11 @@ export default function PleasureArticlePage() {
               <p>מחכה.</p>
               <p>הפעם אני באמת מקשיבה.</p>
             </div>
+
+            <nav className="article-next" aria-label="להמשך קריאה">
+              <span>ומחר בבוקר?</span>
+              <Link href="/articles/10-achuz-yoter-oneg">10% יותר עונג: להוסיף עונג לכל מה שאת כבר עושה ←</Link>
+            </nav>
           </div>
 
           <footer className="article-author">
@@ -158,7 +163,7 @@ export default function PleasureArticlePage() {
             <div>
               <span>כתבה</span>
               <h2>מזל טוב סולומון</h2>
-              <p>יוצרת Joyfulness ומחברת הספר ״משוגעת״. כותבת ומלווה נשים בחזרה אל הגוף, הרצון ומה שעושה להן טוב.</p>
+              <p>יוצרת <Link href="/articles/10-achuz-yoter-oneg">Joyfulness</Link> ומחברת הספר ״משוגעת״. כותבת ומלווה נשים בחזרה אל הגוף, הרצון ומה שעושה להן טוב.</p>
             </div>
           </footer>
 

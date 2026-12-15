@@ -43,6 +43,19 @@ export default async function ArticlesPage() {
         </section>
 
         <section className="articles-list" aria-label="רשימות">
+          <Link className="article-card" href="/articles/10-achuz-yoter-oneg">
+            <div className="article-card-art has-photo" style={{ "--img": "url(/images/velvet-burgundy.webp)" } as CSSProperties} aria-hidden="true">
+              <span>עוד עשרה<br />אחוז.</span>
+              <i />
+            </div>
+            <div className="article-card-copy">
+              <p className="article-meta">חדש · Joyfulness&rlm; · 3 דקות קריאה</p>
+              <h2>10% יותר עונג</h2>
+              <p>לא חיים חדשים. רק קצת יותר נעים בתוך החיים שכבר יש לך. על הספה, בכלים, במיטה: להוסיף עשרה אחוז עונג לכל מה שאת כבר עושה.</p>
+              <span className="article-read">לקריאה <b aria-hidden="true">←</b></span>
+            </div>
+          </Link>
+
           <Link className="article-card" href="/articles/ba-li">
             <div className="article-card-art has-photo" style={{ "--img": "url(/images/blog/ba-li.webp)" } as CSSProperties} aria-hidden="true">
               <span>כן. לא.<br />עוד.</span>

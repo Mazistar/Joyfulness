@@ -108,7 +108,7 @@ export default function NormalArticlePage() {
             <div>
               <span>כתבה</span>
               <h2>מזל טוב סולומון</h2>
-              <p>יוצרת Joyfulness ומחברת הספר ״משוגעת״. כותבת ומלווה נשים בחזרה אל הגוף, הרצון ומה שעושה להן טוב.</p>
+              <p>יוצרת <Link href="/articles/10-achuz-yoter-oneg">Joyfulness</Link> ומחברת הספר ״משוגעת״. כותבת ומלווה נשים בחזרה אל הגוף, הרצון ומה שעושה להן טוב.</p>
             </div>
           </footer>
 
