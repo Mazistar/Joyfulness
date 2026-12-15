@@ -4,10 +4,9 @@ import Link from "@/components/plain-link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 const NAV_ITEMS = [
-  { href: "/articles", label: "הבלוג" },
+  { href: "/#olamot", label: "העולמות" },
   { href: "/#questionnaire", label: "המכתב שלך" },
   { href: "/book", label: "משוגעת" },
-  { href: "/mivchan", label: "גם את משוגעת?" },
   { href: "/about", label: "מי אני" },
 ];
 

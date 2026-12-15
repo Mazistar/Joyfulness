@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "@/components/plain-link";
 
 import SiteHeader from "@/app/site-header";
+import SiteFooter from "@/app/site-footer";
+import { WORLDS, worldHref } from "@/lib/worlds";
 export const metadata: Metadata = {
   title: "משוגעת — ספר מאת מזל טוב סולומון",
   description: "היומן שהפך לרומן. נורמלית מדי בשביל המחלקה הסגורה. משוגעת מדי בשביל העולם בחוץ. ספר על אישה שמחזירה לעצמה את הגוף שלה.",
@@ -37,6 +39,7 @@ export default function BookPage() {
             <p className="bookp-tagline">נורמלית מדי בשביל המחלקה הסגורה.<br /><strong>משוגעת מדי בשביל העולם בחוץ.</strong></p>
             <p>ספר על הרגע שבו החיים המנומסים כבר לא הספיקו. על גוף, תשוקה, פחד, ועל האומץ להפסיק להיעלם בתוך מה שמצופה.</p>
             <p className="bookp-proof">המהדורה הראשונה נמכרה תוך חודש.</p>
+            <p className="o-audio">בקרוב: אודיובוק בקול שלי</p>
             <div className="bookp-actions">
               <a className="chapter-buy" href="/book/haetz">לקרוא פרק ←</a>
               <a className="bookp-secondary" href="#underground">הגרסה המחתרתית</a>
@@ -71,6 +74,23 @@ export default function BookPage() {
               <p>״אני תכף בת חמישים, ומרגישה כמו בתולה.״</p>
               <b>לקרוא ←</b>
             </a>
+          </div>
+        </section>
+
+        <section className="o-doors" aria-labelledby="doors-title">
+          <div>
+            <h2 id="doors-title">ארבע דלתות לספר</h2>
+            <p>כל עולם באתר נכנס לספר מפרק אחר.</p>
+            <div className="o-door-grid">
+              {WORLDS.map((w) => (
+                <Link key={w.slug} className="o-door" href={w.chapter.online ? w.chapter.href : worldHref(w)} style={{ "--c": w.color } as React.CSSProperties}>
+                  <span className="w">{w.title}</span>
+                  <blockquote>{w.chapter.quote}</blockquote>
+                  <small>מתוך הפרק ״{w.chapter.name}״{w.chapter.pepper ? " · 🌶" : ""}</small>
+                  <b>{w.chapter.online ? "לקרוא את הפרק ←" : "לעולם הזה ←"}</b>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -115,11 +135,7 @@ export default function BookPage() {
         </section>
       </main>
 
-      <footer>
-        <span>© מזל טוב סולומון</span>
-        <span>החיים, בגוף ראשון</span>
-        <Link href="/">חזרה לדף הבית</Link>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
