@@ -4,7 +4,7 @@ import Link from "@/components/plain-link";
 import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "10% יותר עונג — Joyfulness · מזל טוב סולומון",
-  description: "לא חיים חדשים. רק קצת יותר נעים בתוך החיים שכבר יש לך. על הגישה Joyfulness: להוסיף עשרה אחוז עונג לכל מה שאת כבר עושה.",
+  description: "הגישה Joyfulness: להוסיף עשרה אחוז עונג לכל מה שאת כבר עושה. למה זה עובד, דוגמאות מחיי היומיום ושישה עקרונות.",
 };
 
 const why = [

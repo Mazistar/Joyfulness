@@ -5,7 +5,7 @@ import Link from "@/components/plain-link";
 import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "גם סינדרלה בטינדר — מזל טוב סולומון",
-  description: "ערב אחד בבר תל אביבי עם סינדרלה, היפהפייה הנרדמת, בת הים הקטנה, כיפה אדומה ואליס. מה באמת קרה אחרי שהאגדה נגמרה.",
+  description: "סאטירה על פרק ב׳. סינדרלה, היפהפייה הנרדמת, בת הים הקטנה, כיפה אדומה ואליס, גרושות בשנות הארבעים, נפגשות בבר בתל אביב ומספרות מה קרה אחרי ה״באושר ובעושר״: גירושים, דייטים ובחירה מחדש.",
   openGraph: { images: ["/images/cinderella-bar-shoe.webp"] },
 };
 

@@ -5,7 +5,7 @@ import Link from "@/components/plain-link";
 import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "את יודעת מה כולם צריכים. אבל מה נעים לך? — מזל טוב סולומון",
-  description: "״עשי מה שנעים לך.״ נשמע פשוט. רק שבאותו רגע גיליתי שאני מחפשת את התשובה בראש.",
+  description: "על עונג שהוא לא רק סקס. איך לזהות מה נעים לך דרך הגוף ולא דרך הראש, למה הגוף לא נפתח כשהוא בדריכות, ואיך גבולות מאפשרים עונג.",
 };
 
 const sections = [

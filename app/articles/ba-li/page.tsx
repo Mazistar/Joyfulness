@@ -4,7 +4,7 @@ import Link from "@/components/plain-link";
 import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "בא לי. | מזל טוב סולומון",
-  description: "״או שאני אסכים. או שאני ארצה. מה אתה מעדיף?״ על ההבדל בין להסכים לבין לרצות, ועל שלוש מילים: כן. לא. עוד.",
+  description: "מאמר של מזל טוב סולומון על ההבדל בין להסכים לבין לרצות. איך אישה שרגילה להגיד כן לכולם לומדת לזהות מה היא רוצה באמת, בעזרת שלוש מילים: כן, לא, עוד.",
 };
 
 export default function BaLiArticlePage() {

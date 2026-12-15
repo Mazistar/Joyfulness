@@ -5,7 +5,7 @@ import Link from "@/components/plain-link";
 import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "חזקה עאלק. | מזל טוב סולומון",
-  description: "עשיתי כאילו לא מזיז לי. הגוף, מסתבר, לא קנה את הסיפור.",
+  description: "על המחיר של ״להיות חזקה״ ונורמלית: אישה שהעמידה פנים שהכול בסדר, עד שהגוף עצר. איך התקופה הזו הובילה לספר ״משוגעת״, ולעונג כדרך חזרה לעצמה.",
 };
 
 export default function NormalArticlePage() {

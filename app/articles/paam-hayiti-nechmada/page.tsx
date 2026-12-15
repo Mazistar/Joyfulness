@@ -6,7 +6,7 @@ import Link from "@/components/plain-link";
 import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "פעם הייתי הרבה יותר נחמדה — מזל טוב סולומון",
-  description: "אם היו מוכרים אותי באיקאה, הייתי מגיעה באריזה שטוחה. על ״כן״ חשוד, עוגת שוקולד שלמה, והקשר בין להגיד לא לבין להרגיש עונג.",
+  description: "על ריצוי, ועל הנחמדות שנגמרת בגיל המעבר. בהומור: ה״כן״ האוטומטי, הקשר בין היכולת להגיד לא לבין היכולת להרגיש עונג, ועוגת שוקולד שלא חולקים.",
   openGraph: { images: ["/images/mazi-desert-laugh.webp"] },
 };
 

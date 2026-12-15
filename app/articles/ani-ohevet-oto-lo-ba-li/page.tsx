@@ -5,7 +5,7 @@ import Link from "@/components/plain-link";
 import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "אני אוהבת אותו. לא בא לי. — מזל טוב סולומון",
-  description: "היד שלו חמה, ואצלי בפנים הטמפרטורה צונחת מתחת לאפס. על אהבה, ריחוק, ומה שמתעורר דווקא בצלחת מנגו.",
+  description: "על חוסר חשק בזוגיות ארוכה, אחרי ילדים. אישה שאוהבת את בן הזוג שלה ולא רוצה שייגע בה: למה מגע מרגיש כמו עוד דרישה, ומה מתעורר מחדש.",
 };
 
 type Para = string[];

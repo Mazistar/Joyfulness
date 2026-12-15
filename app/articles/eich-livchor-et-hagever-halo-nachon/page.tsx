@@ -4,7 +4,7 @@ import Link from "@/components/plain-link";
 import SiteHeader from "@/app/site-header";
 export const metadata: Metadata = {
   title: "איך לבחור את הגבר הלא נכון — מזל טוב סולומון",
-  description: "התגרשת. מזל טוב. עכשיו נשאר רק למצוא גבר שיגרום לך להתגעגע לגרוש. מדריך מעשי.",
+  description: "סאטירה על דייטים אחרי גירושים. מדריך הפוך לאפליקציות היכרויות: הגבר הנשוי, זה שמתאהב לפני הפגישה, זה שנעלם, ועוד סימני אזהרה.",
 };
 
 type Item = { n: number; title: string; p: string[] };
