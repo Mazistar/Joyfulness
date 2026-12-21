@@ -3,7 +3,6 @@ import JourneyExperience from "./journey-experience";
 import SubscribeForm, { FORMS } from "./subscribe-form";
 import WorldsGate from "./worlds-gate";
 import HomeWhy from "./home-why";
-import Kintsugi from "./kintsugi";
 import SiteFooter from "./site-footer";
 import Link from "@/components/plain-link";
 import SiteHeader from "@/app/site-header";
@@ -25,7 +24,7 @@ export default function Home() {
             <span className="b"><W d={0.35}>להיות</W> <W d={0.43}>חזקה</W>{" "}<br /><em><W d={0.6}>היום.</W></em></span>
             <small className="o-lucky">איזה מזל שבאת.</small>
           </h1>
-          <p className="o-about">על רצון, עונג, אהבה ואינטואיציה. בגוף ראשון.</p>
+          <p className="o-about">על רצון, עונג, אהבה ואינטואיציה. בגוף ראשון.<a className="o-toworlds" href="#olamot">לגלות את העולמות <i aria-hidden="true">↓</i></a></p>
           <a className="o-slot" href="#meet"><span>מפגש אישי · רחובות</span><strong>בואי נכיר</strong><i aria-hidden="true">←</i></a>
         </section>
 
@@ -77,7 +76,6 @@ export default function Home() {
         <section className="o-me" aria-labelledby="me-title">
           <img src="/images/worlds/me.webp" alt="מזל טוב סולומון מחייכת באור, בפרופיל" loading="lazy" />
           <div>
-            <Kintsugi />
             <h2 id="me-title">לא הייתי חזקה.<br />הייתי מעולה <strong>בלהיעלם.</strong></h2>
             <p>מבחוץ הייתי אישה מתפקדת. עסק, עמותה, משכנתא, ילדים. מבפנים, משהו הלך ונעלם בלי להפריע לאף אחד.</p>
             <ul aria-label="מה אני עושה">

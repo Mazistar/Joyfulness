@@ -1497,3 +1497,30 @@ h3 { font-weight:600; letter-spacing:0; }
 .o-card.is-play .t em { color:inherit; opacity:.85; }
 .o-card.is-book { background:var(--o-pearl); }
 .o-card.is-book h3 { font-weight:300; font-style:normal; }
+
+/* round 3 (21.12): gate — clean picture, bigger type, every title enters its world; all four visible on the phone */
+.o-toworlds { display:inline-flex; gap:8px; align-items:center; margin-top:14px; font:500 17px/1.2 var(--display); color:var(--o-wine); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:2px; }
+.o-about .o-toworlds { display:table; }
+.o-toworlds i { font-style:normal; }
+.o-toworlds:hover { color:var(--o-ink); }
+.o-stage { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); align-items:center; }
+.o-visual { min-height:clamp(320px,34vw,470px); }
+.o-w { grid-template-columns:1fr 32px; text-decoration:none; padding:clamp(18px,2.4vw,30px) 2px; }
+.o-w .t { font:500 clamp(32px,4vw,58px)/1.04 var(--display); }
+.o-w .q { grid-column:1; font-size:clamp(17px,1.4vw,20px); color:var(--o-ink); opacity:.78; }
+.o-w[aria-current=true] { color:var(--c); }
+.o-w[aria-current=true] .q { opacity:1; }
+.o-w[aria-current=true] .t { transform:translateX(-10px); }
+.o-w[aria-current=true] .ar, .o-w:hover .ar, .o-w:focus-visible .ar { opacity:1; transform:none; }
+.o-w:hover .t { transform:translateX(-10px); }
+@media (min-width:821px) { .o-about { bottom:calc(20% - 104px); } }
+@media (max-width:820px) {
+  .o-stage { grid-template-columns:1fr; }
+  .o-index { display:flex; }
+  .o-visual { order:-1; aspect-ratio:16/10; min-height:0; }
+  .o-w { padding:16px 2px; }
+  .o-w .t { font-size:34px; }
+  .o-w .q { font-size:16px; }
+  .o-w .ar { opacity:1; transform:none; color:var(--c); }
+  .o-about .o-toworlds { margin-top:10px; }
+}

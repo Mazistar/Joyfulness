@@ -1,7 +1,6 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import Link from "@/components/plain-link";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { WORLDS, worldHref } from "@/lib/worlds";
 
 // The gate: a list of four titles and one large photo that changes with a watercolor stain.
@@ -31,7 +30,7 @@ export default function WorldsGate() {
   const [shown, setShown] = useState(0); // text follows a little after the stain starts
   const vis = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
-  const btns = useRef<(HTMLButtonElement | null)[]>([]);
+  const btns = useRef<(HTMLAnchorElement | null)[]>([]);
   const swipe = useRef(0);
   const st = useRef({
     imgs: [] as HTMLImageElement[], covers: [] as (HTMLCanvasElement | null)[], CW: 0, CH: 0,
@@ -154,7 +153,6 @@ export default function WorldsGate() {
 
   const fine = () => typeof window !== "undefined" && matchMedia("(hover:hover) and (pointer:fine)").matches;
   const w = WORLDS[shown];
-  const words = w.title.split(" ");
 
   return (
     <section className="o-gate" id="olamot" aria-labelledby="gate-title">
@@ -162,32 +160,21 @@ export default function WorldsGate() {
         <h2 id="gate-title">כמה נשים יש בך?</h2>
         <p>זאת שיודעת. זאת שמתלבטת. זאת שרוצה.<br />וזאת שכבר שנים מחכה שתשאלי אותה.<b>עם מי מהן נתחיל?</b></p>
       </div>
-      <div className="o-tabs" role="group" aria-label="ארבעת העולמות">
-        {WORLDS.map((x, i) => (
-          <button key={x.slug} type="button" aria-pressed={cur === i} style={{ "--c": x.color } as React.CSSProperties} onClick={() => { st.current.touched = true; go(i); }}>{x.title}</button>
-        ))}
-      </div>
       <div className="o-stage">
-        <ol className="o-index" aria-label="ארבעת העולמות">
+        <ol className="o-index" aria-label="ארבעת העולמות — לחצי כדי להיכנס">
           {WORLDS.map((x, i) => (
             <li key={x.slug}>
-              <button
+              <a
                 ref={(el) => { btns.current[i] = el; }}
-                className="o-w" type="button" style={{ "--c": x.color } as React.CSSProperties}
-                aria-pressed={cur === i}
+                className="o-w" href={worldHref(x)} style={{ "--c": x.color } as React.CSSProperties}
+                aria-current={cur === i ? "true" : undefined}
                 onPointerEnter={() => { if (fine()) { st.current.touched = true; go(i); } }}
-                onClick={() => { if (fine() && st.current.cur === i && !st.current.anim) window.location.href = worldHref(x); else go(i); }}
-                onKeyDown={(e) => {
-                  const k = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
-                  if (!k) return; e.preventDefault();
-                  const n = (i + k + WORLDS.length) % WORLDS.length; btns.current[n]?.focus(); go(n);
-                }}
+                onFocus={() => { st.current.touched = true; go(i); }}
               >
-                <span className="n">0{i + 1}</span>
                 <span className="t">{x.title}</span>
                 <span className="ar" aria-hidden="true">←</span>
                 <span className="q">{x.quote}</span>
-              </button>
+              </a>
             </li>
           ))}
         </ol>
@@ -203,16 +190,8 @@ export default function WorldsGate() {
           }}
         >
           <canvas ref={cv} aria-hidden="true" />
-          <div className="o-scrim" />
-          <div className="o-ov" aria-live="polite" key={shown}>
-            <div className="meta"><span>0{shown + 1} / 04</span><span>· {w.sub}</span></div>
-            <h3>{words.map((x, k) => <Fragment key={k}>{k > 0 ? " " : null}<span style={{ animationDelay: `${k * 90}ms` }}>{x}</span></Fragment>)}</h3>
-            <p className="line">{w.line}</p>
-            <Link className="go" href={worldHref(w)}>{w.cta} <i aria-hidden="true">←</i></Link>
-          </div>
         </div>
       </div>
-      <p className="o-hint">אפשר להחליק בין העולמות</p>
     </section>
   );
 }
