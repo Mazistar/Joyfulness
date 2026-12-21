@@ -16,6 +16,7 @@
 ## מקור אמת אחד
 
 - **מאגר:** `Mazistar/joyfulness` · **ענף פרסום:** `site` · **פריסה:** Cloudflare (Worker `meshugaat`) בונה את meshugaat.com מכל push ל-`site`.
+- **תצוגה מקדימה של ענפים:** Vercel מחובר למאגר ובונה כל ענף אוטומטית. כתובת: `https://joyfulness-git-<שם-הענף-עם-מקפים>-mazistar.vercel.app` (למשל `claude/olamot` ← `joyfulness-git-claude-olamot-mazistar.vercel.app`). נעול לחשבון Vercel של מזל. **רק לתצוגה** — האתר החי הוא Cloudflare בלבד (החלטת מזל, 21.12.2026).
 - **תיקיית עבודה במק:** `~/Projects/joyfulness-site` בלבד. לא להעביר אותה ל-iCloud.
 - **לא לעבוד ולא לפרסם** מ: `~/Desktop/joyfulness-site`, `~/Documents/Codex/.../.sites-checkout`, התיקייה `משוגעת`, המאגר `Mazistar/meshugaat`, או הענפים `main` / `archive/*` / `joyfulness-cms`. כולם ארכיון.
 
