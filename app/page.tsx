@@ -108,7 +108,7 @@ export default function Home() {
             <p className="meet-note">מתחילות בשיחת היכרות קצרה, כדי להרגיש אם מתאים לנו.</p>
             <figure className="meet-voice">
               <blockquote>מאז השיחה שלנו אני הרבה יותר בסנטר. בעבר יריתי לכל עבר, וזה נורא תסכל אותי. ועכשיו יש לי כיוון. אני עם הרבה יותר אנרגיה ושמחה. שנה שאני מתברברת עם עצמי ושיחה אחת איתך סידרה לי את הראש. תודה.</blockquote>
-              <figcaption>מטופלת בקליניקה</figcaption>
+              <figcaption>י., תל אביב · מנהלת פרויקטים</figcaption>
             </figure>
             <a className="meet-button" href="https://wa.me/972548197733?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%96%D7%9C%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%9B%D7%99%D7%A8" target="_blank" rel="noreferrer">בא לי להכיר אותך ←</a>
           </div>
