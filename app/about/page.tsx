@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "@/components/plain-link";
 
 import SiteHeader from "@/app/site-header";
+import SiteFooter from "@/app/site-footer";
+import { meetHref } from "@/lib/worlds";
 export const metadata: Metadata = {
   title: "מי אני? — מזל טוב סולומון",
   description: "הסיפור האישי של מזל טוב סולומון — על הילדה הטובה, על הרגע שהגוף עצר, ועל עונג כדרך להכיר את עצמי.",
@@ -34,30 +36,61 @@ export default function AboutPage() {
         <article className="about-story">
           <p className="about-opening">סביר להניח שאת פה כי בא לך לדעת מי עומדת מאחורי כל זה. לפני תארים וספרים, דבר אחד: מה שאת רואה היום לא קרה בן לילה. הוא נבנה אבן אחר אבן, מתוך פירוק של כל התבניות שהחזיקו אותי.</p>
 
-          <p>וזה לא היה פוטוגני.<br />זה היה חשוף, מטלטל ומפחיד.</p>
+            <p>וזה לא היה פוטוגני.<br />זה היה חשוף, מטלטל ומפחיד.</p>
 
-          <p>שנים הייתי ״הילדה הטובה״. תפקדתי מעולה. החזקתי את הבית, את העבודה, את כל התפקידים. הייתי מנכ״לית של חברת מחקר, לימדתי תכנות, שיווק ויזמות, בניתי אסטרטגיות תוכן לחברות מזון, תקשורת ותרופות. מבחוץ זה נראה כמו הצלחה.</p>
-
-          <p>ומתחת לשריון המהודק, העונג שלי נקבר. כששאלו אותי מה בא לי, אמרתי: לא משנה לי.<br />ובאמת, כבר לא ידעתי.</p>
-
-          <p>עד שהכול התפורר. הגוף שלי הפסיק לשתף פעולה.</p>
-
-          <div className="about-pair">
-            <figure className="about-photo about-photo-bw"><img src="/images/mazi-bw-face.webp" alt="מזל טוב סולומון בעיניים עצומות, יד על הלחי, בשחור־לבן" loading="lazy" /></figure>
-            <blockquote>היום אני יודעת שלא הייתי חזקה.<br />הייתי מעולה בלהיעלם.</blockquote>
-          </div>
-
-          <p>שם, בלי שום תבנית להישען עליה, שאלתי: מי אני עכשיו?</p>
-
-          <blockquote className="about-question">כשאין תבנית שמחזיקה אותך,<br />אף תבנית גם לא יכולה לכלוא אותך.</blockquote>
-
-          <p>הפסקתי לבקש פטור או אישור להיות מי שאני. הפסקתי לחכות לרגע הבטוח. התחלתי מדברים קטנים: השמש על הפנים. ביס ממשהו טעים. להגיד ״לא״ ולגלות שהעולם ממשיך להתקיים.</p>
-
-          <p>התחלתי להתעניין ברצון שלי. בגבולות שלי. במיניות שלי. וגיליתי שעונג הוא הרבה יותר מתחושה נעימה. הוא דרך להכיר את עצמי.</p>
-
-          <p>הסכמתי להיות ״משוגעת״. ומתוך זה נולד הספר.</p>
-
-          <p>היום אני כותבת, מלווה נשים, מנחה ומרצה. ואני עובדת עם מה שאני מכירה מבפנים: הבושה, האשמה, ה״כן״ שיוצא לפני שהספקת לשאול את עצמך. ועם הגוף, שיודע הרבה לפני שהראש מסכים להודות.</p>
+          <section className="o-ch">
+            <span className="o-ch-n"><bdi dir="ltr">01</bdi></span>
+            <div>
+              <h2>הילדה הטובה</h2>
+            <p>שנים הייתי ״הילדה הטובה״. תפקדתי מעולה. החזקתי את הבית, את העבודה, את כל התפקידים. הייתי מנכ״לית של חברת מחקר, לימדתי תכנות, שיווק ויזמות, בניתי אסטרטגיות תוכן לחברות מזון, תקשורת ותרופות. מבחוץ זה נראה כמו הצלחה.</p>
+  
+            <p>ומתחת לשריון המהודק, העונג שלי נקבר. כששאלו אותי מה בא לי, אמרתי: לא משנה לי.<br />ובאמת, כבר לא ידעתי.</p>
+            </div>
+          </section>
+          <section className="o-ch">
+            <span className="o-ch-n"><bdi dir="ltr">02</bdi></span>
+            <div>
+              <h2>הגוף עצר</h2>
+            <p>עד שהכול התפורר. הגוף שלי הפסיק לשתף פעולה.</p>
+  
+            <div className="about-pair">
+              <figure className="about-photo about-photo-bw"><img src="/images/mazi-bw-face.webp" alt="מזל טוב סולומון בעיניים עצומות, יד על הלחי, בשחור־לבן" loading="lazy" /></figure>
+              <blockquote>היום אני יודעת שלא הייתי חזקה.<br />הייתי מעולה בלהיעלם.</blockquote>
+            </div>
+            </div>
+          </section>
+          <section className="o-ch">
+            <span className="o-ch-n"><bdi dir="ltr">03</bdi></span>
+            <div>
+              <h2>בלי תבנית</h2>
+            <p>שם, בלי שום תבנית להישען עליה, שאלתי: מי אני עכשיו?</p>
+  
+            <blockquote className="about-question">כשאין תבנית שמחזיקה אותך,<br />אף תבנית גם לא יכולה לכלוא אותך.</blockquote>
+  
+            <p>הפסקתי לבקש פטור או אישור להיות מי שאני. הפסקתי לחכות לרגע הבטוח. התחלתי מדברים קטנים: השמש על הפנים. ביס ממשהו טעים. להגיד ״לא״ ולגלות שהעולם ממשיך להתקיים.</p>
+            </div>
+          </section>
+          <section className="o-ch">
+            <span className="o-ch-n"><bdi dir="ltr">04</bdi></span>
+            <div>
+              <h2>עונג</h2>
+            <p>התחלתי להתעניין ברצון שלי. בגבולות שלי. במיניות שלי. וגיליתי שעונג הוא הרבה יותר מתחושה נעימה. הוא דרך להכיר את עצמי.</p>
+            </div>
+          </section>
+          <section className="o-ch">
+            <span className="o-ch-n"><bdi dir="ltr">05</bdi></span>
+            <div>
+              <h2>משוגעת</h2>
+            <p>הסכמתי להיות ״משוגעת״. ומתוך זה נולד הספר.</p>
+            </div>
+          </section>
+          <section className="o-ch">
+            <span className="o-ch-n"><bdi dir="ltr">06</bdi></span>
+            <div>
+              <h2>היום</h2>
+            <p>היום אני כותבת, מלווה נשים, מנחה ומרצה. ואני עובדת עם מה שאני מכירה מבפנים: הבושה, האשמה, ה״כן״ שיוצא לפני שהספקת לשאול את עצמך. ועם הגוף, שיודע הרבה לפני שהראש מסכים להודות.</p>
+            </div>
+          </section>
 
           <p className="about-closing">את לא צריכה להיות חסרת פחד. את לא צריכה תוכנית מושלמת.<br />אפשר להתחיל משאלה אחת קטנה: <strong>מה בא לי?</strong></p>
 
@@ -78,22 +111,24 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        <section className="about-choose" aria-labelledby="choose-title">
+        <section className="about-choose o-doors3" aria-labelledby="choose-title">
           <h2 id="choose-title">אז, מה <strong>בא לך?</strong></h2>
-          <div className="about-choose-grid">
-            <Link href="/#questionnaire">לגלות משהו על עצמי <span>←</span></Link>
-            <a href="/book">לקרוא קצת ממני <span>←</span></a>
-            <a href="https://wa.me/972548197733?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%96%D7%9C%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%A2%D7%9C%D7%99%D7%99%D7%9A%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%9B%D7%99%D7%A8" target="_blank" rel="noreferrer">לפגוש אותך <span>←</span></a>
+          <div className="o-doors3-grid">
+            <a href={meetHref("מהעמוד ״מי אני״, למפגש אישי")} target="_blank" rel="noreferrer">
+              <b>מפגש אישי</b><span>שעה וחצי בקליניקה ברחובות, רק את ואני. מתחילות בשיחת היכרות קצרה.</span><i>בואי נכיר ← <small>נפתח בוואטסאפ</small></i>
+            </a>
+            <a href={meetHref("מהעמוד ״מי אני״, לגבי הרצאה או סדנה")} target="_blank" rel="noreferrer">
+              <b>הרצאות וסדנאות</b><span>לקבוצות נשים, לארגונים ולערבי סלון. על רצון, עונג והחופש להיות את.</span><i>להזמין הרצאה ← <small>נפתח בוואטסאפ</small></i>
+            </a>
+            <Link href="/book">
+              <b>הספר</b><span>משוגעת. היומן שהפך לרומן, והפרק הראשון במייל.</span><i>לקרוא קצת ממני ←</i>
+            </Link>
           </div>
-          <p>ואפשר גם פשוט להישאר כאן עוד קצת.</p>
+          <p>ואפשר גם פשוט להישאר כאן עוד קצת. <Link href="/#olamot">לעולמות ←</Link></p>
         </section>
       </main>
 
-      <footer>
-        <span>© מזל טוב סולומון</span>
-        <span>פחות להחזיק. יותר להרגיש.</span>
-        <Link href="/">חזרה לדף הבית</Link>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
