@@ -81,7 +81,7 @@ export default function AboutPage() {
             <span className="o-ch-n"><bdi dir="ltr">05</bdi></span>
             <div>
               <h2>משוגעת</h2>
-            <p>הסכמתי להיות ״משוגעת״. ומתוך זה נולד הספר.</p>
+            <p>הסכמתי לחיות כמו משוגעת ולכתוב כמו משוגעת. ככה נולד הספר.</p>
             </div>
           </section>
           <section className="o-ch">
