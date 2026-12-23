@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "@/components/plain-link";
 import SiteHeader from "@/app/site-header";
 import SiteFooter from "@/app/site-footer";
-import { ITEMS, MEET_HREF, WHY, WORLDS, worldHref } from "@/lib/worlds";
+import { ITEMS, WHY, WORLDS, meetHref, worldHref } from "@/lib/worlds";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -68,7 +68,7 @@ export default async function WorldPage({ params }: Props) {
         <header className={w.light ? "o-wh light" : "o-wh"}>
           <div className="txt">
             <Link className="back" href="/#olamot">← לכל העולמות</Link>
-            <span className="meta">0{i + 1} / 04 · {w.sub}</span>
+            <span className="meta"><bdi dir="ltr">0{i + 1} / 04</bdi> · {w.sub}</span>
             <h1>{w.title}</h1>
             <q>{w.quote}</q>
             <p>{w.line}</p>
@@ -85,7 +85,8 @@ export default async function WorldPage({ params }: Props) {
             <b>״{q.said}</b>
             <small>{q.twist}״</small>
             <p>{q.question}</p>
-            <a className="o-slot" href={MEET_HREF} target="_blank" rel="noreferrer"><span>לדבר על זה</span><strong>בואי נכיר</strong><i aria-hidden="true">←</i></a>
+            <a className="o-slot" href={meetHref(`מהעולם ״${w.title}״ באתר`)} target="_blank" rel="noreferrer" aria-describedby="wa-note"><span>לדבר על זה</span><strong>בואי נכיר</strong><i aria-hidden="true">←</i></a>
+            <p className="o-wa" id="wa-note">נפתח בוואטסאפ, עם הודעה מוכנה</p>
           </aside>
 
           <nav className="o-others" aria-label="עולמות נוספים">

@@ -98,7 +98,9 @@ export const WHY: { said: string; twist: string; question: string; read: string;
   { said: "בא לי להתאהב.", twist: "הפעם בלי להיעלם.", question: "על איזה חלק בך את מוכנה לוותר כדי שיאהבו אותך?", read: "/articles/paam-hayiti-nechmada", readTitle: "פעם הייתי הרבה יותר נחמדה" },
 ];
 
-// Until a Calendly event for the intro call exists, "meet" goes to WhatsApp, as the site does today.
-export const MEET_HREF = "https://wa.me/972548197733?text=%D7%94%D7%99%D7%99%20%D7%9E%D7%96%D7%9C%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%9B%D7%99%D7%A8";
+// WhatsApp with a ready message that says where she came from, so Mazi knows which page brought her.
+export const meetHref = (from: string) =>
+  `https://wa.me/972548197733?text=${encodeURIComponent(`היי מזל, הגעתי ${from} ואשמח להכיר`)}`;
+export const MEET_HREF = meetHref("דרך האתר");
 
 export const worldHref = (w: World) => `/olam/${w.slug}`;

@@ -118,7 +118,7 @@ export default function Quiz() {
     return (
       <section className="mq-card mq-play" aria-live="polite">
         <div className="mq-progress" aria-label={`שאלה ${index + 1} מתוך ${questions.length}`}>
-          <span>{index + 1} / {questions.length}</span>
+          <span><bdi dir="ltr">{index + 1} / {questions.length}</bdi></span>
           <i><b style={{ width: `${progress}%` }} /></i>
         </div>
         <h2 key={index} className="mq-question">{current.q}</h2>

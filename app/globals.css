@@ -1461,7 +1461,7 @@ h3 { font-weight:600; letter-spacing:0; }
 .o-door blockquote { margin:0; flex:1; white-space:pre-line; font:300 19px/1.45 var(--display); }
 .o-door small { color:var(--o-muted); font-size:14px; }
 .o-door b { font-weight:600; color:var(--c); }
-.o-audio { display:inline-block; margin-top:16px; padding:6px 14px; border-radius:999px; border:1px solid currentColor; font-size:14px; opacity:.9; }
+.o-audio { margin-top:14px; font-size:15px; font-style:italic; opacity:.85; }
 @media (max-width:900px) { .o-door-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:520px) { .o-door-grid { grid-template-columns:1fr; } }
 /* small text in a world color: darker shade so it passes AA on light backgrounds */
@@ -1524,3 +1524,24 @@ h3 { font-weight:600; letter-spacing:0; }
   .o-w .ar { opacity:1; transform:none; color:var(--c); }
   .o-about .o-toworlds { margin-top:10px; }
 }
+
+/* ===== round 4: review fixes ===== */
+.o-wa { margin:8px 0 0; font-size:14px; opacity:.8; }
+.subscribe-consent { margin:8px 0 0; font-size:13px; line-height:1.5; opacity:.8; }
+.subscribe-consent a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+input[type=email][dir=ltr] { text-align:left; }
+input[type=email][dir=ltr]:placeholder-shown { text-align:right; }
+/* the old global mobile rule centres every footer; the new footer keeps its columns */
+@media (max-width:760px) { footer.o-ft { display:block; text-align:start; } footer.o-ft span { display:inline; margin:0; } }
+/* small header text: full opacity, readable size */
+.inner-header nav a,.magazine-header nav a { opacity:1; }
+.name-logo small { color:#5e534c; }
+@media (max-width:760px) { .name-logo small { font-size:12px; } }
+/* 404 and privacy */
+.o-page { max-width:760px; margin:auto; padding:clamp(70px,10vw,130px) clamp(20px,5vw,40px); color:var(--o-ink); }
+.o-page h1 { margin:0 0 18px; font:500 clamp(40px,6vw,72px)/1.05 var(--display); color:var(--o-wine); }
+.o-page h2 { margin:40px 0 10px; font:500 24px var(--display); color:var(--o-wine); }
+.o-page p,.o-page li { font-size:18px; line-height:1.7; }
+.o-page .o-draft { padding:12px 16px; border:1px dashed var(--o-blood); font-size:15px; }
+.o-404 nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+.o-404 nav a { display:inline-flex; align-items:center; min-height:46px; padding:0 18px; border-radius:999px; border:1px solid rgba(36,31,29,.18); color:var(--o-ink); text-decoration:none; font:500 17px var(--display); }

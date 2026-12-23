@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "@/components/plain-link";
 
 const ACCOUNT_ID = "1477594";
 
@@ -46,9 +47,13 @@ export default function SubscribeForm({ formId, className, label, inputId, butto
     <form className={className} onSubmit={submit}>
       <label htmlFor={inputId}>{label}</label>
       <div>
-        <input id={inputId} name="email" type="email" inputMode="email" autoComplete="email" placeholder="name@example.com" required />
+        <input id={inputId} name="email" type="email" inputMode="email" autoComplete="email" placeholder="name@example.com" required dir="ltr"
+          onInvalid={(e) => e.currentTarget.setCustomValidity(e.currentTarget.value ? "נראה שחסר משהו בכתובת. בדקי שיש בה @ ונקודה." : "רק כתובת מייל, ואני שולחת.")}
+          onInput={(e) => e.currentTarget.setCustomValidity("")}
+        />
         <button type="submit" disabled={state === "sending"}>{state === "sending" ? "שולחת…" : buttonText}</button>
       </div>
+      <p className="subscribe-consent">ההרשמה היא הסכמה לקבל ממני מיילים. אפשר לעזוב בלחיצה. <Link href="/privacy">מה עושים עם המייל שלך</Link></p>
       {state === "error" && <p className="subscribe-error" role="alert">משהו לא עבד. אפשר לנסות שוב בעוד רגע.</p>}
     </form>
   );

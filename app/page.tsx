@@ -6,7 +6,7 @@ import HomeWhy from "./home-why";
 import SiteFooter from "./site-footer";
 import Link from "@/components/plain-link";
 import SiteHeader from "@/app/site-header";
-import { MEET_HREF } from "@/lib/worlds";
+import { meetHref } from "@/lib/worlds";
 
 // Words of the headline come in one after another.
 const W = ({ d, children }: { d: number; children: string }) => <i style={{ animationDelay: `${d}s` }}>{children}</i>;
@@ -69,7 +69,8 @@ export default function Home() {
             <p>שעה וחצי בקליניקה ברחובות, רק בשבילך. נדבר, נקשיב, נסתקרן. ואולי נגלה משהו שכבר הרבה זמן מבקש מקום.</p>
             <p className="meet-meta">90 דקות · מפגש אישי · רחובות</p>
             <p className="meet-note">מתחילות בשיחת היכרות קצרה, כדי להרגיש אם מתאים לנו.</p>
-            <a className="meet-button" href={MEET_HREF} target="_blank" rel="noreferrer">בא לי להכיר אותך ←</a>
+            <a className="meet-button" href={meetHref("מהעמוד הראשי, מהחלק של המפגש האישי")} target="_blank" rel="noreferrer">בא לי להכיר אותך ←</a>
+            <p className="o-wa">נפתח בוואטסאפ, עם הודעה מוכנה</p>
           </div>
         </section>
 
@@ -99,7 +100,7 @@ export default function Home() {
               <div className="o-gift">
                 <strong>הפרק הראשון, ישר למייל שלך.</strong>
                 <SubscribeForm className="o-gift-form" formId={FORMS.letters} inputId="email" label="כתובת המייל שלך" buttonText="שלחי לי את הפרק" thanks="קיבלתי. הפרק הראשון כבר בדרך אלייך." />
-                <small>ואחר כך, מדי פעם, מכתב קטן ממני. אפשר לעזוב בלחיצה.</small>
+                <small>ואחר כך, מדי פעם, מכתב קטן ממני.</small>
               </div>
               <p className="o-booklinks"><Link href="/book">לעמוד הספר ←</Link><span>בקרוב: אודיובוק בקול שלי</span></p>
             </div>
@@ -107,7 +108,7 @@ export default function Home() {
         </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter form={false} />
     </div>
   );
 }
