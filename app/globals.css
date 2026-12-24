@@ -1583,6 +1583,9 @@ input[type=email][dir=ltr]:placeholder-shown { text-align:right; }
 .tk-petrol { background:var(--o-petrol); color:var(--o-pearl); }
 .tk-wine h2,.tk-petrol h2 { color:var(--o-pearl); }
 .tk-wine .tk-kind,.tk-petrol .tk-kind { color:var(--o-cash); }
+.tk-cash { background:var(--o-cash); }
+.tk-cash .tk-kind { color:var(--o-wine); }
+.tk .tk-extra { margin-top:-.8em; }
 .tk-list { margin:0 0 1.4em; padding:0; list-style:none; }
 .tk-list li { padding:12px 0; border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent); font-weight:600; line-height:1.45; }
 .tk .tk-fit { font-weight:600; }
@@ -1598,6 +1601,6 @@ input[type=email][dir=ltr]:placeholder-shown { text-align:right; }
 .tk-me { max-width:820px; margin:auto; padding:clamp(64px,8vw,120px) 22px; }
 .tk-me blockquote { margin:.7em 0; font:500 clamp(30px,3.8vw,52px)/1.2 var(--display); color:var(--o-ruby); }
 .tk-me a { font-weight:600; color:var(--o-wine); }
-.tk-end { padding:clamp(56px,7vw,100px) 22px; background:var(--o-cash); text-align:center; }
+.tk-end { padding:clamp(56px,7vw,100px) 22px; border-top:1px solid var(--o-cash); text-align:center; }
 .tk-end p { max-width:620px; margin-inline:auto; }
 @media (max-width:820px) { .tk-hero,.tk-in { grid-template-columns:1fr; } .tk-hero figure { order:-1; min-height:0; height:58svh; } .tk-in { gap:12px; } }
