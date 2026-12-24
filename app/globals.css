@@ -1575,7 +1575,7 @@ input[type=email][dir=ltr]:placeholder-shown { text-align:right; }
 .tk .tk-note { margin:0; font-size:16px; color:var(--o-muted); }
 .tk-hero figure { margin:0; min-height:70svh; position:relative; }
 .tk-hero figure img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:68% 50%; }
-.tk-item { padding:clamp(64px,8vw,120px) clamp(22px,6vw,96px); }
+.tk-item { padding:clamp(48px,5.5vw,84px) clamp(22px,6vw,96px); }
 .tk-in { max-width:1180px; margin:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:clamp(28px,6vw,96px); }
 .tk-item h2,.tk-me h2,.tk-end h2 { margin:0 0 .4em; font-size:clamp(36px,4.4vw,64px); line-height:1.08; color:var(--o-wine); }
 .tk-sub { font:400 clamp(21px,1.9vw,27px)/1.45 var(--display); }
@@ -1585,6 +1585,16 @@ input[type=email][dir=ltr]:placeholder-shown { text-align:right; }
 .tk-wine .tk-kind,.tk-petrol .tk-kind { color:var(--o-cash); }
 .tk-cash { background:var(--o-cash); }
 .tk-cash .tk-kind { color:var(--o-wine); }
+.tk details { margin:0 0 1.6em; border-block:1px solid color-mix(in srgb,currentColor 30%,transparent); }
+.tk summary { display:flex; justify-content:space-between; align-items:center; min-height:58px; cursor:pointer; list-style:none; font-weight:600; font-size:19px; }
+.tk summary::-webkit-details-marker { display:none; }
+.tk summary::after { content:"+"; font:300 34px/1 var(--display); }
+.tk details[open] summary::after { content:"−"; }
+.tk summary:hover span { text-decoration:underline; text-underline-offset:4px; }
+.tk summary:focus-visible { outline:3px solid var(--o-blood); outline-offset:3px; }
+.tk .tk-close,.tk details[open] .tk-open { display:none; }
+.tk details[open] .tk-close { display:inline; }
+.tk details>div { padding:10px 0 12px; }
 .tk-list { margin:0 0 1.4em; padding:0; list-style:none; }
 .tk-list li { padding:12px 0; border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent); font-weight:600; line-height:1.45; }
 .tk .tk-fit { font-weight:600; }
