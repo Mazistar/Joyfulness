@@ -44,6 +44,7 @@ export default function SiteFooter({ form = true }: { form?: boolean }) {
             <ul>
               <li><Link href="/#meet">מפגש אישי · רחובות</Link></li>
               <li><a href={meetHref("מהאתר, לשיחת היכרות")} target="_blank" rel="noreferrer">שיחת היכרות</a><small>נפתח בוואטסאפ</small></li>
+              <li><Link href="/talks">הרצאות וסדנאות</Link></li>
               <li><Link href="/book">משוגעת · הספר</Link><small>בקרוב: אודיובוק בקול שלי</small></li>
               <li><Link href="/about">מי אני</Link></li>
             </ul>
