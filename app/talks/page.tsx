@@ -55,7 +55,7 @@ export default function TalksPage() {
             <p className="tk-note">כתוב בלשון נקבה. גם גברים מוזמנים.<br />בכל המפגשים, נסיעות מעבר לאזור המרכז בתוספת תשלום.</p>
           </div>
           <figure>
-            <Image src="/images/mazi-bar-mirror.webp" alt="מזל טוב סולומון בשמלה ירוקה, מדברת עם הבבואה שלה במראה גדולה" width={1600} height={1337} priority sizes="(max-width: 820px) 100vw, 44vw" />
+            <Image src="/images/mazi-reach.webp" alt="מזל טוב סולומון מחייכת ומושיטה יד למצלמה, בגלימה שחורה" width={1600} height={1192} priority sizes="(max-width: 820px) 100vw, 44vw" />
           </figure>
         </section>
 
