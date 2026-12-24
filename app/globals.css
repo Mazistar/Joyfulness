@@ -1585,6 +1585,7 @@ input[type=email][dir=ltr]:placeholder-shown { text-align:right; }
 .tk-wine .tk-kind,.tk-petrol .tk-kind { color:var(--o-cash); }
 .tk-cash { background:var(--o-cash); }
 .tk-cash .tk-kind { color:var(--o-wine); }
+.tk .tk-out { font-size:clamp(20px,1.7vw,24px); line-height:1.5; }
 .tk details { margin:0 0 1.6em; border-block:1px solid color-mix(in srgb,currentColor 30%,transparent); }
 .tk summary { display:flex; justify-content:space-between; align-items:center; min-height:58px; cursor:pointer; list-style:none; font-weight:600; font-size:19px; }
 .tk summary::-webkit-details-marker { display:none; }
