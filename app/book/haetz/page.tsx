@@ -14,7 +14,7 @@ export default function TreeChapterPage() {
     <>
       <SiteHeader className="inner-header article-header" />
 
-      <main className="chapter-page">
+      <main id="main" tabIndex={-1} className="chapter-page">
         <header className="chapter-hero">
           <p className="chapter-kicker">פרק מתוך ״משוגעת״</p>
           <h1><strong>העץ</strong></h1>

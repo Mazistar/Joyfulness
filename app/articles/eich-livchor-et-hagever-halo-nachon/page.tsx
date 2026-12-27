@@ -232,7 +232,7 @@ export default function WrongManPage() {
     <>
       <SiteHeader className="inner-header article-header" />
 
-      <main className="article-page">
+      <main id="main" tabIndex={-1} className="article-page">
         <article>
           <header className="article-hero">
             <p className="article-meta">פרק ב׳ · מדריך מעשי · 5 דקות קריאה</p>

@@ -16,6 +16,7 @@ const Logo = ({ light = false }: { light?: boolean }) => (
 export default function Home() {
   return (
     <div className="home-page">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@400;600&display=swap" precedence="default" />
       <SiteHeader className="magazine-header" />
 
       <main id="top">

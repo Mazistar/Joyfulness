@@ -14,7 +14,7 @@ export default function ChapterPage() {
     <>
       <SiteHeader className="inner-header article-header" />
 
-      <main className="chapter-page">
+      <main id="main" tabIndex={-1} className="chapter-page">
         <header className="chapter-hero">
           <p className="chapter-kicker">פרק מתוך ״משוגעת״</p>
           <h1>יום אחד<br /><strong>אני אעוף</strong></h1>

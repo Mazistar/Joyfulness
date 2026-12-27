@@ -29,7 +29,7 @@ export default function BookPage() {
     <>
       <SiteHeader className="inner-header article-header" />
 
-      <main className="book-page">
+      <main id="main" tabIndex={-1} className="book-page">
         <section className="bookp-hero">
           <div className="bookp-hero-copy">
             <h1>משוגעת</h1>

@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <SiteHeader className="inner-header article-header" />
+      <SiteHeader className="inner-header" />
 
-      <main className="about-page">
+      <main id="main" tabIndex={-1} className="about-page">
         <section className="about-hero" aria-labelledby="about-title">
           <div className="about-hero-copy">
             <p className="section-label">האישה שמאחורי המילים</p>

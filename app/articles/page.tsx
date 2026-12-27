@@ -35,7 +35,7 @@ export default async function ArticlesPage() {
     <>
       <SiteHeader className="inner-header" />
 
-      <main className="articles-page">
+      <main id="main" tabIndex={-1} className="articles-page">
         <section className="articles-masthead">
           <p className="kicker dark">הבלוג · בגוף ראשון</p>
           <h1>מילים שאפשר<br /><em>להרגיש בגוף.</em></h1>

@@ -11,8 +11,9 @@ export const metadata: Metadata = {
 export default function MivchanPage() {
   return (
     <>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@400;600&display=swap" precedence="default" />
       <SiteHeader className="inner-header mq-header" />
-      <main className="mq-page">
+      <main id="main" tabIndex={-1} className="mq-page">
         <Quiz />
       </main>
       <footer>

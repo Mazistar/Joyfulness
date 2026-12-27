@@ -42,7 +42,7 @@ export default function TalksPage() {
     <>
       <SiteHeader className="inner-header" />
 
-      <main className="tk">
+      <main id="main" tabIndex={-1} className="tk">
         <section className="tk-hero" aria-labelledby="tk-title">
           <div>
             <p className="tk-kind">הרצאות וסדנאות</p>

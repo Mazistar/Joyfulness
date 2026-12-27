@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "@/components/plain-link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 const NAV_ITEMS = [
@@ -21,6 +22,7 @@ type SiteHeaderProps = {
 
 export default function SiteHeader({ className = "inner-header" }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const isHome = className.includes("magazine-header");
 
@@ -53,6 +55,7 @@ export default function SiteHeader({ className = "inner-header" }: SiteHeaderPro
 
   return (
     <header ref={headerRef} className={`${className} site-nav${open ? " is-open" : ""}`}>
+      <a className="skip-link" href={isHome ? "#top" : "#main"}>דלגי לתוכן</a>
       <Link className={isHome ? "logo-link" : "article-brand"} href="/" onClick={goHome} aria-label="מזל טוב סולומון — דף הבית">
         <span className="name-logo">
           <img src="/images/mark-woman.png" alt="" aria-hidden="true" />
@@ -75,7 +78,7 @@ export default function SiteHeader({ className = "inner-header" }: SiteHeaderPro
 
       <nav id="site-menu" aria-label="ניווט ראשי">
         {NAV_ITEMS.map((item) => (
-          <Link key={item.href} href={item.href} onClick={close}>{item.label}</Link>
+          <Link key={item.href} href={item.href} onClick={close} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>
         ))}
         <Link className="nav-meet" href={MEET_HREF} onClick={close}>מפגש אישי</Link>
       </nav>

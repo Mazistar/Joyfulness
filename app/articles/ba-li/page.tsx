@@ -12,7 +12,7 @@ export default function BaLiArticlePage() {
     <>
       <SiteHeader className="inner-header article-header" />
 
-      <main className="article-page">
+      <main id="main" tabIndex={-1} className="article-page">
         <article>
           <header className="article-hero">
             <p className="article-meta">רצון ועונג · 4 דקות קריאה</p>

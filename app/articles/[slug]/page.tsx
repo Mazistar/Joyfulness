@@ -43,7 +43,7 @@ export default async function ManagedArticlePage({ params, searchParams }: { par
   return (
     <>
       <SiteHeader className="inner-header article-header" />
-      <main className="article-page">
+      <main id="main" tabIndex={-1} className="article-page">
         <article>
           {article.status === "draft" && <div className="article-draft-banner">תצוגה מקדימה של טיוטה</div>}
           <header className="article-hero">
