@@ -241,6 +241,7 @@ export default function InstagramFeed({initialPost}:{initialPost?:string}){
 .mazi-feed .book img,.mazi-feed article img[alt="הספר משוגעת על בד קטיפה"]{aspect-ratio:4/5;object-position:center}
 .mazi-feed .book{background:#f1e4d3}
 .mazi-feed .invite{background:#e1e7df}
+.mazi-feed .invite img{aspect-ratio:3/4;object-position:center top}
 .mazi-feed blockquote{margin:28px 0 15px;border-inline-start:2px solid #a86d42;padding-inline-start:18px;font-size:18px}
 .mazi-feed cite{display:block;font-size:16px;margin-top:10px}
 .mazi-feed footer{padding:28px var(--pad);font-size:16px;background:none;color:inherit}
@@ -291,7 +292,7 @@ export default function InstagramFeed({initialPost}:{initialPost?:string}){
       <p>מתחילות בשיחת היכרות קצרה, כדי להרגיש אם מתאים לנו.</p>
       <a href={meetHref("מאינסטגרם")}>בואי נדבר בוואטסאפ ←</a></div>
     </section>
-    <section className="invite">{photo("mazi-editorial-bw")}
+    <section className="invite">{photo("mazi-talks-portrait","מזל טוב סולומון, מבט ישר למצלמה, ידיה שלובות על הספר משוגעת")}
       <div className="copy"><small>הרצאות וסדנאות</small><h2>מה היה קורה אם היינו משקיעות בלחקור את העונג שלנו את אותה מידת סקרנות שאנחנו משקיעות בלחקור את הכאב שלנו?</h2>
       <p>הרצאה על עונג כדרך לחופש, ערב סלון עם הסיפור שלי מתוך ״משוגעת״ וסדנה על גבולות ועונג.</p>
       <a href="/talks">מה מתאים לקבוצה שלך? ←</a></div>

@@ -149,3 +149,4 @@ Meshugaat Studio נוצרה ב-`~/Projects/Meshugaat Studio`: 8 תיקיות, ת
 פורסם ל-`site` לבקשת מזל ("תבדוק אותו ותעלה אותו"): עמוד הנחיתה של האינסטגרם, `/ig` (`app/ig/`). המקור: `app/ig/page.tsx` מהענף `codex/olamot-questions-2812` (`f58cfab`), זהה לקובץ `Instagram-Photos.html` שמזל הורידה. **רק העמוד הזה נלקח** — עמוד הבית החדש, העולמות ושאר הענף לא פורסמו.
 שינויים טכניים בלבד, בלי נגיעה בטקסט: פיצול ל-`page.tsx` (שרת) + `feed.tsx`, כך ש-`/ig?post=lo-bali|mirror|ba-li|book` נפתח ישר על הסיפור הנכון; התאמת משקל כותרות וצבע footer ל-globals.css; `noindex` כי הסיפורים כבר חיים ב-`/articles` וב-`/book`. lint 0 שגיאות, tsc ו-build עברו.
 ל-Codex: לפני מיזוג `codex/olamot-questions-2812` — למשוך את `site` ולהשאיר את הגרסה של `app/ig/` שב-`site`.
+עדכון באותו יום (לבקשת מזל): ב-`/ig`, באזור "הרצאות וסדנאות", התמונה בשחור-לבן הוחלפה ב-`mazi-talks-portrait.webp` (מקור IMG_0896, יום הצילומים).
