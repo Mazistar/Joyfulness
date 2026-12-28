@@ -1,30 +1,297 @@
-export default function Instagram() {
-  return <main className="ig-mazi" dir="rtl">
-    <style>{`
-    .ig-mazi{max-width:570px;margin:auto;padding:30px 22px 60px;color:#22393d;font-family:var(--sans);line-height:1.4}
-    .ig-mazi header{display:flex;align-items:center;gap:14px;font-size:19px}
-    .ig-mazi img{width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:50% 30%}
-    .ig-mazi a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:17px 0;border-bottom:1px solid #22393d40;font-size:20px}
-    .ig-mazi a:hover,.ig-mazi a:focus-visible{color:#973c22;text-decoration:underline}
-    .ig-mazi a:after{content:"←"}
-    .ig-mazi a.ig-story{display:block;margin:24px 0 28px;padding:24px;background:#22393d;color:#faf5eb;border-radius:4px}
-    .ig-story:after{display:none}
-    .ig-mazi h1{font:500 clamp(31px,7vw,42px)/1.2 var(--display);margin:12px 0 22px;color:inherit}
-    .ig-mazi small{font-size:16px;color:#f6c9a8}
-    .ig-mazi h2{font:500 18px var(--display);color:#805139;margin:0}
-    .ig-mazi footer{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:20px}
-    .ig-mazi footer a{font-size:17px;border:0}
-    `}</style>
-    <header><img src="/images/mazi-author.webp" alt="" />מזל טוב סולומון</header>
-    <a className="ig-story" href="/articles/ani-ohevet-oto-lo-ba-li?utm_source=instagram&utm_medium=bio">
-      <small>המשך מהאינסטגרם</small>
-      <h1>אני אוהבת אותו.<br/>לא בא לי.</h1>
-      לקרוא את הסיפור ←
-    </a>
-    <h2>עוד מהאינסטגרם</h2>
-    <a href="/articles/paam-hayiti-nechmada?utm_source=instagram&utm_medium=bio">פעם הייתי הרבה יותר נחמדה</a>
-    <a href="/articles/ba-li?utm_source=instagram&utm_medium=bio">בא לי.</a>
-    <a href="/mivchan?utm_source=instagram&utm_medium=bio">גם את משוגעת? · למשחק</a>
-    <footer><a href="/about">מי אני</a><a href="/book">הספר</a><a href="/talks">הרצאות וסדנאות</a><a href="/#meet">מפגש אישי</a></footer>
-  </main>
+"use client";
+
+import { useEffect, useState } from "react";
+import { meetHref } from "@/lib/worlds";
+
+const texts = {
+  "love": [
+    "החדר חשוך. השמיכה כבדה, בדיוק בטמפרטורה הנכונה.",
+    "ואז הוא מסתובב אליי.",
+    "אני מרגישה את החום של הגוף שלו עוד לפני המגע. היד שלו נוחתת לי על המותן. כבדה, בטוחה בעצמה. האגודל מתחיל ללטף בתנועה איטית ומוכרת. כזאת שמסמנת לאן הערב הזה הולך.",
+    "בתוך שנייה כל השרירים שלי נדרכים.",
+    "היד שלו חמה, ואצלי בפנים הטמפרטורה צונחת מתחת לאפס. אני שוכבת על הצד, עם הגב אליו. הנשימה נתקעת איפשהו באמצע החזה.",
+    "אוהבת אותו. לא בא לי.",
+    "עושה את עצמי ישנה. משחררת בכוח את הכתפיים ומזייפת נשימה עמוקה של אמצע הלילה. הוא כבר יבין לבד.",
+    "היד שלו נשארת שם עוד רגע. מחכה לסימן.",
+    "אני לא זזה. סופרת שניות בלב ומתפללת שיוותר.",
+    "בסוף היד נשמטת.",
+    "מגיע השקט. איתו ההקלה, ומיד אחריה האשמה.",
+    "זה הכי כואב דווקא כי הוא לא מפלצת. הוא אבא טוב. הוא האיש שבחרתי. הוא לא עשה שום דבר רע. הוא רק רצה לגעת בי.",
+    "האנחה השקטה שלו כשהוא מסתובב לצד השני חותכת את החושך. הדחייה תלויה באוויר בינינו. כבדה.",
+    "שוב אכזבתי.\nשוב יצאתי הקפואה.",
+    "מאוכזבת, מאכזבת, מה לא בסדר איתי. אין לי כוח לדבר על זה עכשיו.",
+    "אני רוצה להסתובב אליו ולהגיד: תחזיק אותי. רק תחזיק. אל תרצה ממני שום דבר אחר.",
+    "אבל גם הבקשה הזאת מרגישה מסוכנת. כי מה אם החיבוק יהפוך שוב להצעה, ומה אם אצטרך שוב להיות זאת שעוצרת?",
+    "כבר מזמן אנחנו לא עושים אהבה. אנחנו סתם מזדיינים ומסתובבים לישון.",
+    "כל היום הגוף שלי שייך לכולם. לידיים הקטנות שמושכות לי בחולצה. לעסק. לטלפונים. לבעיות שצריך לפתור. עד שמגיע הלילה, אין בי מילימטר פנוי.",
+    "המגע שלו, שאמור להיות מתנה, מרגיש כמו עוד דרישה.",
+    "אני מנסה לשחרר את המחשבות על הילדים, על העסק, על התזרים הדפוק, על אמא שלו ואמא שלי ועל כל מה ששכחתי לעשות היום.",
+    "סופרת נשימות.",
+    "נשימה, נשיפה, אחת.\nנשימה, נשיפה, שתיים.",
+    "התבלבלתי.",
+    "מההתחלה.",
+    "הוא נוחר.",
+    "יופי. הקלה. יאללה לישון.",
+    "שיט. יש לי פיפי.",
+    "אם אני קמה עכשיו, הוא יחשוב שאני ערה וינסה שוב.",
+    "אי אפשר סתם להתחבק כפיות ולישון?",
+    "והכי מעצבן? אני יודעת שזה כיף. יש לו סבלנות לענג אותי עד שאני אומרת: אלוהים, איזה כיף זה.",
+    "אז למה לא בא לי?",
+    "פעם הוא היה מסתובב סביבי במטבח כמו חתול שרוצה אוכל. לוחש לי שהתחת שלי מדליק אותו, מנשק אותי בעורף כשהידיים שלי עמוק בגועל של הכיור.",
+    "זה עצבן אותי.",
+    "הוא נעלב כשביקשתי שיפסיק.",
+    "מאז שנולדו הילדים הגוף שלי התבלגן. הציצי תפח ואז צנח. הבטן התרככה. ואיפשהו בדרך הפכתי את הגוף למכונת שירות יעילה.",
+    "מסיעה. מאכילה. מחבקת. מתקתקת.",
+    "האישה שהייתה פעם בתוך הגוף הזה ארזה מזוודה ויצאה לחופשה בלי להשאיר כתובת.",
+    "אני מתגעגעת אליו.",
+    "אבל אני מתגעגעת עוד יותר אליי.",
+    "#משמרת לילה",
+    "בהתכנסות הפרלמנט אנחנו צוחקות על המטלה המרכזית בזוגיות.",
+    "מירב עולה למשמרת פעם בשבוע.\nסיגל נותנת שירותי מציצה רק בחגים.\nדורית מזייפת אורגזמות כדי שהוא יעזוב אותה כבר.",
+    "רק לילי, עם הקארה המדויק, רוצה סקס כל הזמן ובעלה מתחמק.",
+    "אולי זה בגלל שהיא גדלה בצרפת.",
+    "אנחנו צוחקות.",
+    "אף אחת לא שואלת מה בא לה.",
+    "אנחנו צוחקות כדי שאף אחת לא תצטרך להגיד את המשפט האמיתי:",
+    "אני אוהבת את האיש שלי, ואני לא רוצה שהוא ייגע בי ככה.",
+    "בדרך הביתה, בלי הפרלמנט ובלי הבדיחות, המשפט הזה יושב לידי באוטו.",
+    "כבר יותר משנה שאנחנו רחוקים. כמעט לא מדברים. רק לוגיסטיקה.",
+    "בטיפול הזוגי הוא מתלונן שאני נרדמת בסלון במקום לבוא למיטה. הוא צודק.",
+    "אני מסתכלת עליו וחושבת: איך אומרים לאיש שאת אוהבת שהגוף שלך נדרך עוד לפני שהיד שלו נוגעת?",
+    "אולי הייתי מוצאת נחמה בזרועות שלו כמו פעם, אם הוא היה מדבר איתי במקום לזעוף ולטרוק דלתות.",
+    "פעם הוא היה מכין לי קפה של אהבה. בבוקר, אחר הצהריים ולפני השינה.",
+    "אני מפונקת עם הקפה שלי. כפית וחצי קפה מגורען מעולה, שלוק קטן של חלב, בלי סוכר. גוון חום כהה מאוד מסוים.",
+    "עכשיו לפעמים הוא שם יותר מדי חלב. מבשל יותר מדי את הפסטה. שואל אלף פעם את אותה שאלה.",
+    "ככה זה נראה מבפנים.",
+    "לא פיצוץ.\nעוד קצת חלב בקפה.",
+    "#מנגו",
+    "לא בא לי סקס.",
+    "אבל איפה בכלל מוצאים תשוקה?",
+    "קפה זו תשוקה?",
+    "לאחרונה מספיק לי קפה אחד. אני מתענגת על הריח הרבה זמן, עד שהוא מתקרר מספיק כדי לשתות.",
+    "אולי אוכל.",
+    "חותכת לי מנגו לצלחת. מתאפקת לא לגנוב ביס עד שאני מסיימת לחתוך את הפרי הבשל לחתיכות קטנות, כמו שהייתי חותכת לילדים.",
+    "מלקקת את האצבע.",
+    "יאמי.",
+    "מוותרת על המזלג. גם ככה האצבעות שלי נוטפות כתום. צובטת חתיכת מנגו ומכניסה לפה.",
+    "עוצמת עיניים.",
+    "המרקם החלקלק. הקובייה שכמעט בורחת לי בין האצבעות. הרצון לבלוע בתאווה ולקחת עוד.",
+    "יותר מהר?",
+    "לא, לא, לא.",
+    "יותר לאט.",
+    "ביסים קטנים, גיברת. לאן את ממהרת?",
+    "מגלגלת את המנגו בפה. מועכת. מוצצת עד שהוא נעלם. מלקקת את הטיפות הכבדות שנוזלות על כף היד וטובלת אצבע בעסיס שנשאר בצלחת.",
+    "אוח.",
+    "אם היה פה מישהו, זה היה יכול להיות הרבה יותר מעניין.",
+    "אני צוחקת לעצמי.",
+    "שנים קראתי לעצמי קפואה.",
+    "אבל אישה קפואה לא אוכלת ככה מנגו.",
+    "לא ידעתי אם בא לי עליו.\nלא ידעתי אם בא לי על מישהו.",
+    "רק ידעתי שבא לי עוד מנגו.",
+    "וזה כבר היה משהו."
+  ],
+  "bali": [
+    "״יש כאן שתי אפשרויות,״ אני אומרת בחיוך.",
+    "״או שאני אסכים. או שאני ארצה. מה אתה מעדיף?״",
+    "״ברור שאני רוצה שתרצי.״",
+    "״ונראה לך שאני רוצה? שאני בתשוקה?״",
+    "״לא.״",
+    "״אז אולי עדיף שנחכה עד שאני ארצה שתגע בי?״",
+    "הוא נסוג נבוך ואיפשר לי את המרחב שהייתי זקוקה לו.",
+    "לקח לי הרבה שנים להבין את ההבדל בין להסכים לבין לרצות.",
+    "ילדים דווקא יודעים.",
+    "בא לי גלידה. בא לי שתישארי איתי. בא לי להיכנס למים עם הבגדים.",
+    "הם אפילו לא טורחים לבדוק אם מה שבא להם הגיוני.",
+    "ואז מגיעים המבוגרים.",
+    "״לא עכשיו.״\n״אין לנו זמן לזה.״\n״גם לי בא לנסוע להודו לשנה, אז מה?״",
+    "לאט־לאט אנחנו לומדות שיש דברים שבא לנו ויש דברים שצריך. ושאלה שבא לנו יכולים לחכות.",
+    "והם מחכים.",
+    "שנים.",
+    "כשהפכתי לאמא, הוויתור על ה״בא לי״ כבר לא הרגיש כמו ויתור. אלה היו החיים שלי. בית, ילדים, עסק, בעל. תמיד היה משהו דחוף יותר.",
+    "ידעתי מצוין מה צריך, מה נכון ומה מתאים לכולם.",
+    "״מה בא לך?״",
+    "״לא משנה לי.״",
+    "והעניין הוא שבאמת כבר לא היה משנה לי.",
+    "מתישהו הפסקתי לשאול את עצמי.",
+    "עכשיו, כשהילדים גדלו, אני מגלה מחדש את שתי המילים האלה.",
+    "בא לי.",
+    "לפעמים בא לי לנסוע להודו. לפעמים בא לי להתאהב. ולפעמים בא לי בסך הכול לשבת בשמש ולתת לה לגעת בי.",
+    "אני מגלה שהרצון שלי מתעורר דווקא כשאני מתענגת. כשאני אוכלת מנגו, כשאני רוקדת, כשאני שוכבת במיטה ומרשה לעצמי להתמתח כמו חתולה.",
+    "ככל שאני מתענגת יותר, מתחשק לי יותר.",
+    "יש לי יותר תיאבון לחיים.",
+    "פעם חשבתי שאם אתן לעצמי לעשות מה שבא לי, אהפוך לאישה אנוכית.",
+    "דווקא עכשיו אני מגלה כמה נעים לי לתת כשבא לי לתת. כמה נדיבה אני יכולה להיות כשהנתינה שלי היא בחירה.",
+    "אני עדיין עושה דברים שלא מתחשק לי לעשות. יש לי אנשים שאני אוהבת, יש לי מחויבויות, ויש גם כביסה.",
+    "אבל יש הבדל עצום בין לבחור לוותר על משהו שאני רוצה לבין לחיות בלי לדעת בכלל מה אני רוצה.",
+    "וזה נכון גם במיטה.",
+    "אני חושבת על כל הפעמים בחיים שבהן הסכמתי. למפגש, לתוכנית, לנשיקה, למגע.",
+    "על כל הפעמים שבהן שאלתי את עצמי אם זה בסדר, במקום לשאול אם בא לי.",
+    "היום אני רוצה יותר מזה.",
+    "אני רוצה להרגיש את הכן שלי. את התנועה הזאת בגוף, את הסקרנות, את החשק, את החיוך שעולה לי עוד לפני שפתחתי את הפה.",
+    "כן, כן, בבקשה כן.",
+    "ואני רוצה שגם מי שנמצא איתי יהיה סקרן לגבי הרצון שלי.",
+    "ואם אין לי לא, אין לי באמת כן.",
+    "אז אני לומדת להגיד לא.",
+    "לא עכשיו.\nלא ככה.\nלא בא לי.",
+    "ואני לומדת משהו שהיה לי הרבה יותר קשה מלומר לא.",
+    "לתת למישהו להתאכזב ממני.",
+    "מותר לו להתאכזב. הוא רצה משהו, ואני רציתי משהו אחר. כמה אנושי.",
+    "ואפשר להישאר שם, ביחד, עם שני רצונות שונים.",
+    "ויש עוד מילה שאני אוהבת במיוחד.",
+    "עוד.",
+    "עוד קצת שמש.\nעוד נשיקה.\nעוד רגע בתוך החיבוק הזה.",
+    "כמה פעמים דווקא כשממש נעים לנו, אנחנו כבר קמות לעשות את הדבר הבא?",
+    "אז אני נשארת עוד רגע.",
+    "אני רוצה לחיות את השנים שעוד יש לי כאן עם שלוש מילים פשוטות.",
+    "כן. לא. עוד.",
+    "ואני סקרנית לגלות לאן הן ייקחו אותי.",
+    "בא לי."
+  ],
+  "tree": [
+    "שניים הבריזו לי הערב. זה עם חיוך המקסים שהודיע שכאב הראש הכריע. השני נתקע עם האוטו.",
+    "אוף. רציתי לצאת קצת.",
+    "ואז פינג. הודעה משחרחר גרוש שמגדל סוסים, שואל אם בא לי לצאת לטיול בג'יפ לאור ירח מלא.",
+    "אני כבר אחרי מקלחת, לבושה. שיבוא.",
+    "אני אוחזת בחוזקה בידית הדלת כשהג'יפ מיטלטל מאוד ומטפס במעלה הגבעה התלולה. חונים ליד ספסל נעים ואקליפטוס ענק, ואני כמו מגנט נמשכת אליו, נוגעת בו, נשענת עליו, מלטפת אותו.",
+    "לא נוגעת בבחור. הידיים שלי על העץ.",
+    "השחרחר יושב נינוח על הספסל.",
+    "מניחה כפות ידיים על הגזע המחוספס והעיניים נעצמות מעצמן, האנרגיה זורמת דרכי, הגוף רועד.",
+    "כפות הרגליים הופכות לשורשים חזקים המבקעים את האדמה היבשה. עמוד השדרה שלי הוא גזע עבות, מבטי אל עבר שמי הלילה, ירח מלא תלוי בין העלים.",
+    "אני הופכת את העץ להיות איבר ענק. אני חשה את העוצמה ואת הכח שלו. הוא לא מאיים עלי, הוא שם בשבילי. נשענת עם כל משקלי.",
+    "\"רק את העץ את מחבקת? מה איתי?\" לא בא לי לחבק אותו.",
+    "נזכרת במה שאמרה לי יוכי אתמול \"את לא אחראית על העונג של אף אחד. רק על שלך.\"",
+    "לא אותו רציתי לחבק. רציתי משהו שלא יעלם כשאפסיק לחייך. רציתי שורשים. יציבות. רציתי להרגיש שייכת.",
+    "כשהייתי ילדה אמרתי \"לילה טוב פאפא, לילה טוב מאמי\" ונתתי חיבוק ונשיקה.",
+    "כשהיו אורחים, כולם היו מקבלים חיבוק ונשיקה ואומרים בחיוך: \"איזו ילדה טובה.\"",
+    "אני כבר לא צריכה להיות ילדה טובה.",
+    "\"קריר הא?\" השחרחר אומר.",
+    "בכלל לא קריר. מאוד נעים. שקוף שהוא ממציא תירוץ לחבק אותי. אני ממשיכה להתהלך ולא יכולה להפסיק לגעת בגזע.",
+    "\"צודק קריר. בוא קח אותי הביתה.\" אני הולכת לכיוון הג'יפ.",
+    "\"לפני שאת חוגרת, לא תחבקי אותי שאריח את הריח הנעים שלך? מה זה הבושם הזה, מטריף אותי שאני לא מצליח לזהות.\"",
+    "אני כבר לא הילדה שמחפשת אישור. אני יכולה לבחור לא לחבק.",
+    "\"אני אחבק אותך כשאני ארצה, לא בגלל שביקשת, בסדר?\"",
+    "\"ברור. בטח. איזו שאלה,\" הוא עונה ומניע את הג'יפ.",
+    "אחרי נסיעה קצרה הוא מוריד אותי ליד הבית. אני מלטפת את פניו ואומרת לו תודה. יודעת שלא אראה אותו שוב.",
+    "הפיה שלחה אותו לקחת אותי לגבעה ההיא להתמזמז עם העץ.",
+    "איזה לילה מוזר.",
+    "כמה גברים אני צריכה בחיים שלי כדי להרגיש עטופה ומוחזקת?"
+  ]
+};
+const stories = [
+  {id:"lo-bali", title:"אני אוהבת אותו.\nלא בא לי.", image:"blog/lo-ba-li", label:"בינינו", lines:texts.love},
+  {id:"mirror", title:"בא לי שיראו אותי.", image:"mazi-mirror-touch", label:"רגע מול המראה", lines:["אבל כשמישהו באמת מסתכל עליי, אני מיד מכניסה את הבטן."]},
+  {id:"ba-li", title:"בא לי.", image:"blog/ba-li", label:"להסכים או לרצות", lines:texts.bali},
+  {id:"book", title:"משוגעת", image:"mazi-with-book", label:"מתוך הספר שלי · העץ", lines:texts.tree}
+];
+
+function photo(name:string, alt="", first=false) {
+  return <img src={"/images/"+name+".webp"} alt={alt} loading={first?"eager":"lazy"} decoding="async"/>;
+}
+
+function Reading({lines, count=3, label="להמשיך לקרוא"}:{lines:string[];count?:number;label?:string}) {
+  const paragraphs=lines.map((line,i)=>line.startsWith("#")?<h3 key={i}>{line.slice(1)}</h3>:<p key={i}>{line}</p>);
+  return <>{paragraphs.slice(0,count)}{lines.length>count && <details>
+    <summary><span>{label} ↓</span><span>לסגור ↑</span></summary>
+    {paragraphs.slice(count)}
+    <button type="button" onClick={e=>{const d=e.currentTarget.closest("details");if(d){d.open=false;d.querySelector("summary")?.focus();}}}>לסגור ↑</button>
+  </details>}</>;
+}
+
+function BookNote(){
+  return <><blockquote>״לא ציפיתי לבכות מספר כזה. יש משהו בדרך שבה שלומית מדברת עם עצמה שמרגיש כל כך אינטימי, שכבר לא הרגשתי שאני קוראת דמות. והפיה הזאת… בסוף מצאתי את עצמי מחכה לה. גם אני רוצה פיה.״<cite>שלי, 42</cite></blockquote><a href="/book">עוד על הספר ←</a></>;
+}
+
+export default function Instagram(){
+  const [id,setId]=useState(stories[0].id);
+  useEffect(()=>{
+    function sync(){
+      const requested=new URLSearchParams(window.location.search).get("post");
+      setId((stories.find(s=>s.id===requested)??stories[0]).id);
+    }
+    sync();window.addEventListener("popstate",sync);
+    return ()=>window.removeEventListener("popstate",sync);
+  },[]);
+  const current=stories.find(s=>s.id===id)??stories[0];
+  return <main dir="rtl" className="mazi-feed">
+    <style>{`.mazi-feed{max-width:680px;margin:auto;background:#faf7ef;color:#213b3b;font:400 clamp(19px,2.5vw,22px)/1.6 var(--sans);--pad:clamp(22px,6vw,52px)}
+.mazi-feed header{display:flex;align-items:center;gap:14px;padding:18px var(--pad);font-weight:600}
+.mazi-feed img{display:block;width:100%;aspect-ratio:1.32;object-fit:cover;object-position:center 35%}
+.mazi-feed header img{width:52px;aspect-ratio:1;border-radius:50%}
+.mazi-feed small{display:block;font:500 16px/1.5 var(--sans);color:#90502e}
+.mazi-feed :is(h1,h2,h3){font:500 clamp(32px,5vw,46px)/1.19 var(--display);margin:10px 0 22px;letter-spacing:-.035em;color:inherit;text-wrap:balance}
+.mazi-feed h1{white-space:pre-line;font-size:clamp(38px,7vw,58px)}
+.mazi-feed h3,.mazi-feed .invite h2{font-size:clamp(26px,4vw,34px);line-height:1.35}
+.mazi-feed .copy{padding:32px var(--pad) 44px}
+.mazi-feed p{margin:0 0 16px;white-space:pre-line}
+.mazi-feed :is(a,summary,button){font:600 18px/1.45 var(--sans);display:inline-block;color:inherit;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;cursor:pointer;padding:10px 0;background:none;border:none}
+.mazi-feed summary::-webkit-details-marker{display:none}
+.mazi-feed details:not([open]) summary span+span,.mazi-feed details[open] summary span:first-child{display:none}
+.mazi-feed details[open] summary{margin-bottom:18px}
+.mazi-feed nav{padding:28px 0;border-top:1px solid #dacdb8}
+.mazi-feed nav h2{margin-inline:var(--pad);font-size:28px}
+.mazi-feed nav div{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.mazi-feed nav a{flex:0 0 min(53vw,180px);scroll-snap-align:start;text-decoration:none}
+.mazi-feed nav img{aspect-ratio:4/5;margin-bottom:12px}
+.mazi-feed .play{background:#203c3e;color:#fff9ef}
+.mazi-feed .play small{color:#ffceb0}
+.mazi-feed .book img,.mazi-feed article img[alt="מזל טוב עם הספר משוגעת"]{aspect-ratio:1/1;object-position:center 42%}
+.mazi-feed .book{background:#f1e4d3}
+.mazi-feed .invite{background:#e1e7df}
+.mazi-feed blockquote{margin:28px 0 15px;border-inline-start:2px solid #a86d42;padding-inline-start:18px;font-size:18px}
+.mazi-feed cite{display:block;font-size:16px;margin-top:10px}
+.mazi-feed footer{padding:28px var(--pad);font-size:16px}
+.mazi-feed :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html:has(.mazi-feed){scroll-behavior:auto}}`}</style>
+    <header>{photo("mazi-author","",true)}<div>מזל טוב סולומון<small>איזה מזל שבאת.</small></div></header>
+    <article key={id} id="story">
+      {photo(current.image,id==="book"?"מזל טוב עם הספר משוגעת":"",true)}
+      <div className="copy">
+        <small>{current.label}</small><h1 tabIndex={-1}>{current.title}</h1>
+        <Reading lines={current.lines} count={id==="ba-li"?6:3} label={id==="book"?"להמשך הפרק":"להמשיך לקרוא"}/>
+        {id==="book" && <BookNote/>}
+      </div>
+    </article>
+    <nav aria-label="עוד רגעים"><h2>עוד רגעים</h2>
+      <div>{stories.filter(s=>s.id!==id).map(s=><a key={s.id} href={"?post="+s.id} onClick={e=>{
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+        e.preventDefault();
+        const url=new URL(window.location.href);url.searchParams.set("post",s.id);url.hash="";
+        window.history.pushState(null,"",url.href);setId(s.id);
+        requestAnimationFrame(()=>{document.querySelector<HTMLElement>("#story h1")?.focus({preventScroll:true});window.scrollTo(0,0);});
+      }}>{photo(s.image)}{s.title} ←</a>)}</div>
+    </nav>
+    <section className="play">
+      {photo("mazi-bar-billiard")}
+      <div className="copy"><small>גם את משוגעת?</small>
+        <h2>ניהלת ויכוח שלם עם מישהו בראש, וניצחת?</h2>
+        <p>12 שאלות, שתי דקות ותעודה רשמית שאף מוסד לא הסכים לאשר.</p>
+        <a href="/mivchan">יאללה, תבדקו אותי ←</a>
+      </div>
+    </section>
+    <section>{photo("mazi-laugh-bw","מזל טוב סולומון צוחקת")}
+      <div className="copy"><small>מי אני</small><h2>פעם הייתי הרבה יותר נחמדה.</h2>
+      <p>שנים הייתי ״הילדה הטובה״. תפקדתי מעולה. החזקתי את הבית, את העבודה, את כל התפקידים.</p>
+      <p>הייתי מנכ״לית של חברת מחקר. וכששאלו אותי מה בא לי, אמרתי ״לא משנה לי״. ובאמת, כבר לא ידעתי.</p>
+      <p>אני מזל טוב סולומון. כתבתי את ״משוגעת״ והיום אני מלווה נשים בקליניקה שלי ברחובות.</p>
+      <a href="/about">הסיפור שלי ←</a></div>
+    </section>
+    {id!=="book" && <section className="book">{photo("mazi-with-book","מזל טוב עם הספר משוגעת")}
+      <div className="copy"><small>הספר שלי</small><h2>משוגעת</h2>
+      <p>״אני אחבק אותך כשאני ארצה, לא בגלל שביקשת.״</p>
+      <Reading lines={texts.tree} count={0} label="לקרוא כאן את הפרק ״העץ״"/><BookNote/></div>
+    </section>}
+    <section>{photo("mazi-cocktail")}
+      <div className="copy"><small>מפגש אישי · רחובות · שעה וחצי</small><h2>רק את ואני.</h2>
+      <p>את יכולה להגיע בדיוק כמו שאת היום. עם כל המחשבות. עם מה שבא לך. עם מה שעוד אין לו מילים.</p>
+      <p>נדבר, נקשיב, נסתקרן. ואולי נגלה משהו שכבר הרבה זמן מבקש מקום.</p>
+      <p>מתחילות בשיחת היכרות קצרה, כדי להרגיש אם מתאים לנו.</p>
+      <a href={meetHref("מאינסטגרם")}>בואי נדבר בוואטסאפ ←</a></div>
+    </section>
+    <section className="invite">{photo("mazi-editorial-bw")}
+      <div className="copy"><small>הרצאות וסדנאות</small><h2>מה היה קורה אם היינו משקיעות בלחקור את העונג שלנו את אותה מידת סקרנות שאנחנו משקיעות בלחקור את הכאב שלנו?</h2>
+      <p>הרצאה על עונג כדרך לחופש, ערב סלון עם הסיפור שלי מתוך ״משוגעת״ וסדנה על גבולות ועונג.</p>
+      <a href="/talks">מה מתאים לקבוצה שלך? ←</a></div>
+    </section>
+    <footer>מזל טוב סולומון · <a href="#story">בחזרה למעלה ↑</a></footer>
+  </main>;
 }
