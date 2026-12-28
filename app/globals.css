@@ -1312,3 +1312,5 @@ h3 { font-weight:600; letter-spacing:0; }
 .meet-meta,.home-article-meta,.bookp-proof,.bookp-sub,.article-card .article-meta,.article-author span { color:#80593c!important; }
 .article-book-quote>small { color:#5d514b; }
 input[type="email"]:focus-visible { outline:2px solid var(--burgundy)!important; outline-offset:2px; }
+.about-hero figure img { object-position:50% 0!important; }
+@media (min-width:761px) { .about-hero { min-height:100svh; padding-top:98px; } .about-hero figure { position:relative; min-height:calc(100svh - 98px); } .about-hero figure img { position:absolute; inset:0; } .about-hero-copy { padding-block:40px; } }
