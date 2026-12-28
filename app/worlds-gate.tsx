@@ -158,7 +158,7 @@ export default function WorldsGate() {
     <section className="o-gate" id="olamot" aria-labelledby="gate-title">
       <div className="o-gate-head">
         <h2 id="gate-title">כמה נשים יש בך?</h2>
-        <p>זאת שיודעת. זאת שמתלבטת. זאת שרוצה.<br />וזאת שכבר שנים מחכה שתשאלי אותה.<b>עם מי מהן נתחיל?</b></p>
+        <p>זאת שיודעת. זאת שמתלבטת. זאת שרוצה.<br />וזאת שכבר שנים מחכה שתשאלי אותה.<b>ארבעה עולמות. עם מי מהן נתחיל?</b></p>
       </div>
       <div className="o-stage">
         <ol className="o-index" aria-label="ארבעת העולמות — לחצי כדי להיכנס">
@@ -173,7 +173,7 @@ export default function WorldsGate() {
               >
                 <span className="t">{x.title}</span>
                 <span className="ar" aria-hidden="true">←</span>
-                <span className="q">{x.quote}</span>
+                <span className="q">{x.sub}<br /><small>{x.quote}</small></span>
               </a>
             </li>
           ))}
