@@ -156,3 +156,6 @@ Meshugaat Studio נוצרה ב-`~/Projects/Meshugaat Studio`: 8 תיקיות, ת
 
 **28.12.2026 · Claude (3)**
 פורסם ל-`site` לבקשת מזל: התמונה הראשית ב-`/about` הוחלפה שוב, ל-`mazi-about-book.webp` (מקור IMG_0954, יום הצילומים). הקודמת (`mazi-about-portrait.webp`) הייתה חשופה מדי והוסרה מהאתר.
+
+**28.12.2026 · Claude (4)**
+בענף `claude/legal-pages-2` (**לא פורסם, ממתין לאישור מזל על הנוסח**): `/privacy`, `/accessibility`, קישורים אליהם בתחתית כל עמוד (`app/layout.tsx`), שורת הסכמה בטופס ההרשמה, ותיקוני ניגודיות. בדיקת axe (WCAG A/AA): 0 ממצאים ב-18 עמודים, מחשב וטלפון.

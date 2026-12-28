@@ -1311,3 +1311,4 @@ h3 { font-weight:600; letter-spacing:0; }
 /* Small tan text was 3.1–3.4:1 on the light grounds; WCAG AA needs 4.5:1 */
 .meet-meta,.home-article-meta,.bookp-proof,.bookp-sub,.article-card .article-meta,.article-author span { color:#80593c!important; }
 .article-book-quote>small { color:#5d514b; }
+input[type="email"]:focus-visible { outline:2px solid var(--burgundy)!important; outline-offset:2px; }
