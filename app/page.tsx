@@ -187,7 +187,7 @@ export default function Home() {
       </main>
 
       <footer className="magazine-footer">
-        <a className="footer-logo" href="#top" aria-label="מזל טוב סולומון — חזרה לראש העמוד"><Logo light /></a>
+        <a className="footer-logo" href="#top" aria-label="מזל טוב סולומון החיים, בגוף ראשון — חזרה לראש העמוד"><Logo light /></a>
         <p>פחות להחזיק. יותר להרגיש.</p>
         <nav aria-label="ניווט תחתון"><Link href="/articles">הבלוג</Link><a href="/about">מי אני</a><a href="#questionnaire">המכתב שלך</a><a href="/book">משוגעת</a><a href="/mivchan">גם את משוגעת?</a></nav>
         <small>© מזל טוב סולומון · התשובות שלך לא נשמרות באתר</small>

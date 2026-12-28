@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "@/components/plain-link";
 
 const ACCOUNT_ID = "1477594";
 
@@ -49,6 +50,7 @@ export default function SubscribeForm({ formId, className, label, inputId, butto
         <input id={inputId} name="email" type="email" inputMode="email" autoComplete="email" placeholder="name@example.com" required />
         <button type="submit" disabled={state === "sending"}>{state === "sending" ? "שולחת…" : buttonText}</button>
       </div>
+      <p className="subscribe-note">ההרשמה היא הסכמה לקבל ממני מיילים. אפשר לעזוב בלחיצה. <Link href="/privacy">מה עושים עם המייל שלך</Link></p>
       {state === "error" && <p className="subscribe-error" role="alert">משהו לא עבד. אפשר לנסות שוב בעוד רגע.</p>}
     </form>
   );

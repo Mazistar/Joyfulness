@@ -53,7 +53,7 @@ export default function SiteHeader({ className = "inner-header" }: SiteHeaderPro
 
   return (
     <header ref={headerRef} className={`${className} site-nav${open ? " is-open" : ""}`}>
-      <Link className={isHome ? "logo-link" : "article-brand"} href="/" onClick={goHome} aria-label="מזל טוב סולומון — דף הבית">
+      <Link className={isHome ? "logo-link" : "article-brand"} href="/" onClick={goHome} aria-label="מזל טוב סולומון החיים, בגוף ראשון — דף הבית">
         <span className="name-logo">
           <img src="/images/mark-woman.png" alt="" aria-hidden="true" />
           <span><b>מזל טוב סולומון</b><small>החיים, בגוף ראשון</small></span>

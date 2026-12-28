@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "@/components/plain-link";
 import "./globals.css";
 
 const SITE = "https://meshugaat.com";
@@ -66,6 +67,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
         {children}
+        <nav className="legal-links" aria-label="מידע משפטי">
+          <Link href="/privacy">פרטיות</Link>
+          <Link href="/accessibility">נגישות</Link>
+        </nav>
       </body>
     </html>
   );
