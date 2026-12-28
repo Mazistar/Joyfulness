@@ -395,6 +395,9 @@ h3 { font-weight:600; letter-spacing:0; }
 .meet-copy h2 { margin:10px 0 20px; font-size:clamp(44px,5.5vw,78px); line-height:1.05; color:var(--burgundy-dark); }
 .meet-copy p { font-size:19px; max-width:520px; }
 .meet-note { color:var(--muted); font-size:16px!important; }
+.meet-voice { margin:26px 0 6px; padding:22px 24px; max-width:520px; background:var(--paper); border-inline-start:3px solid var(--bronze); }
+.meet-voice blockquote { margin:0; font-size:18px; line-height:1.6; color:var(--ink); }
+.meet-voice figcaption { margin-top:12px; font-size:14px; font-weight:600; color:var(--burgundy); }
 .meet-button { display:inline-flex; margin-top:16px; padding:16px 34px; border-radius:999px; background:var(--burgundy); color:var(--paper); text-decoration:none; font-weight:700; font-size:18px; }
 @media (max-width:860px) { .testimonials-grid, .meet-section, .book-voices { grid-template-columns:1fr; } }
 
