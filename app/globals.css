@@ -1294,3 +1294,5 @@ h3 { font-weight:600; letter-spacing:0; }
 
 /* About: the hero photo is dark, so the header gets a solid ground to keep the menu readable */
 .article-header:has(+ .about-page) { background:var(--ivory); }
+.about-hero figure img { object-position:50% 0!important; }
+@media (min-width:761px) { .about-hero { min-height:100svh; padding-top:98px; } .about-hero figure { position:relative; min-height:calc(100svh - 98px); } .about-hero figure img { position:absolute; inset:0; } .about-hero-copy { padding-block:40px; } }

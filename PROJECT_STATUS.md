@@ -153,3 +153,6 @@ Meshugaat Studio נוצרה ב-`~/Projects/Meshugaat Studio`: 8 תיקיות, ת
 
 **28.12.2026 · Claude (2)**
 פורסם ל-`site` לבקשת מזל: ב-`/about` התמונה הראשית (שמלה ורודה וכוס) הוחלפה ב-`mazi-about-portrait.webp` (מקור `FB_IMG_1717001155719.jpg`, צילום Gilles Dalia; מזל ביקשה ש-Claude יבחר). לתפריט בעמוד הזה נוסף רקע פנינה, כי התמונה כהה והתפריט לא נקרא עליה. `mazi-cocktail.webp` נשארה בעמוד הבית.
+
+**28.12.2026 · Claude (3)**
+פורסם ל-`site` לבקשת מזל: התמונה הראשית ב-`/about` הוחלפה שוב, ל-`mazi-about-book.webp` (מקור IMG_0954, יום הצילומים). הקודמת (`mazi-about-portrait.webp`) הייתה חשופה מדי והוסרה מהאתר.
