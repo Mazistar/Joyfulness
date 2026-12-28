@@ -178,10 +178,10 @@ const texts = {
   ]
 };
 const stories = [
-  {id:"lo-bali", title:"אני אוהבת אותו.\nלא בא לי.", image:"blog/lo-ba-li", label:"בינינו", lines:texts.love},
+  {id:"lo-bali", title:"אני אוהבת אותו.\nלא בא לי.", image:"blog/gever", label:"בינינו", lines:texts.love},
   {id:"mirror", title:"בא לי שיראו אותי.", image:"mazi-mirror-touch", label:"רגע מול המראה", lines:["אבל כשמישהו באמת מסתכל עליי, אני מיד מכניסה את הבטן."]},
-  {id:"ba-li", title:"בא לי.", image:"blog/ba-li", label:"להסכים או לרצות", lines:texts.bali},
-  {id:"book", title:"משוגעת", image:"mazi-with-book", label:"מתוך הספר שלי · העץ", lines:texts.tree}
+  {id:"ba-li", title:"בא לי.", image:"blog/nechmada", label:"להסכים או לרצות", lines:texts.bali},
+  {id:"book", title:"משוגעת", image:"meshugaat-reading-scene", label:"מתוך הספר שלי · העץ", lines:texts.tree}
 ];
 
 function photo(name:string, alt="", first=false) {
@@ -216,7 +216,7 @@ export default function Instagram(){
     <style>{`.mazi-feed{max-width:680px;margin:auto;background:#faf7ef;color:#213b3b;font:400 clamp(19px,2.5vw,22px)/1.6 var(--sans);--pad:clamp(22px,6vw,52px)}
 .mazi-feed header{display:flex;align-items:center;gap:14px;padding:18px var(--pad);font-weight:600}
 .mazi-feed img{display:block;width:100%;aspect-ratio:1.32;object-fit:cover;object-position:center 35%}
-.mazi-feed header img{width:52px;aspect-ratio:1;border-radius:50%}
+.mazi-feed header img{width:52px;aspect-ratio:1;object-position:72% center;border-radius:50%}
 .mazi-feed small{display:block;font:500 16px/1.5 var(--sans);color:#90502e}
 .mazi-feed :is(h1,h2,h3){font:500 clamp(32px,5vw,46px)/1.19 var(--display);margin:10px 0 22px;letter-spacing:-.035em;color:inherit;text-wrap:balance}
 .mazi-feed h1{white-space:pre-line;font-size:clamp(38px,7vw,58px)}
@@ -234,7 +234,7 @@ export default function Instagram(){
 .mazi-feed nav img{aspect-ratio:4/5;margin-bottom:12px}
 .mazi-feed .play{background:#203c3e;color:#fff9ef}
 .mazi-feed .play small{color:#ffceb0}
-.mazi-feed .book img,.mazi-feed article img[alt="מזל טוב עם הספר משוגעת"]{aspect-ratio:1/1;object-position:center 42%}
+.mazi-feed .book img,.mazi-feed article img[alt="הספר משוגעת על בד קטיפה"]{aspect-ratio:4/5;object-position:center}
 .mazi-feed .book{background:#f1e4d3}
 .mazi-feed .invite{background:#e1e7df}
 .mazi-feed blockquote{margin:28px 0 15px;border-inline-start:2px solid #a86d42;padding-inline-start:18px;font-size:18px}
@@ -242,9 +242,9 @@ export default function Instagram(){
 .mazi-feed footer{padding:28px var(--pad);font-size:16px}
 .mazi-feed :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html:has(.mazi-feed){scroll-behavior:auto}}`}</style>
-    <header>{photo("mazi-author","",true)}<div>מזל טוב סולומון<small>איזה מזל שבאת.</small></div></header>
+    <header>{photo("mazi-hero-color","",true)}<div>מזל טוב סולומון<small>איזה מזל שבאת.</small></div></header>
     <article key={id} id="story">
-      {photo(current.image,id==="book"?"מזל טוב עם הספר משוגעת":"",true)}
+      {photo(current.image,id==="book"?"הספר משוגעת על בד קטיפה":"",true)}
       <div className="copy">
         <small>{current.label}</small><h1 tabIndex={-1}>{current.title}</h1>
         <Reading lines={current.lines} count={id==="ba-li"?6:3} label={id==="book"?"להמשך הפרק":"להמשיך לקרוא"}/>
@@ -261,7 +261,7 @@ export default function Instagram(){
       }}>{photo(s.image)}{s.title} ←</a>)}</div>
     </nav>
     <section className="play">
-      {photo("mazi-bar-billiard")}
+      {photo("mazi-desert-laugh")}
       <div className="copy"><small>גם את משוגעת?</small>
         <h2>ניהלת ויכוח שלם עם מישהו בראש, וניצחת?</h2>
         <p>12 שאלות, שתי דקות ותעודה רשמית שאף מוסד לא הסכים לאשר.</p>
@@ -275,12 +275,12 @@ export default function Instagram(){
       <p>אני מזל טוב סולומון. כתבתי את ״משוגעת״ והיום אני מלווה נשים בקליניקה שלי ברחובות.</p>
       <a href="/about">הסיפור שלי ←</a></div>
     </section>
-    {id!=="book" && <section className="book">{photo("mazi-with-book","מזל טוב עם הספר משוגעת")}
+    {id!=="book" && <section className="book">{photo("meshugaat-reading-scene","הספר משוגעת על בד קטיפה",true)}
       <div className="copy"><small>הספר שלי</small><h2>משוגעת</h2>
       <p>״אני אחבק אותך כשאני ארצה, לא בגלל שביקשת.״</p>
       <Reading lines={texts.tree} count={0} label="לקרוא כאן את הפרק ״העץ״"/><BookNote/></div>
     </section>}
-    <section>{photo("mazi-cocktail")}
+    <section>{photo("sand-footprints")}
       <div className="copy"><small>מפגש אישי · רחובות · שעה וחצי</small><h2>רק את ואני.</h2>
       <p>את יכולה להגיע בדיוק כמו שאת היום. עם כל המחשבות. עם מה שבא לך. עם מה שעוד אין לו מילים.</p>
       <p>נדבר, נקשיב, נסתקרן. ואולי נגלה משהו שכבר הרבה זמן מבקש מקום.</p>
