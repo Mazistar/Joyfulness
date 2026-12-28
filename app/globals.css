@@ -1291,3 +1291,6 @@ h3 { font-weight:600; letter-spacing:0; }
 @media (max-width:820px) { .tk-hero,.tk-in { grid-template-columns:1fr; } .tk-hero figure { order:-1; min-height:0; height:58svh; } .tk-in { gap:12px; } }
 .about-photo-book { max-width:460px; margin:clamp(26px,4vw,36px) 0 0; }
 .about-photo-book img { display:block; width:100%; height:auto; }
+
+/* About: the hero photo is dark, so the header gets a solid ground to keep the menu readable */
+.article-header:has(+ .about-page) { background:var(--ivory); }

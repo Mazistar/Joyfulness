@@ -25,10 +25,10 @@ export default function AboutPage() {
           </div>
           <figure>
             <Image
-              src="/images/mazi-cocktail.webp"
-              alt="מזל טוב סולומון בשמלה צבעונית, לוגמת מכוס קוקטייל ורודה"
-              width={1100}
-              height={1397}
+              src="/images/mazi-about-portrait.webp"
+              alt="מזל טוב סולומון יושבת יחפה על כיסא, עטופה באדום־יין, מחייכת ומביטה הצידה"
+              width={1080}
+              height={1515}
               priority
               sizes="(max-width: 760px) 100vw, 52vw"
             />

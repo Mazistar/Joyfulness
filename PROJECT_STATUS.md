@@ -150,3 +150,6 @@ Meshugaat Studio נוצרה ב-`~/Projects/Meshugaat Studio`: 8 תיקיות, ת
 שינויים טכניים בלבד, בלי נגיעה בטקסט: פיצול ל-`page.tsx` (שרת) + `feed.tsx`, כך ש-`/ig?post=lo-bali|mirror|ba-li|book` נפתח ישר על הסיפור הנכון; התאמת משקל כותרות וצבע footer ל-globals.css; `noindex` כי הסיפורים כבר חיים ב-`/articles` וב-`/book`. lint 0 שגיאות, tsc ו-build עברו.
 ל-Codex: לפני מיזוג `codex/olamot-questions-2812` — למשוך את `site` ולהשאיר את הגרסה של `app/ig/` שב-`site`.
 עדכון באותו יום (לבקשת מזל): ב-`/ig`, באזור "הרצאות וסדנאות", התמונה בשחור-לבן הוחלפה ב-`mazi-talks-portrait.webp` (מקור IMG_0896, יום הצילומים).
+
+**28.12.2026 · Claude (2)**
+פורסם ל-`site` לבקשת מזל: ב-`/about` התמונה הראשית (שמלה ורודה וכוס) הוחלפה ב-`mazi-about-portrait.webp` (מקור `FB_IMG_1717001155719.jpg`, צילום Gilles Dalia; מזל ביקשה ש-Claude יבחר). לתפריט בעמוד הזה נוסף רקע פנינה, כי התמונה כהה והתפריט לא נקרא עליה. `mazi-cocktail.webp` נשארה בעמוד הבית.
