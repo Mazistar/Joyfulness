@@ -24,17 +24,15 @@ export default function Home() {
             <span className="b"><W d={0.35}>להיות</W> <W d={0.43}>חזקה</W>{" "}<br /><em><W d={0.6}>היום.</W></em></span>
             <small className="o-lucky">איזה מזל שבאת.</small>
           </h1>
-          <p className="o-about">על רצון, עונג, אהבה ואינטואיציה. בגוף ראשון.<a className="o-toworlds" href="#why">מה הביא אותך? <i aria-hidden="true">↓</i></a></p>
+          <p className="o-about">על רצון, עונג, אהבה ואינטואיציה. בגוף ראשון.</p>
           <a className="o-slot" href="#meet"><span>מפגש אישי · רחובות</span><strong>בואי נכיר</strong><i aria-hidden="true">←</i></a>
         </section>
 
         <section className="o-why" id="why" style={{ scrollMarginTop: 85 }} aria-labelledby="why-title">
           <div>
             <h2 id="why-title">מה הביא אותך?</h2>
-            <p className="o-intro">איזה משפט יכולת לכתוב בעצמך? לחצי עליו.</p>
+            <p className="o-intro">לחצי על המשפט שהכי קרוב למה שאת מרגישה.</p>
             <HomeWhy />
-            <p><a href="#olamot">לכל ארבעת העולמות ↓</a></p>
-            <p className="o-may">ויש לנו רשות לדבר על הכול.<span>גם על סקס.</span><span>גם על אלוהים.</span><span>גם על ההוא שלא החזיר לך הודעה מאתמול.</span></p>
           </div>
         </section>
 
