@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { href: "/#olamot", label: "העולמות" },
   { href: "/#questionnaire", label: "המכתב שלך" },
   { href: "/book", label: "משוגעת" },
+  { href: "/talks", label: "הרצאות" },
   { href: "/about", label: "מי אני" },
 ];
 
