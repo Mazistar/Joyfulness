@@ -144,3 +144,8 @@ Meshugaat Studio נוצרה ב-`~/Projects/Meshugaat Studio`: 8 תיקיות, ת
 **27.12.2026 · Claude**
 פורסם ל-`site` באישור מזל ("תעלה"): `/about` החדש כסיפור ממוספר, עם תמונה חדשה בפרק 05 (`mazi-book-laugh.webp`, מקור IMG_0956; מזל אישרה שהתמונות מיום הצילומים פנויות לשימושה), ו-`/talks` חדש. נוסף "הרצאות" לתפריט, וגם ל-sitemap ול-llms.txt. lint, tsc ו-build עברו.
 עמוד הבית החדש, העולמות ותחתית האתר החדשה נשארו ב-`claude/olamot` ולא פורסמו. לפני מיזוג `claude/olamot`: למשוך אליו קודם את `site`, ולשמור על התמונה בפרק 05.
+
+**28.12.2026 · Claude**
+פורסם ל-`site` לבקשת מזל ("תבדוק אותו ותעלה אותו"): עמוד הנחיתה של האינסטגרם, `/ig` (`app/ig/`). המקור: `app/ig/page.tsx` מהענף `codex/olamot-questions-2812` (`f58cfab`), זהה לקובץ `Instagram-Photos.html` שמזל הורידה. **רק העמוד הזה נלקח** — עמוד הבית החדש, העולמות ושאר הענף לא פורסמו.
+שינויים טכניים בלבד, בלי נגיעה בטקסט: פיצול ל-`page.tsx` (שרת) + `feed.tsx`, כך ש-`/ig?post=lo-bali|mirror|ba-li|book` נפתח ישר על הסיפור הנכון; התאמת משקל כותרות וצבע footer ל-globals.css; `noindex` כי הסיפורים כבר חיים ב-`/articles` וב-`/book`. lint 0 שגיאות, tsc ו-build עברו.
+ל-Codex: לפני מיזוג `codex/olamot-questions-2812` — למשוך את `site` ולהשאיר את הגרסה של `app/ig/` שב-`site`.
