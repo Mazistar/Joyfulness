@@ -157,8 +157,7 @@ export default function WorldsGate() {
   return (
     <section className="o-gate" id="olamot" aria-labelledby="gate-title">
       <div className="o-gate-head">
-        <h2 id="gate-title">כמה נשים יש בך?</h2>
-        <p>זאת שיודעת. זאת שמתלבטת. זאת שרוצה.<br />וזאת שכבר שנים מחכה שתשאלי אותה.<b>ארבעה עולמות. עם מי מהן נתחיל?</b></p>
+        <h2 id="gate-title">ארבעת העולמות</h2>
       </div>
       <div className="o-stage">
         <ol className="o-index" aria-label="ארבעת העולמות — לחצי כדי להיכנס">
