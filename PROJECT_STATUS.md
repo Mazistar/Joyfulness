@@ -162,3 +162,6 @@ Meshugaat Studio נוצרה ב-`~/Projects/Meshugaat Studio`: 8 תיקיות, ת
 
 **28.12.2026 · Claude (6)**
 פורסם ל-`site` לבקשת מזל: המלצה על שיחה/מפגש (י., תל אביב · מנהלת פרויקטים; נוסח וחתימה אושרו ע״י המטופלת) באזור "מפגש אישי" בעמוד הבית, מתוך `claude/clinic-testimonial`.
+
+**29.12.2026 · Claude**
+פורסם ל-`site` באישור מזל: `scripts/cloudflare-prepare.mjs` — `preview_urls` שונה מ-`false` ל-`true`, כדי שפרסום ל-`site` לא יסגור את קישורי התצוגה של הענפים. `workers_dev` נשאר כבוי. האתר עצמו לא השתנה.

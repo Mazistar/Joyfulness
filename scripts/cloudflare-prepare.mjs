@@ -6,9 +6,10 @@ const path = new URL("../dist/server/wrangler.json", import.meta.url);
 const config = JSON.parse(readFileSync(path, "utf8"));
 
 config.name = "meshugaat";
-// Serve only on meshugaat.com — no duplicate *.workers.dev copies for search engines.
+// The live site is served only on meshugaat.com — no duplicate *.workers.dev copy for search engines.
 config.workers_dev = false;
-config.preview_urls = false;
+// Branch previews (approved by Mazi, 21.12 and 29.12.2026). With false here, every deploy of `site` closed all preview links.
+config.preview_urls = true;
 config.d1_databases = [{
   binding: "DB",
   database_name: "joyfulness-db",
