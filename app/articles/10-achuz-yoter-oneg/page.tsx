@@ -49,7 +49,7 @@ export default function TenPercentPleasurePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader className="inner-header article-header" />
 
-      <main className="article-page">
+      <main className="article-page linen">
         <article>
           <header className="article-hero">
             <p className="article-meta">Joyfulness&rlm; · 3 דקות קריאה</p>
@@ -60,15 +60,6 @@ export default function TenPercentPleasurePage() {
 
           <div className="article-body">
             <p>Joyfulness זה השם של הדרך שלי, והיא פשוטה להחריד: לא מוסיפים לחיים עוד משימה. מוסיפים עשרה אחוז עונג לכל מה שאת כבר עושה.</p>
-
-            <section>
-              <h2><small className="geo">למה להתחיל מעשרה אחוז עונג ולא משינוי גדול</small>למה 10% ולא יותר</h2>
-              <p>כי מאה אחוז זה עוד פרויקט. עוד משהו להצליח בו, לעמוד בו, להיכשל בו. כבר יש לך מספיק כאלה.</p>
-              <p>לאכול נכון. לזוז יותר. לישון טוב. לנשום. לאהוב את הגוף. ועכשיו גם ליהנות כמו שצריך.</p>
-              <p>אני לא רוצה להשתפר בעונג. אני רוצה להרגיש אותו.</p>
-              <p>עשרה אחוז זה מספיק קטן כדי שלא תצטרכי חופשה, זמן פנוי או רשות ממישהו. ומספיק גדול כדי שהגוף ישים לב שמשהו השתנה.</p>
-              <p>אותו קפה, רק לשבת איתו חמש דקות בלי הטלפון. אותה מקלחת, רק שהיד נוגעת בגוף בעדינות. אותו ערב, רק בלי להפוך אותו לעוד משימה.</p>
-            </section>
 
             <section>
               <h2><small className="geo">דוגמאות לעונג בחיי היומיום: ספה, כלים, מיטה ומקלחת</small>איך זה נראה ביום רגיל</h2>

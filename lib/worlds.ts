@@ -62,7 +62,7 @@ export const WORLDS: World[] = [
   {
     slug: "haguf-yodea", bg: "#53151E", cta: "בא לי להרגיש", heading: "דברים שכדאי להרגיש.", title: "הגוף יודע.", quote: "מזמן לא היה לי באמת נעים.", sub: "עונג, גוף וחיות · Joyfulness",
     line: "חושניות, תשוקה, משחק, חמשת החושים, וגישת Joyfulness.",
-    color: "#C51E32", stain: "#C51E32", img: "/images/worlds/w2.webp", fx: 0.5, fy: 0.3, texture: "/images/worlds/tx2.webp",
+    color: "#C51E32", stain: "#C51E32", img: "/images/worlds/w2.webp", fx: 0.42, fy: 0.35, texture: "/images/worlds/tx2.webp",
     items: ["ten", "naim", "haz"], shared: ["haz"],
     fairy: "הגוף זוכר.\nתשאלי אותו מה הוא רוצה.\nלכי אחרי הרעב,\nהוא המצפן.",
     chapter: { name: "יום אחד אני אעוף", quote: "אני תכף בת חמישים, ומרגישה כמו בתולה.\nחופשיה להתענג כמה שבא לי.", href: "/book/yom-echad-ani-aof", online: true, pepper: true },
@@ -80,7 +80,7 @@ export const WORLDS: World[] = [
   {
     slug: "at-yodaat", bg: "#53151E", cta: "רגע, אני מקשיבה", heading: "מה שידעת מההתחלה.", title: "את יודעת.", quote: "משהו בפנים אמר לי. ולא הקשבתי.", sub: "חיבור לאינטואיציה",
     line: "הקשבה פנימית, אמונות, דפוסים, והיכולת לראות את אותו דבר אחרת.",
-    color: "#53151E", stain: "#D5C5B1", img: "/images/worlds/w4.webp", fx: 0.45, fy: 0.45, texture: "/images/worlds/tx4.webp", light: true,
+    color: "#53151E", stain: "#D5C5B1", img: "/images/worlds/w4.webp", fx: 0.4, fy: 0.22, texture: "/images/worlds/tx4.webp", light: true,
     items: ["mq", "naim"], shared: ["naim"],
     fairy: "הכאב אמיתי.\nהסיפור עליו לא.",
     chapter: { name: "מנגו", quote: "האוטומט שלי מחפש רחוק,\nאבל עץ מנגו עמוס פירות צומח אצלי.\nבגינה שלי.\nאיך לא ראיתי את זה קודם?", href: "/book", online: false },

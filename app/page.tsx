@@ -60,7 +60,7 @@ export default function Home() {
         </section>
 
         <section className="meet-section" id="meet" aria-labelledby="meet-title">
-          <figure><img src="/images/mazi-cocktail.webp" alt="מזל טוב סולומון מחייכת עם כוס ורודה ביד" loading="lazy" /></figure>
+          <figure><img src="/images/mazi-meet.webp" alt="מזל טוב סולומון מחייכת אל המצלמה, בגינה" loading="lazy" /></figure>
           <div className="meet-copy">
             <p className="section-label">מפגש אישי · רק את ואני</p>
             <h2 id="meet-title">יש דברים שנעים<br /><strong>לגלות ביחד.</strong></h2>
